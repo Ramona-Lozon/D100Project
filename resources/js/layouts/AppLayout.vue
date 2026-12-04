@@ -2,6 +2,7 @@
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import Flash from '@/components/Flash.vue';
+import { crtOn, toggleCrt } from '@/lib/crt';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
@@ -51,6 +52,7 @@ const logout = () => router.post('/logout');
                 <div class="ml-auto hidden items-center gap-3 md:flex">
                     <span class="text-sm text-vault-300">{{ user?.name }}</span>
                     <span class="chip" :class="user?.is_gm ? 'border-amber-glow/60 text-amber-glow' : ''">{{ user?.is_gm ? 'Overseer' : 'Player' }}</span>
+                    <button class="btn-ghost px-2 font-mono text-xs" :aria-pressed="crtOn" title="CRT screen effect" @click="toggleCrt">CRT {{ crtOn ? 'on' : 'off' }}</button>
                     <button class="btn-ghost" @click="logout">Log out</button>
                 </div>
                 <button class="btn-ghost ml-auto md:hidden" @click="open = !open" aria-label="Menu">☰</button>
@@ -59,6 +61,7 @@ const logout = () => router.post('/logout');
                 <Link v-for="l in links" :key="l.href" :href="l.href" class="block py-2 text-vault-200" @click="open = false">
                     {{ l.label }} <span v-if="l.badge" class="text-amber-glow">({{ l.badge }})</span>
                 </Link>
+                <button class="btn-ghost mt-2 w-full" :aria-pressed="crtOn" @click="toggleCrt">CRT effect: {{ crtOn ? 'on' : 'off' }}</button>
                 <button class="btn-ghost mt-2 w-full" @click="logout">Log out</button>
             </div>
         </header>

@@ -1,6 +1,9 @@
 import { createInertiaApp } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import { applyCrt } from '@/lib/crt';
+
+applyCrt(); // CRT screen effect, before the first page draws
 
 const appName = import.meta.env.VITE_APP_NAME || 'D100';
 
