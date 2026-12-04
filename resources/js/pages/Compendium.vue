@@ -2,8 +2,9 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 
-const props = defineProps({ tab: String, q: String, category: String, categories: Array, results: Object });
-const tabs = ['items', 'perks', 'traits', 'mutations', 'origins', 'phenotypes'];
+const props = defineProps({ tab: String, tabs: Array, q: String, category: String, categories: Array, results: Object });
+const LABELS = { npcs: 'NPCs & creatures' };
+const ABILITY_ORDER = ['W', 'I', 'L', 'D', 'C', 'A', 'P', 'E', 'S'];
 const search = ref(props.q || '');
 const cat = ref(props.category || '');
 let t;
@@ -20,21 +21,26 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
 <template>
     <Head title="Compendium" />
     <h1 class="mb-1 font-mono text-xl font-semibold text-vault-200">Compendium</h1>
-    <p class="mb-5 text-sm text-vault-400">Everything from the VDSG spreadsheet.</p>
+    <p class="mb-5 text-sm text-vault-400">
+        {{ tab === 'npcs' ? "Stat blocks from the Overseer's Handbook. Players can't see this tab." : 'Everything from the VDSG spreadsheet.' }}
+    </p>
     <div class="mb-4 flex flex-wrap items-center gap-2">
         <Link
             v-for="x in tabs"
             :key="x"
             :href="`/compendium?tab=${x}`"
             class="rounded-md border px-3 py-1.5 text-sm capitalize"
-            :class="tab === x ? 'border-pip-500 bg-pip-500/10 text-pip-300' : 'border-vault-700 text-vault-400 hover:text-vault-200'"
+            :class="[
+                tab === x ? 'border-pip-500 bg-pip-500/10 text-pip-300' : 'border-vault-700 text-vault-400 hover:text-vault-200',
+                x === 'npcs' ? 'border-amber-glow/50' : '',
+            ]"
             preserve-scroll
         >
-            {{ x }}
+            {{ LABELS[x] || x }}<span v-if="x === 'npcs'" class="ml-1 font-mono text-[10px] text-amber-glow normal-case">Overseer only</span>
         </Link>
         <input v-model="search" class="input ml-auto max-w-60" placeholder="Search by name" />
-        <select v-if="tab === 'items'" v-model="cat" class="input max-w-48">
-            <option value="">All categories</option>
+        <select v-if="tab === 'items' || tab === 'npcs'" v-model="cat" class="input max-w-48">
+            <option value="">{{ tab === 'npcs' ? 'NPCs, humanoids & creatures' : 'All categories' }}</option>
             <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
         </select>
     </div>
@@ -47,6 +53,8 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
                 <span v-if="tab === 'items'" class="font-mono text-xs text-vault-500">{{ r.section !== r.category ? r.section + ' · ' : '' }}{{ r.category }}</span>
                 <span v-if="tab === 'perks'" class="font-mono text-xs text-vault-500">{{ r.tree }} · lvl {{ r.level }}</span>
                 <span v-if="tab === 'mutations'" class="font-mono text-xs text-vault-500">{{ r.roll }}</span>
+                <span v-if="tab === 'npcs'" class="font-mono text-xs text-vault-500">{{ r.category }}<span v-if="r.type"> · {{ r.type }}</span></span>
+                <span v-if="tab === 'npcs' && r.cr" class="ml-auto font-mono text-xs text-vault-400">{{ r.cr }}</span>
                 <span v-if="tab === 'items' && r.value" class="ml-auto font-mono text-xs text-vault-400">{{ r.value }}c · {{ r.space ?? '–' }} space</span>
             </summary>
             <div class="mt-2 space-y-2 pl-1 text-sm text-vault-400">
@@ -74,6 +82,48 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
                     <p><b class="text-vault-300">Tag skills:</b> {{ r.tag_skills?.join(', ') }}</p>
                     <p><b class="text-vault-300">Feature:</b> {{ r.feature }}</p>
                     <p><b class="text-vault-300">Starting items:</b> {{ r.starting_items }}</p>
+                </template>
+                <template v-else-if="tab === 'npcs'">
+                    <div class="grid gap-x-6 gap-y-1 font-mono text-xs sm:grid-cols-4">
+                        <div><span class="text-vault-500">Size:</span> <span class="text-vault-300">{{ r.data.size || '—' }}</span></div>
+                        <div><span class="text-vault-500">AP:</span> <span class="text-vault-300">{{ r.data.ap || '—' }}</span></div>
+                        <div class="sm:col-span-2"><span class="text-vault-500">Movement:</span> <span class="text-vault-300">{{ (r.data.movement || '—').replaceAll('\n', ', ') }}</span></div>
+                    </div>
+                    <div v-if="Object.keys(r.data.abilities || {}).length" class="grid grid-cols-9 gap-1 text-center">
+                        <div v-for="k in ABILITY_ORDER" :key="k" class="rounded border border-vault-700 py-1">
+                            <div class="font-mono text-[10px] text-vault-500">{{ k }}</div>
+                            <div class="font-mono text-sm text-pip-300">{{ r.data.abilities[k] ?? '–' }}</div>
+                        </div>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <div class="label">Hit points <span class="normal-case">(soak / hp)</span></div>
+                            <ul v-if="r.data.hit_locations?.length" class="font-mono text-xs text-vault-300">
+                                <li v-for="l in r.data.hit_locations" :key="l.label">{{ l.label }}: {{ l.soak ? l.soak + ' / ' : '' }}{{ l.hp }}</li>
+                            </ul>
+                            <p v-else class="font-mono text-xs whitespace-pre-line text-vault-300">{{ r.data.hit_points || '—' }}</p>
+                        </div>
+                        <div>
+                            <div class="label">Defense dice</div>
+                            <p class="font-mono text-xs whitespace-pre-line text-vault-300">{{ r.data.defense || '—' }}</p>
+                        </div>
+                    </div>
+                    <div v-if="r.data.skills_text">
+                        <div class="label">Skills</div>
+                        <p class="font-mono text-xs text-vault-300">{{ r.data.skills_text.split('\n').filter((l) => !/^-+$/.test(l)).join(' · ') }}</p>
+                    </div>
+                    <div v-if="r.data.traits">
+                        <div class="label">Traits, perks & abilities</div>
+                        <p class="text-xs whitespace-pre-line text-vault-300">{{ r.data.traits }}</p>
+                    </div>
+                    <div v-if="r.data.attacks">
+                        <div class="label">Attacks</div>
+                        <p class="text-xs whitespace-pre-line text-vault-300">{{ r.data.attacks }}</p>
+                    </div>
+                    <div v-if="r.data.loot">
+                        <div class="label">Loot</div>
+                        <p class="text-xs text-vault-300">{{ r.data.loot }}</p>
+                    </div>
                 </template>
                 <template v-else>
                     <p>{{ r.description }}</p>
