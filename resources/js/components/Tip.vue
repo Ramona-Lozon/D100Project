@@ -11,7 +11,7 @@ const open = ref(false);
     <span class="inline-flex align-middle">
         <button
             type="button"
-            class="ml-1 grid h-4 w-4 shrink-0 place-items-center rounded-full border border-vault-500 font-mono text-[9px] leading-none text-vault-400 hover:border-pip-400 hover:text-pip-300"
+            class="ml-1 grid h-4 w-4 shrink-0 place-items-center border border-vault-500 font-mono text-[9px] leading-none text-vault-400 hover:border-pip-400 hover:text-pip-300"
             :title="text"
             :aria-label="`About ${title}`"
             @click.stop.prevent="open = true"

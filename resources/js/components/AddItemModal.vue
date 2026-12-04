@@ -37,7 +37,7 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
 <template>
     <Modal title="Add item" wide @close="emit('close')">
         <input v-model="q" class="input" placeholder="Search the catalogue: stimpak, 10mm, leather armour…" autofocus />
-        <div v-if="results.length && !form.name" class="mt-2 max-h-72 divide-y divide-vault-800 overflow-y-auto rounded-md border border-vault-700">
+        <div v-if="results.length && !form.name" class="mt-2 max-h-72 divide-y divide-vault-800 overflow-y-auto border border-vault-700">
             <button v-for="r in results" :key="r.id" class="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-vault-800" @click="pick(r)">
                 <span class="text-vault-200">{{ r.name }}</span>
                 <span class="font-mono text-xs text-vault-500">{{ r.section !== r.category ? r.section + ' · ' : '' }}{{ r.category }}<span v-if="r.value"> · {{ r.value }}c</span></span>
@@ -46,7 +46,7 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
         <button v-if="q && !form.name" class="mt-2 text-sm text-pip-400 hover:underline" @click="custom">Not in the list? Add “{{ q }}” as a custom item</button>
 
         <div v-if="form.name" class="mt-4 space-y-3">
-            <div class="rounded-md border border-vault-700 p-3">
+            <div class="border border-vault-700 p-3">
                 <div class="flex items-center justify-between">
                     <span class="font-semibold text-vault-200">{{ form.name }}</span>
                     <button class="text-xs text-vault-400 hover:text-pip-300" @click="form.reset(); picked = null">Change</button>

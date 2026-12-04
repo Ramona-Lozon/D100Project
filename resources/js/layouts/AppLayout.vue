@@ -27,7 +27,7 @@ const logout = () => router.post('/logout');
         <header class="sticky top-0 z-30 border-b border-vault-700 bg-vault-950/90 backdrop-blur">
             <div class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
                 <Link href="/" class="flex items-center gap-2">
-                    <span class="grid h-8 w-8 place-items-center rounded border border-pip-500/60 font-mono text-sm font-bold text-pip-400">
+                    <span class="grid h-8 w-8 place-items-center border border-pip-500/60 font-mono text-sm font-bold text-pip-400">
                         D%
                     </span>
                     <span class="font-mono text-sm font-semibold tracking-[0.2em] text-vault-200 uppercase">D100 Terminal</span>
@@ -37,13 +37,13 @@ const logout = () => router.post('/logout');
                         v-for="l in links"
                         :key="l.href"
                         :href="l.href"
-                        class="relative rounded px-3 py-1.5 text-sm transition"
+                        class="relative px-3 py-1.5 text-sm transition"
                         :class="l.match(page.url.split('?')[0]) ? 'bg-vault-800 text-pip-300' : 'text-vault-300 hover:text-pip-300'"
                     >
                         {{ l.label }}
                         <span
                             v-if="l.badge"
-                            class="ml-1 rounded-full bg-amber-glow px-1.5 py-0.5 font-mono text-[10px] font-bold text-vault-950"
+                            class="ml-1 bg-amber-glow px-1.5 py-0.5 font-mono text-[10px] font-bold text-vault-950"
                             >{{ l.badge }}</span
                         >
                     </Link>

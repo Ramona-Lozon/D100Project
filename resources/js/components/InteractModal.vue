@@ -136,7 +136,7 @@ const send = (extra = {}) => {
 
 <template>
     <Modal :title="`${a ? a.name : 'Overseer'} → ${t.name}`" wide @close="emit('close')">
-        <p v-if="!myTurn" class="rounded border border-amber-glow/40 p-3 text-sm text-amber-glow">
+        <p v-if="!myTurn" class="border border-amber-glow/40 p-3 text-sm text-amber-glow">
             It's not {{ a ? a.name + "'s" : 'your' }} turn. You can react to attacks against your characters, and change your own sheet, but interacting has to wait for the Overseer to give you the turn.
         </p>
         <p v-else-if="!options.length" class="text-sm text-vault-400">Highlight one of your characters first, then interact with {{ t.name }}.</p>
@@ -253,7 +253,7 @@ const send = (extra = {}) => {
             </div>
             <div v-if="action === 'new_item'" class="space-y-2">
                 <input v-model="q" class="input" placeholder="Search the catalogue…" />
-                <div v-if="results.length && !f.catalogue_item" class="max-h-48 divide-y divide-vault-800 overflow-y-auto rounded border border-vault-700">
+                <div v-if="results.length && !f.catalogue_item" class="max-h-48 divide-y divide-vault-800 overflow-y-auto border border-vault-700">
                     <button v-for="r in results" :key="r.id" class="block w-full px-3 py-1.5 text-left text-sm hover:bg-vault-800" @click="f.catalogue_item = r; f.name = r.name">
                         {{ r.name }} <span class="text-xs text-vault-500">{{ r.category }}</span>
                     </button>

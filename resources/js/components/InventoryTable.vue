@@ -38,7 +38,7 @@ const drop = (item) => confirm(`Drop ${item.name}?`) && router.delete(`/characte
                             :value="item.quantity"
                             type="number"
                             min="1"
-                            class="w-16 rounded border border-vault-700 bg-vault-950 px-1 py-0.5 text-center font-mono text-xs"
+                            class="w-16 border border-vault-700 bg-vault-950 px-1 py-0.5 text-center font-mono text-xs"
                             :aria-label="`Quantity of ${item.name}`"
                             @change="update(item, { quantity: Number($event.target.value) })"
                         />

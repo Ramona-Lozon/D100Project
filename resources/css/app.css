@@ -17,7 +17,7 @@
     --color-vault-500: #4b6b58;
     --color-vault-400: #7d9a88;
     --color-vault-300: #b3c8ba;
-    --color-vault-200: #dbe7df;
+    --color-vault-200: #669876;
 
     --color-pip-500: #35d47a;
     --color-pip-400: #5ee89a;
@@ -33,13 +33,13 @@ html {
 
 body {
     background:
-        radial-gradient(1200px 600px at 20% -10%, rgb(53 212 122 / 0.06), transparent 60%),
+        radial-gradient(1200px 600px at 40% -10%, rgba(1, 255, 111, 0.256), transparent 90%),
         var(--color-vault-950);
     min-height: 100vh;
 }
 
 @utility panel {
-    @apply rounded-lg border border-vault-700 bg-vault-900/90 shadow-[0_0_0_1px_rgb(0_100_0/0.4)];
+    @apply border border-vault-200 bg-vault-900/90 shadow-[0_0_0_1px_rgb(0_100_0/0.9)];
 }
 
 @utility panel-title {
@@ -47,7 +47,7 @@ body {
 }
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition
+    @apply inline-flex items-center justify-center gap-2 border px-3 py-1.5 text-sm font-medium transition
         focus:outline-none focus-visible:ring-2 focus-visible:ring-pip-400/60 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
@@ -64,7 +64,7 @@ body {
 }
 
 @utility input {
-    @apply w-full rounded-md border border-vault-600 bg-vault-950 px-3 py-1.5 text-sm text-vault-200 placeholder:text-vault-500
+    @apply w-full border border-vault-600 bg-vault-950 px-3 py-1.5 text-sm text-vault-200 placeholder:text-vault-500
         focus:border-pip-500 focus:ring-1 focus:ring-pip-500 focus:outline-none;
 }
 
@@ -73,7 +73,7 @@ body {
 }
 
 @utility chip {
-    @apply inline-flex items-center rounded border border-vault-600 px-1.5 py-0.5 font-mono text-[11px] text-vault-300;
+    @apply inline-flex items-center border border-vault-600 px-1.5 py-0.5 font-mono text-[11px] text-vault-300;
 }
 
 @utility error {
