@@ -33,17 +33,17 @@ html {
 
 body {
     background:
-        radial-gradient(1200px 600px at 40% -10%, rgba(1, 255, 111, 0.256), transparent 90%),
+        radial-gradient(150vw 150vh at 50% 50%, rgba(24, 137, 73, 0.573), transparent 100%),
         var(--color-vault-950);
     min-height: 100vh;
 }
 
 @utility panel {
-    @apply border border-vault-200 bg-vault-900/90 shadow-[0_0_0_1px_rgb(0_100_0/0.9)];
+    @apply border border-vault-900 bg-vault-900/40 shadow-[0_0_0_1px_rgb(0_100_0/0.9)];
 }
 
 @utility panel-title {
-    @apply font-mono text-xs font-semibold tracking-[0.18em] text-pip-400 uppercase;
+    @apply font-mono text-xs font-semibold tracking-[0.18em] text-vault-200 uppercase;
 }
 
 @utility btn {
@@ -52,7 +52,7 @@ body {
 }
 
 @utility btn-primary {
-    @apply btn border-pip-500 bg-pip-500 text-vault-950 hover:bg-pip-400;
+    @apply btn border-pip-500 bg-pip-500/10 text-vault-200 hover:bg-pip-400;
 }
 
 @utility btn-ghost {
@@ -64,16 +64,16 @@ body {
 }
 
 @utility input {
-    @apply w-full border border-vault-600 bg-vault-950 px-3 py-1.5 text-sm text-vault-200 placeholder:text-vault-500
+    @apply w-full border border-vault-900 bg-vault-950/1 px-3 py-1.5 text-sm text-vault-200 placeholder:text-vault-200
         focus:border-pip-500 focus:ring-1 focus:ring-pip-500 focus:outline-none;
 }
 
 @utility label {
-    @apply mb-1 block font-mono text-[11px] tracking-[0.14em] text-vault-400 uppercase;
+    @apply mb-1 block font-mono text-[11px] tracking-[0.14em] text-vault-200 uppercase;
 }
 
 @utility chip {
-    @apply inline-flex items-center border border-vault-600 px-1.5 py-0.5 font-mono text-[11px] text-vault-300;
+    @apply inline-flex items-center border border-vault-900 px-1.5 py-0.5 font-mono text-[11px] text-vault-200;
 }
 
 @utility error {
