@@ -1,0 +1,1028 @@
+[
+  {
+    "name": "Combat Reflexes",
+    "tree": "Agility",
+    "level": 1,
+    "ability_requirement": "Agility 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "you have an additional reaction you can use per turn."
+  },
+  {
+    "name": "Evasive Footwork",
+    "tree": "Agility",
+    "level": 1,
+    "ability_requirement": "Agility 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "When your character provokes an attack of opportunity, you can expend a special die to no longer provoke the attack."
+  },
+  {
+    "name": "Uncanny Dodge",
+    "tree": "Agility",
+    "level": 1,
+    "ability_requirement": "Agility 8",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "any area of effect damage you take is reduced by a number equal to your agility score."
+  },
+  {
+    "name": "Bullseye",
+    "tree": "Archery",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 35",
+    "misc_requirement": null,
+    "description": "When rolling Special die to increase the likelihood of an archery attack roll’s success, the result of the first Special die rolled is also added to the damage if it hits."
+  },
+  {
+    "name": "Multi-Shot",
+    "tree": "Archery",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 40",
+    "misc_requirement": null,
+    "description": "When making a ranged attack roll with a bow, you can sacrifice a special die and fire up to 3 arrows with a single attack roll. These arrows can strike different targets as long as they are in adjacent spaces. The effects of sharpshooter do not enhance this ability. If you take this perk a second time, up to 4 arrows can be fired with one attack roll."
+  },
+  {
+    "name": "Multi-Target",
+    "tree": "Archery",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 55",
+    "misc_requirement": "Multi-shot Perk",
+    "description": "When using Multi-shot, the arrows can strike different targets as long as they are within 30 ft of each other."
+  },
+  {
+    "name": "Overdraw",
+    "tree": "Archery",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 25",
+    "misc_requirement": null,
+    "description": "when using archery weapons, you can declare an overdraw before an attack, if this attack hits you can add your strength ability die to the damage."
+  },
+  {
+    "name": "Sharpshooter",
+    "tree": "Archery",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 50",
+    "misc_requirement": null,
+    "description": "Attacking at long range only imposes a 1d10 penalty on your archery attack rolls, and when shooting at a target in cover with a bow you get a 1d10 bonus."
+  },
+  {
+    "name": "Walking Artillery",
+    "tree": "Archery",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 65",
+    "misc_requirement": "Multi-shot\nSharpshooter",
+    "description": "Multi-shot is now enhanced by sharpshooter, imposing only a 1d10 penalty at long range. If you know the approximate location but lack line of sight with a target that is at long range, you can shoot at them with a 2d10 penalty as long as they do not have cover over their heads."
+  },
+  {
+    "name": "Falcon Hand",
+    "tree": "Archery, Dexterity",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Archery 25",
+    "misc_requirement": null,
+    "description": "When an Arrow, Bolt or thrown weapon is fired/thrown at your character or at a target in an adjacent space to your character, you may sacrifice a special die and use their reaction to attempt to catch the projectile. in order to catch it you must succed on a Sleight of Hand or Archery Check, you can then make an attack with whatever you caught, or throw the item away from you."
+  },
+  {
+    "name": "Armour Master",
+    "tree": "Armour",
+    "level": 3,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Choose one weight type of armour (Light, medium or heavy). Armour of that class now gives you a 1d4 bonus to your defense die when worn. This affects body armour and not helmets. This perk can be taken once per armour weight class, but it cannot be stacked onto one weight class."
+  },
+  {
+    "name": "Balanced Protection",
+    "tree": "Armour",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Armour Master\n(Medium) Perk",
+    "description": "Medium weight Armour now has a maximum Agility Defense die of 1d10"
+  },
+  {
+    "name": "Heavyweight",
+    "tree": "Armour",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Armour Master \n(Heavy) Perk",
+    "description": "while wearing heavy weight armour, you have a 3d10 bonus to checks made to resist being knocked prone."
+  },
+  {
+    "name": "Scoundrel",
+    "tree": "Bad Karma\nCharisma",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "As long as you have negative karma, you gain a 1d10 bonus die to persuasion, deception, and intimidation checks."
+  },
+  {
+    "name": "Hip Shooter",
+    "tree": "Big Guns",
+    "level": 4,
+    "ability_requirement": "Strength 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "The Hit Threshold of bullet dice is increased by 1 while standing and not using a weapon mount or resting your weapon"
+  },
+  {
+    "name": "Lead Hose",
+    "tree": "Big Guns",
+    "level": 3,
+    "ability_requirement": null,
+    "skill_requirement": "Big Guns 30",
+    "misc_requirement": null,
+    "description": "when making a burst attack using the big guns skill, you can increase the rate of fire by 2"
+  },
+  {
+    "name": "Size Matters",
+    "tree": "Big Guns",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": "Big Guns 45",
+    "misc_requirement": null,
+    "description": "When using weapons that have the Heavy (Strength) requirement, your gain +10% to your critical hit threshold"
+  },
+  {
+    "name": "Encouragement",
+    "tree": "Charisma",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Inspiring Perk",
+    "description": "When an ally within 60ft that can clearly see and hear you makes a check or attack roll, You can offer encouragement and transfer a special die to their Check."
+  },
+  {
+    "name": "Hold The Line",
+    "tree": "Charisma",
+    "level": 3,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "indicate a circular area that is 8\"/spaces in diameter as a free action on your turn. As long as your character is within this space, they and any allies within this space gain a bonus die to attack rolls, defense die, and checks made to resist damage or negative status effects or conditions. This bonus die is equal to your character’s Charisma Ability Die."
+  },
+  {
+    "name": "Impartial Mediation",
+    "tree": "Charisma",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Nuetral Karma",
+    "description": "As long as you have 0 (neutral) karma, you gain a 1d10 bonus die to all Persuasion, Deception and Intimidation checks"
+  },
+  {
+    "name": "Inspiring",
+    "tree": "Charisma",
+    "level": 1,
+    "ability_requirement": "Charisma 7",
+    "skill_requirement": null,
+    "misc_requirement": "Hold The Line Perk",
+    "description": "you can spend 3ap on your turn to inspire those around you. any friendly character that can see or hear you when you do this have a bonus die equal to your Charisma Ability Die they can use on an attack roll or ability check for the rest of the encounter"
+  },
+  {
+    "name": "Rally",
+    "tree": "Charisma",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Inspiring Perk",
+    "description": "when iusing you inspire perk, all allies that can see or hear you within 60ft gain 1d4 bonus to all their damage rolls for the rest of the encounter."
+  },
+  {
+    "name": "Silver Tongued Devil",
+    "tree": "Charisma",
+    "level": 1,
+    "ability_requirement": "Charisma 7",
+    "skill_requirement": "Persuasion 40",
+    "misc_requirement": null,
+    "description": "Your critical success range is increased by 10% when using the persuasion skill"
+  },
+  {
+    "name": "Cleaver",
+    "tree": "CQB",
+    "level": 5,
+    "ability_requirement": "Strength 6",
+    "skill_requirement": "Melee or \nUnarmed 30",
+    "misc_requirement": null,
+    "description": "If you kill an opponent with a melee attack, you gain a bonus Melee attack that does not cost any AP against an enemy within you are adjacent to, you cannot move before making your bonus attack."
+  },
+  {
+    "name": "Savage Attacker",
+    "tree": "CQB",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Melee 30 or \nUnarmed 30",
+    "misc_requirement": null,
+    "description": "When determining damage for melee and unarmed attacks, you can reroll 1 and 2's, but must take the new result."
+  },
+  {
+    "name": "Slayer",
+    "tree": "CQB",
+    "level": 10,
+    "ability_requirement": null,
+    "skill_requirement": "Melee 50 or\nUnarmed 50",
+    "misc_requirement": null,
+    "description": "The action point cost of melee and unarmed attacks is reduced by 1, to a minimum of 2."
+  },
+  {
+    "name": "Die Hard",
+    "tree": "Endurance",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Indomitable Perk",
+    "description": "when a hit location is reduced to 0 hit points you can expend a Special Die and make a Stamina Check to resist that limb becoming crippled. If you succeed, you drop to one hit point instead of 0 for that hit location."
+  },
+  {
+    "name": "Fast Metabolism",
+    "tree": "endurance",
+    "level": 1,
+    "ability_requirement": "Endurance 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "you gain +1 hp regained per turn while a healing die is active."
+  },
+  {
+    "name": "Indomitable",
+    "tree": "Endurance",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "When making a Stamina check to resist status effects, conditions, or damage, you can spend an Ability Die reroll a failed check once but must take the new result."
+  },
+  {
+    "name": "Life Giver",
+    "tree": "Endurance",
+    "level": 1,
+    "ability_requirement": "Endurance 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You have +2 maximum hit points in every hit location"
+  },
+  {
+    "name": "Solar Powered",
+    "tree": "Endurance",
+    "level": 8,
+    "ability_requirement": "Endurance 8",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You regenerate 1 hit point in every hit location every hour while exposed to direct sunlight, are immune to sunburns, and have a perfect tan 24/7."
+  },
+  {
+    "name": "Demolition Expert",
+    "tree": "explosives",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Explosives 40",
+    "misc_requirement": null,
+    "description": "If a damage roll for an explosive weapon lands on 1 or 2, it can be rerolled but you must take the new result."
+  },
+  {
+    "name": "Heave, Ho!",
+    "tree": "Explosives",
+    "level": 1,
+    "ability_requirement": "Strength 6",
+    "skill_requirement": "Explosives 30",
+    "misc_requirement": null,
+    "description": "Throwing an object or grenade at long range does not impose any penalties."
+  },
+  {
+    "name": "Hit the Deck",
+    "tree": "Explosives",
+    "level": 1,
+    "ability_requirement": "Perception 6\nAgility 6",
+    "skill_requirement": "Explosives 30",
+    "misc_requirement": null,
+    "description": "You gain a 2d10 bonus die when rolling Dodge Checks to avoid area of effect damage."
+  },
+  {
+    "name": "Splash Damage",
+    "tree": "Explosives",
+    "level": 8,
+    "ability_requirement": null,
+    "skill_requirement": "Explosives 50",
+    "misc_requirement": null,
+    "description": "You gain a 1d6 bonus to shrapnel damage on all explosives, and all energy based explosives have 5ft added to their effective radius."
+  },
+  {
+    "name": "Channel Radiation",
+    "tree": "ghoul",
+    "level": 1,
+    "ability_requirement": "ghoul phenotype",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "on your turn you can spend 3 action points to a character that is adjacent to you, they can contest your roll with a Dodge check. If you succeed on the attack you touch them, and can channel up to 1000 rads into them, reducing your rad count by that much."
+  },
+  {
+    "name": "Radburst",
+    "tree": "ghoul",
+    "level": 1,
+    "ability_requirement": "ghoul phenotype",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "on your turn you can spend 6 action points to channel your radiation into a burst in a 10\"/space diameter. Any creatures cuaght in this burst all take an amount of radiation equal to the amount you channelled into the burst. Any ghouls withing this burst gain a healing die equal to the die from your Radioactive Healing feature."
+  },
+  {
+    "name": "radiation powered",
+    "tree": "ghoul",
+    "level": 1,
+    "ability_requirement": "ghoul phenotype",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "you can lower your rad count by 25 and automatically succeed on a Stamina Check to resist Fatigue, Starvation or Dehydration."
+  },
+  {
+    "name": "reverse-necrosis",
+    "tree": "ghoul",
+    "level": 1,
+    "ability_requirement": "ghoul phenotype",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "you gain a 1d6 healing die when using your Radioactive Healing feature."
+  },
+  {
+    "name": "Purifier",
+    "tree": "Good Karma",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Good Karma",
+    "description": "Your critical hit chance is doubled and you gain 1d10 bonus die when attacking abomination type enemies such as Chimeras or Centaurs."
+  },
+  {
+    "name": "Curve The Bullet",
+    "tree": "Handgun",
+    "level": 8,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 55",
+    "misc_requirement": null,
+    "description": "by spending a special point, you can ignore the cover modifier of a target when determining a handgun attack roll."
+  },
+  {
+    "name": "Gunslinger",
+    "tree": "Handgun",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 40",
+    "misc_requirement": null,
+    "description": "When attacking with a handgun type weapon you can expend an ability die and instead of adding it to the attack roll, you can add it to the damage if it hits, if your attack misses you still lose the ability die."
+  },
+  {
+    "name": "Pistol Whip",
+    "tree": "Handgun",
+    "level": 3,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 35",
+    "misc_requirement": null,
+    "description": "for the cost of 3ap, you can make a melee attack using a pistol in your hand that deals 1d6 normal damage and uses the handgun skill to determine if the attack hits."
+  },
+  {
+    "name": "Steady Hand",
+    "tree": "Handgun",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 40",
+    "misc_requirement": null,
+    "description": "the effective range of handgun type weaons is increased by 4\""
+  },
+  {
+    "name": "quickdraw",
+    "tree": "handgun",
+    "level": 1,
+    "ability_requirement": "Agility 6",
+    "skill_requirement": "Handguns 25",
+    "misc_requirement": null,
+    "description": "Drawing or holstering a handgun costs 0 AP. You get a 1d10 bonus on any roll to draw first in a standoff or surprise round."
+  },
+  {
+    "name": "Gunfighter",
+    "tree": "handgun",
+    "level": 3,
+    "ability_requirement": "Agility 7",
+    "skill_requirement": "Handguns 35",
+    "misc_requirement": null,
+    "description": "When an enemy within 4\" attacks you, you can use your reaction to fire back with a handgun after their attack resolves, at a 1d10 penalty, as long as you have a handgun equipped."
+  },
+  {
+    "name": "The Standoff",
+    "tree": "handgun",
+    "level": 7,
+    "ability_requirement": "Charisma 6",
+    "skill_requirement": "Handguns 50",
+    "misc_requirement": null,
+    "description": "Spend 3 AP to call out one enemy who can hear you. Until the encounter ends, you have a 1d10 bonus to hit them, and they take a 1d10 penalty attacking anyone but you."
+  },
+  {
+    "name": "Dead Man's Hand",
+    "tree": "handgun",
+    "level": 10,
+    "ability_requirement": "Luck 7",
+    "skill_requirement": "Hanguns 60",
+    "misc_requirement": "Gunfighter Perk",
+    "description": "Once per encounter, when a hit location would drop to 0 HP, you can use your reaction to make one handgun attack with a 3d10 bonus before the damage resolves."
+  },
+  {
+    "name": "Walker",
+    "tree": "handgun",
+    "level": 3,
+    "ability_requirement": "Agility 6",
+    "skill_requirement": "Handguns 30",
+    "misc_requirement": null,
+    "description": "Your run-and-gun penalty with handguns drops by 1d10. That means no penalty while walking and 1d10 while running."
+  },
+  {
+    "name": "Called it",
+    "tree": "handgun",
+    "level": 3,
+    "ability_requirement": "Perception 6",
+    "skill_requirement": "Handguns 35",
+    "misc_requirement": null,
+    "description": "Called shots with handguns need one fewer Level of Success (minimum 1)."
+  },
+  {
+    "name": "Trick Shot",
+    "tree": "handgun",
+    "level": 6,
+    "ability_requirement": "Perception 7",
+    "skill_requirement": "Handguns 50",
+    "misc_requirement": null,
+    "description": "Spend a Special die to shoot an object instead of a creature: a weapon from someone's hand, a rope, a light, a lock. A target holding the item must pass a Dexterity check or drop it."
+  },
+  {
+    "name": "Double Tap",
+    "tree": "handgun",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 45",
+    "misc_requirement": null,
+    "description": "Once per turn, after hitting a target with a semi-automatic handgun, you can fire at the same target again as a bonus action."
+  },
+  {
+    "name": "Fan the Hammer",
+    "tree": "handgun",
+    "level": 3,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 40",
+    "misc_requirement": null,
+    "description": "as long as you have nothing in your off hand, you can fire single action revolvers using burst fire, for every 3ap spend 3 shots can be fired from the revolver."
+  },
+  {
+    "name": "Space Cowboy",
+    "tree": "handgun",
+    "level": 4,
+    "ability_requirement": null,
+    "skill_requirement": "Science 30, Handguns 35",
+    "misc_requirement": null,
+    "description": "the base critical hit threshold of energy based pistols is doubled."
+  },
+  {
+    "name": "High Noon",
+    "tree": "handgun",
+    "level": 12,
+    "ability_requirement": null,
+    "skill_requirement": "Handguns 70",
+    "misc_requirement": "Quickdraw Perk",
+    "description": "Once per day, spend all your remaining AP (minimum 6) to fire one handgun shot at every enemy you can see, each at a 1d10 penalty. Ammo is used per shot."
+  },
+  {
+    "name": "Grim Reaper's Sprint",
+    "tree": "high level",
+    "level": 12,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Every time you reduce a creature to 0 hit points in combat you gain 3 Action Points."
+  },
+  {
+    "name": "Pyromaniac",
+    "tree": "Incendiary",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Your critical hit threshold is doubled when using flame based weapons such as flamethrowers, incendiary rounds and explosives, or the shishkebab."
+  },
+  {
+    "name": "Entomologist",
+    "tree": "intelligence",
+    "level": 1,
+    "ability_requirement": "Intelligence 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You deal an extra 1d4 damage against bugs on all attack rolls and your critical success chance is increased by 10% when making attacks against bugs"
+  },
+  {
+    "name": "Center of Mass",
+    "tree": "Long Gun",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": "Long Guns 40",
+    "misc_requirement": null,
+    "description": "if you get a critical hit or roll maximum damage with a Long Gun, the target must also succeed on an Endurance Check or be knocked prone."
+  },
+  {
+    "name": "Commando",
+    "tree": "Long Gun",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": "Long Guns 30",
+    "misc_requirement": null,
+    "description": "When firing using burst mode, you can increase the weapon's rate of fire by 1"
+  },
+  {
+    "name": "Point Blank Shot",
+    "tree": "Long Gun",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Long Gun 55",
+    "misc_requirement": null,
+    "description": "Shooting at a target in an adjacent space with a long gun no longer imposes a 3d10 penalty on your attack rolls."
+  },
+  {
+    "name": "Shotgun Surgeon",
+    "tree": "Long Gun",
+    "level": 1,
+    "ability_requirement": "Perception 7",
+    "skill_requirement": "Long Gun 30",
+    "misc_requirement": null,
+    "description": "Usually each die of a shotshell blast is counted separately against the soak of a target, with this perk you can sacrifice one damage dice, rolling it instead to determine Soak Negation for the attack."
+  },
+  {
+    "name": "Spotter",
+    "tree": "Long Gun",
+    "level": 1,
+    "ability_requirement": "Perception 6",
+    "skill_requirement": "Long Guns 45",
+    "misc_requirement": null,
+    "description": "you can spend 3ap on your turn while adjacent to an ally and select a target you can see. if your ally is using a Long Gun they ignore the long range penalty when attacking that targets, and have a 1d10 bonus to hit it."
+  },
+  {
+    "name": "better criticals",
+    "tree": "Luck",
+    "level": 8,
+    "ability_requirement": "Luck 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Criticals deal x3 damage"
+  },
+  {
+    "name": "Finesse",
+    "tree": "Luck",
+    "level": 1,
+    "ability_requirement": "Dexterity 7\nLuck 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Your critical threat range for all attacks is increased by 5%"
+  },
+  {
+    "name": "Fortune Finder",
+    "tree": "Luck",
+    "level": 1,
+    "ability_requirement": "Luck 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You roll an extra 2d6 when determining how many caps can be looted from an area or object."
+  },
+  {
+    "name": "Scrounger",
+    "tree": "Luck",
+    "level": 1,
+    "ability_requirement": "Luck 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You roll an extra 2d6 whenever determining how much ammunition can be looted from an object or area"
+  },
+  {
+    "name": "Field Medic",
+    "tree": "Medicine",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Medicine 25",
+    "misc_requirement": null,
+    "description": "when you make a medicine check to heal a target, instead of raising it to 1hp the hit location gains a 1d4 healing die."
+  },
+  {
+    "name": "Field Surgeon",
+    "tree": "Medicine",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Field Medic Perk",
+    "description": "If you fail a medicine check to heal a hit location and fail the roll, you only restore 1hp to that hit location."
+  },
+  {
+    "name": "Pharmacist",
+    "tree": "Medicine",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Medicine 45",
+    "misc_requirement": null,
+    "description": "when crafting chems and remedies, you craft twice as much for the same ingredients."
+  },
+  {
+    "name": "Bulwark",
+    "tree": "Melee",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You can add your shield's Defense Die to any dodge checks you make to reduce or avoid damage."
+  },
+  {
+    "name": "Chain artist",
+    "tree": "Melee",
+    "level": 5,
+    "ability_requirement": "Dexterity 6",
+    "skill_requirement": "Melee 40",
+    "misc_requirement": null,
+    "description": "You gain 1d4 more damage when using rippers, rip-swords and chainsaws"
+  },
+  {
+    "name": "Duelist",
+    "tree": "Melee",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Melee 20",
+    "misc_requirement": null,
+    "description": "shields gain 1d4 to their armour dice, and weapons have 1d6 added to their defense dice."
+  },
+  {
+    "name": "Flourish",
+    "tree": "Melee",
+    "level": 5,
+    "ability_requirement": null,
+    "skill_requirement": "Melee 30",
+    "misc_requirement": null,
+    "description": "If you score a critical hit in melee combat, you also gain a bonus attack with the same weapon that costs no Action Points, you cannot move before you take this attack."
+  },
+  {
+    "name": "Iron Curtain",
+    "tree": "Melee",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Bulwark PErk",
+    "description": "any shield you use has +2 added to its soak."
+  },
+  {
+    "name": "Ring The Bell",
+    "tree": "Melee",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Melee 40",
+    "misc_requirement": null,
+    "description": "When making an attack with a melee or a shield, you can spend an ability die. If the attack hits, the target must make a Endurance Check contested against your attack roll. If they fail, they are stunned and lose 3ap from the start of their next turn."
+  },
+  {
+    "name": "Unstoppable Force",
+    "tree": "Melee/Unarmed",
+    "level": 1,
+    "ability_requirement": "Strength 8",
+    "skill_requirement": "Melee 40 or \nUnarmed 40",
+    "misc_requirement": null,
+    "description": "When making a melee or unarmed attack, you can spend an ability die and ignore any parry dice the target has. if the attack hits, you can roll the ability die based on your strength and add it to the damage of the attack."
+  },
+  {
+    "name": "Big Mouth",
+    "tree": "Misc",
+    "level": 1,
+    "ability_requirement": "End 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "you can shove a lot in your mouth and eat very fast. Any food that costs 6 ap to eat costs 3 ap for you to eat."
+  },
+  {
+    "name": "Nerves of Steel",
+    "tree": "Misc",
+    "level": 8,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "if you are facing 3 or more opponents, you gain 1d10 bonus to all attack rolls."
+  },
+  {
+    "name": "Weapon Handling",
+    "tree": "Misc",
+    "level": 8,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Reduces the strength requirement of weapons by 1 point"
+  },
+  {
+    "name": "Blind Fight",
+    "tree": "Perception",
+    "level": 1,
+    "ability_requirement": "Perception 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "when in dim light, darkness or when blinded you negate 1d10 from the attack roll penalty."
+  },
+  {
+    "name": "Rad Resistance",
+    "tree": "Rad Resistance",
+    "level": 1,
+    "ability_requirement": "Endurance 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Your base radiation soak increases by +2r."
+  },
+  {
+    "name": "Lead Belly",
+    "tree": "Radiation",
+    "level": 1,
+    "ability_requirement": "Endurance 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You do not gain radiation from ingested items."
+  },
+  {
+    "name": "Rad Absorbing",
+    "tree": "Radiation",
+    "level": 8,
+    "ability_requirement": "Endurance 8",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Every time you eat or drink, you lose 50 rads."
+  },
+  {
+    "name": "Rad Child",
+    "tree": "Radiation",
+    "level": 8,
+    "ability_requirement": "Endurance 8",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Higher your radiation level, the faster your healing rate. For every 200 Rads you have taken you gain +1 extra hit points per round while a healing die is active.."
+  },
+  {
+    "name": "Dead Eye",
+    "tree": "Ranged",
+    "level": 3,
+    "ability_requirement": "Perception 7\nDexterity 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "If you roll a 1 on a ranged attack's damage roll, you can reroll it but must take the new result."
+  },
+  {
+    "name": "In My Sights",
+    "tree": "Ranged",
+    "level": 6,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "When you take the aim action in combat against a target and hit it, the next attack against the same target will still have the aiming bonus applied to it."
+  },
+  {
+    "name": "Rapid Reload",
+    "tree": "Ranged",
+    "level": 1,
+    "ability_requirement": "Dexterity 8",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Reloading costs 1 less Action Point, to a minimum of 2. when reloading loading weapons that have an AP cost for every bullet loaded, you can add up all the ap spent that turn on reloading and reduce the total by 2, to a minimum of 2."
+  },
+  {
+    "name": "Sniper",
+    "tree": "Ranged",
+    "level": 6,
+    "ability_requirement": "Perception 7",
+    "skill_requirement": null,
+    "misc_requirement": "Deadeye Perk",
+    "description": "Your critical threat range is increased by 10% while not using burst fire"
+  },
+  {
+    "name": "Walking Fire",
+    "tree": "Ranged",
+    "level": 2,
+    "ability_requirement": "Perception 5",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "The Hit Threshold of bullet dice is increased by 1."
+  },
+  {
+    "name": "Robotics Expert",
+    "tree": "Science",
+    "level": 1,
+    "ability_requirement": "Intelligence 6",
+    "skill_requirement": "Science 40",
+    "misc_requirement": null,
+    "description": "You can reprogram robots, placing them under your command. If the robots are hostile, you must either sneak up on them undetected, or restrain them somehow, and make a Science Check. if this succeeds you can deactivate the robot or put it under your command. If you find inactive robots, you can make a science check to try to get them working again."
+  },
+  {
+    "name": "Intense Training",
+    "tree": "stat progression",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Increase one of your SPECIAL stats by 1 point, This perk can be taken up to 10 times."
+  },
+  {
+    "name": "Ghost",
+    "tree": "Stealth",
+    "level": 1,
+    "ability_requirement": "Agility 7",
+    "skill_requirement": "Sneak 50",
+    "misc_requirement": null,
+    "description": "If you fail a Stealth check, you can expend a ability die and reroll the Stealth Check, but must take the new result."
+  },
+  {
+    "name": "Muffled",
+    "tree": "Stealth",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "When Wearing light armour, you have a 1d10 bonus to stealth rolls."
+  },
+  {
+    "name": "Night Person",
+    "tree": "stealth",
+    "level": 4,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "in the Twilight, Night, and Early Morning shifts you have a 1d10 bonus to your attack rolls and ability checks."
+  },
+  {
+    "name": "Ninja",
+    "tree": "Stealth",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Sneak 30",
+    "misc_requirement": null,
+    "description": "Your critical damage multiplier is increased by one when scoring critical hits due to being undetected."
+  },
+  {
+    "name": "Silent Running",
+    "tree": "Stealth",
+    "level": 8,
+    "ability_requirement": "Agility 7",
+    "skill_requirement": "Sneak 40",
+    "misc_requirement": null,
+    "description": "Moving stealthily costs no extra action points towards movement."
+  },
+  {
+    "name": "Bullrush",
+    "tree": "Strength",
+    "level": 5,
+    "ability_requirement": "Strength 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "if you move at least 3\"/Spaces in a straight line towards a target that is no larger than 1 size above your character's size and hit with a melee or unarmed attack, the target must succeed on a endurance check or dodge roll or fall prone."
+  },
+  {
+    "name": "Stonewall",
+    "tree": "Strength",
+    "level": 1,
+    "ability_requirement": "Strength 7\nEndurance 7",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You gain a 2d10 bonus die to resist effects that would knock you prone."
+  },
+  {
+    "name": "Herbalist",
+    "tree": "Survival",
+    "level": 1,
+    "ability_requirement": "Perception 4\nLuck 3",
+    "skill_requirement": "Survival 25",
+    "misc_requirement": null,
+    "description": "if you fail a scavenging check you can reroll it."
+  },
+  {
+    "name": "Artificial Voice",
+    "tree": "synth",
+    "level": 1,
+    "ability_requirement": "synth phenotype",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Some Synths can imitate any voice or noise that they have heard. If they use this to imitate the voice of someone else they gain a 3d10 bonus to deception checks when pretending to be them."
+  },
+  {
+    "name": "Cautious Nature",
+    "tree": "Traps",
+    "level": 1,
+    "ability_requirement": "Perception 6\nAgility 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "When making Dodge Checks to avoid traps and area of effect damage you gain a 1d10 bonus die."
+  },
+  {
+    "name": "Iron Defense",
+    "tree": "Unarmed",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "If you have no weapons or an unarmed weapon equipped, you can reduce the damage of any melee, unarmed, or thrown weapon attack targeting you by 1d4, to a minimum of 1."
+  },
+  {
+    "name": "Iron Fist",
+    "tree": "Unarmed",
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Unarmed 30",
+    "misc_requirement": null,
+    "description": "You gain +1d4 damage when fighting hand to hand, or with unarmed weapons."
+  },
+  {
+    "name": "Paralyzing Palm",
+    "tree": "Unarmed",
+    "level": 1,
+    "ability_requirement": "Agility 7",
+    "skill_requirement": "Unarmed 50",
+    "misc_requirement": null,
+    "description": "If you score a Critical Hit or roll maximum damage when attacking hand to hand or with unarmed weapons, the target must succeed on a stamina check or be paralysed until the end of their next turn."
+  },
+  {
+    "name": "Piercing Strike",
+    "tree": "Unarmed",
+    "level": 1,
+    "ability_requirement": "Strength 7",
+    "skill_requirement": "Unarmed 50",
+    "misc_requirement": null,
+    "description": "You can roll an ability die using your strength when attacking, and reduce the target's soak by that much if you hit."
+  },
+  {
+    "name": "Book Worm",
+    "tree": "INT",
+    "level": 3,
+    "ability_requirement": "INT 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Magazines read grant 1 additional skill point"
+  },
+  {
+    "name": "Grappler",
+    "tree": "STR",
+    "level": 1,
+    "ability_requirement": "STR 8",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "You may spend 3ap to attempt to restrain or shove a creature of the same size class or smaller that is in melee range. A successful shove moves the creature up to 2 hexes, and knocks them prone unless they pass a END saving throw"
+  },
+  {
+    "name": "Jury Rigger",
+    "tree": null,
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": "Repair 50",
+    "misc_requirement": null,
+    "description": "You may attempt to craft an item that requires the repair skill without all of the necessary ingredients at a 2d10 penalty. A Maximum of 3 missing ingredients can be ignored. This cannot replace recipes or items that are being upgraded (e.e reinforced leather armour without leather armour)"
+  },
+  {
+    "name": "Cancerous Growth",
+    "tree": null,
+    "level": 6,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Ghoul",
+    "description": "Radioactive Healing now rolls an additonal 1d4 healing die when used"
+  },
+  {
+    "name": "Explorer",
+    "tree": "PER",
+    "level": 8,
+    "ability_requirement": 6,
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "When foraging or scavenging in an area you have previously visited, you roll with a 2d10 bonus"
+  },
+  {
+    "name": "Little League",
+    "tree": "STR",
+    "level": 1,
+    "ability_requirement": "STR 6\nDEX 6",
+    "skill_requirement": null,
+    "misc_requirement": null,
+    "description": "Add Throw and Melee to your Tag Skills"
+  },
+  {
+    "name": "Targeting Computer",
+    "tree": null,
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Robot/Synth",
+    "description": "you can add 1 aiming die once per round that is equal to a d8 at no AP cost"
+  },
+  {
+    "name": "V.A.T.S.",
+    "tree": null,
+    "level": 1,
+    "ability_requirement": null,
+    "skill_requirement": null,
+    "misc_requirement": "Must Have a PIP-Boy Equipped",
+    "description": "the level of success you need to target a specific Hit Location is reduced by 1 (10%)"
+  }
+]

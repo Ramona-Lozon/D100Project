@@ -1,0 +1,227 @@
+<?php
+
+namespace App\Game;
+
+use App\Models\Character;
+use App\Models\Mutation;
+use App\Models\Skill;
+use App\Models\GameTrait;
+
+/**
+ * Rules from the Vault Dwellers Survival Guide (VDSG) spreadsheet.
+ * Everything that turns choices into numbers lives here, so the character
+ * builder, the sheet and the tests all use the same formulas.
+ */
+class Vdsg
+{
+    /** Core abilities in sheet order. */
+    public const ABILITIES = [
+        'W' => 'Willpower',
+        'I' => 'Intelligence',
+        'L' => 'Luck',
+        'D' => 'Dexterity',
+        'C' => 'Charisma',
+        'A' => 'Agility',
+        'P' => 'Perception',
+        'E' => 'Endurance',
+        'S' => 'Strength',
+    ];
+
+    /** Rules tab, step 2: total cost of buying an ability at a score (1-3 share the lowest bracket). */
+    public const POINT_COST = [1 => 1, 2 => 1, 3 => 1, 4 => 2, 5 => 3, 6 => 4, 7 => 6, 8 => 7, 9 => 10, 10 => 15];
+
+    public const POINT_BUDGET = 35;
+
+    public const DEFAULT_MAX = 10;
+
+    public const BASE_TAG_SKILLS = 3;
+
+    public const TAG_BONUS = 20;
+
+    public const MAX_TRAITS = 2;
+
+    public const BASE_AP = 6;
+
+    /** Skill rank => % bonus (ranks don't stack; the highest rank applies). */
+    public const RANK_BONUS = [0 => 0, 1 => 15, 2 => 20, 3 => 30, 4 => 40, 5 => 50];
+
+    /** Level => XP needed (from the levelling table). */
+    public const LEVEL_XP = [1 => 0, 2 => 200, 3 => 500, 4 => 1000, 5 => 1500, 6 => 2150, 7 => 2950, 8 => 3900];
+
+    public const HIT_LOCATIONS = [
+        'head' => 'Head',
+        'torso' => 'Torso',
+        'right_arm' => 'Right Arm',
+        'left_arm' => 'Left Arm',
+        'right_leg' => 'Right Leg',
+        'left_leg' => 'Left Leg',
+    ];
+
+    public static function abilityDie(int $score): ?string
+    {
+        return match (true) {
+            $score <= 3 => null,
+            $score === 4 => '1d4',
+            $score === 5 => '1d6',
+            $score === 6 => '1d8',
+            $score === 7 => '1d10',
+            $score === 8 => '1d12',
+            $score === 9 => '2d6',
+            $score === 10 => '2d8',
+            default => '2d10',
+        };
+    }
+
+    public static function abilityBonus(int $score): int
+    {
+        return min($score, 11) - 5;
+    }
+
+    public static function checkPercent(int $score): int
+    {
+        return $score * 8;
+    }
+
+    public static function pointCost(array $base): int
+    {
+        $total = 0;
+        foreach (array_keys(self::ABILITIES) as $a) {
+            $score = (int) ($base[$a] ?? 1);
+            $total += self::POINT_COST[max(1, min(10, $score))];
+        }
+
+        return $total;
+    }
+
+    /**
+     * Turn bought scores into final scores and maximums.
+     * Modifier format: ['mods' => ['S' => 2], 'max' => ['S' => 2], 'cap' => ['I' => 6], 'hp' => -2, 'ap' => -1]
+     *
+     * @return array{abilities: array<string,int>, max: array<string,int>, hp: int, ap: int}
+     */
+    public static function applyModifiers(array $base, array $modifierSets, ?string $bonusChoice = null, int $bonusAmount = 0): array
+    {
+        $abilities = [];
+        $max = [];
+        foreach (array_keys(self::ABILITIES) as $a) {
+            $abilities[$a] = (int) ($base[$a] ?? 1);
+            $max[$a] = self::DEFAULT_MAX;
+        }
+        $hp = 0;
+        $ap = 0;
+        $caps = [];
+
+        foreach ($modifierSets as $set) {
+            if (! $set) {
+                continue;
+            }
+            foreach ($set['mods'] ?? [] as $a => $v) {
+                $abilities[$a] += $v;
+            }
+            foreach ($set['max'] ?? [] as $a => $v) {
+                $max[$a] += $v;
+            }
+            foreach ($set['cap'] ?? [] as $a => $v) {
+                $caps[$a] = $v; // later sets win (e.g. Retained Mind raises the super mutant cap)
+            }
+            $hp += $set['hp'] ?? 0;
+            $ap += $set['ap'] ?? 0;
+        }
+        foreach ($caps as $a => $v) {
+            $max[$a] = $v;
+        }
+        if ($bonusChoice && isset($abilities[$bonusChoice])) {
+            $abilities[$bonusChoice] += $bonusAmount;
+        }
+        foreach ($abilities as $a => $v) {
+            $abilities[$a] = max(1, min($v, $max[$a]));
+        }
+
+        return ['abilities' => $abilities, 'max' => $max, 'hp' => $hp, 'ap' => $ap];
+    }
+
+    /** Every modifier set that applies to a character, in order. */
+    public static function modifierSets(Character $character): array
+    {
+        $sets = [];
+        $phenotype = $character->phenotypeData();
+        $sets[] = $phenotype['modifiers'] ?? null;
+        $sets[] = $character->subtypeData()['modifiers'] ?? null;
+        foreach (GameTrait::whereIn('id', $character->traits ?? [])->get() as $t) {
+            $sets[] = $t->modifiers;
+        }
+        foreach (Mutation::whereIn('id', $character->mutations ?? [])->get() as $m) {
+            $sets[] = $m->modifiers;
+        }
+
+        return $sets;
+    }
+
+    /** Recompute final abilities, maximums, max HP and AP from the character's choices. */
+    public static function recalculate(Character $character): void
+    {
+        if (($character->kind ?? 'character') !== 'character') {
+            // Quick NPCs, creatures and vehicles: abilities are typed in directly (creatures can go past 10).
+            $abilities = [];
+            foreach (array_keys(self::ABILITIES) as $a) {
+                $abilities[$a] = max(0, min(20, (int) ($character->base_abilities[$a] ?? 5)));
+            }
+            $character->abilities = $abilities;
+            $character->ability_max = array_fill_keys(array_keys(self::ABILITIES), 20);
+
+            return;
+        }
+        $sub = $character->subtypeData();
+        $result = self::applyModifiers(
+            $character->base_abilities ?? [],
+            self::modifierSets($character),
+            $character->ability_bonus_choice,
+            (int) ($sub['choose_ability_bonus'] ?? 0),
+        );
+        $character->abilities = $result['abilities'];
+        $character->ability_max = $result['max'];
+        $character->hp_modifier = $result['hp'];
+        $character->ap_max = self::BASE_AP + $result['ap'];
+    }
+
+    public static function hpMaxPerLocation(Character $character): int
+    {
+        $mult = (int) ($character->phenotypeData()['hp_multiplier'] ?? 2);
+
+        return max(1, ($character->abilities['E'] ?? 1) * $mult + (int) $character->hp_modifier);
+    }
+
+    /** @return array<int, array{name:string, category:string, abilities:array, base:int, tag:bool, rank:int, bonus:int, total:int}> */
+    public static function skillTable(Character $character): array
+    {
+        $ab = $character->abilities ?? [];
+        $tags = $character->allTagSkills();
+        $ranks = $character->skill_ranks ?? [];
+        $bonuses = array_merge($character->subtypeData()['skill_bonus'] ?? [], $character->skill_bonus ?? []);
+        $rows = [];
+        foreach (Skill::orderBy('category')->orderBy('name')->get() as $skill) {
+            $base = array_sum(array_map(fn ($a) => (int) ($ab[$a] ?? 0), $skill->abilities));
+            $tag = in_array($skill->name, $tags, true);
+            $rank = (int) ($ranks[$skill->name] ?? 0);
+            $bonus = (int) ($bonuses[$skill->name] ?? 0);
+            $rows[] = [
+                'name' => $skill->name,
+                'category' => $skill->category,
+                'abilities' => $skill->abilities,
+                'base' => $base,
+                'tag' => $tag,
+                'rank' => $rank,
+                'bonus' => $bonus,
+                'total' => $base + ($tag ? self::TAG_BONUS : 0) + (self::RANK_BONUS[$rank] ?? 0) + $bonus,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /** XP needed to reach the next level (XP resets to 0 on each level up). */
+    public static function xpForNextLevel(int $level): ?int
+    {
+        return self::LEVEL_XP[$level + 1] ?? null;
+    }
+}

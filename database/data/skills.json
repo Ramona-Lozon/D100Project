@@ -1,0 +1,210 @@
+[
+  {
+    "name": "Archery",
+    "category": "combat",
+    "abilities": [
+      "D",
+      "A"
+    ]
+  },
+  {
+    "name": "Big Guns",
+    "category": "combat",
+    "abilities": [
+      "S",
+      "A"
+    ]
+  },
+  {
+    "name": "Explosives",
+    "category": "combat",
+    "abilities": [
+      "P",
+      "I"
+    ]
+  },
+  {
+    "name": "Melee",
+    "category": "combat",
+    "abilities": [
+      "S",
+      "A"
+    ]
+  },
+  {
+    "name": "Long Guns",
+    "category": "combat",
+    "abilities": [
+      "P",
+      "D"
+    ]
+  },
+  {
+    "name": "Handguns",
+    "category": "combat",
+    "abilities": [
+      "A",
+      "D"
+    ]
+  },
+  {
+    "name": "Throw",
+    "category": "combat",
+    "abilities": [
+      "S",
+      "D"
+    ]
+  },
+  {
+    "name": "Unarmed",
+    "category": "combat",
+    "abilities": [
+      "S",
+      "A"
+    ]
+  },
+  {
+    "name": "Athleticism",
+    "category": "vocational",
+    "abilities": [
+      "E",
+      "S"
+    ]
+  },
+  {
+    "name": "Coordination",
+    "category": "vocational",
+    "abilities": [
+      "A",
+      "E"
+    ]
+  },
+  {
+    "name": "Deception",
+    "category": "vocational",
+    "abilities": [
+      "C",
+      "I"
+    ]
+  },
+  {
+    "name": "Drive",
+    "category": "vocational",
+    "abilities": [
+      "D",
+      "P"
+    ]
+  },
+  {
+    "name": "Insight",
+    "category": "vocational",
+    "abilities": [
+      "C",
+      "I"
+    ]
+  },
+  {
+    "name": "Intimidation",
+    "category": "vocational",
+    "abilities": [
+      "C",
+      "S"
+    ]
+  },
+  {
+    "name": "Leadership",
+    "category": "vocational",
+    "abilities": [
+      "C",
+      "I"
+    ]
+  },
+  {
+    "name": "Lockpick",
+    "category": "vocational",
+    "abilities": [
+      "P",
+      "D"
+    ]
+  },
+  {
+    "name": "Medicine",
+    "category": "vocational",
+    "abilities": [
+      "P",
+      "I"
+    ]
+  },
+  {
+    "name": "Search",
+    "category": "vocational",
+    "abilities": [
+      "P",
+      "I"
+    ]
+  },
+  {
+    "name": "Persuasion",
+    "category": "vocational",
+    "abilities": [
+      "C",
+      "I"
+    ]
+  },
+  {
+    "name": "Pilot",
+    "category": "vocational",
+    "abilities": [
+      "P",
+      "A"
+    ]
+  },
+  {
+    "name": "Repair",
+    "category": "vocational",
+    "abilities": [
+      "D",
+      "I"
+    ]
+  },
+  {
+    "name": "Ride",
+    "category": "vocational",
+    "abilities": [
+      "E",
+      "A"
+    ]
+  },
+  {
+    "name": "Science",
+    "category": "vocational",
+    "abilities": [
+      "P",
+      "I"
+    ]
+  },
+  {
+    "name": "Sleight of Hand",
+    "category": "vocational",
+    "abilities": [
+      "D",
+      "A"
+    ]
+  },
+  {
+    "name": "Stealth",
+    "category": "vocational",
+    "abilities": [
+      "A",
+      "P"
+    ]
+  },
+  {
+    "name": "Survival",
+    "category": "vocational",
+    "abilities": [
+      "E",
+      "I"
+    ]
+  }
+]

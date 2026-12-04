@@ -1,0 +1,556 @@
+[
+  {
+    "name": "Courier",
+    "description": "A courier is a lone, hard-bitten traveler who carries messages, supplies, and vital goods across the wasteland when no one else will. They navigate broken highways, ruined cities, mutant-haunted wilds, and the territories of dangerous factions, relying on grit, speed, and hard-earned caution. Part messenger, part smuggler, part scout, a courier knows every shortcut, safehouse, and hidden trail. Their work keeps settlements connected, rumors flowing, and fragile societies alive, one risky delivery at a time.",
+    "tag_skills": [
+      "Survival",
+      "Drive",
+      "Ride"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Factions",
+        "description": "you know about the local factions and how to deal with them."
+      }
+    ],
+    "feature": "\"I've Been Everywhere, Man\". someone in every settlement seems to know you, and trusts you to deliver information, items, mail, etc.",
+    "starting_items": "a Crossbow or Hand Crossbow, 20 bolts, a knife, a Satchel, Makeshift clothes, a Wasteland Duster, a Makeshift Gas Mask, a Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Cultist",
+    "description": "Cultists follow strange gods born from the ashes: glowing idols, winged cryptids, or a single prophet who claims to hear the voice of the bomb. Some are true believers, others are frightened people who found comfort in ritual and the promise of meaning. Wastelanders tend to fear and mistrust them, but cult compounds are often the only places where food is shared freely and no one sleeps alone. A cultist carries their faith like armour, and knows that devotion moves people where reason fails.",
+    "tag_skills": [
+      "Persuasion",
+      "Deception",
+      "Leadership"
+    ],
+    "knowledge": [
+      {
+        "name": "Occult",
+        "description": "you know the cults, rituals, superstitionsand strange beliefs of the wasteland, and can recognise their signs and symbols."
+      },
+      {
+        "name": "Factions",
+        "description": "you know about the local factions andhow to deal with them."
+      }
+    ],
+    "feature": "Blind Devotion. You belong to a cult, and its members will hide, feed and shelter you wherever they are found. You also gain a 2d10 bonus to Willpower checks to resist fear and intimidation.",
+    "starting_items": "a Zip Gun, twenty .38 rounds, a Knife, Makeshift Clothes, a Wasteland Duster, a Satchel, a Makeshift Gas Mask, a holy symbol, 1d4x10 caps"
+  },
+  {
+    "name": "Farmer",
+    "description": "Farmers are stubborn survivors who coax life from dead soil and ruins, fighting every day against a world that no longer wants to grow anything. They tend small plots fortified with scrap walls and wire, raising hardy crops or mutated livestock that can withstand radiation, dust storms, and raiders. Their tools are scavenged, their knowledge a mix of pre-war lore and desperate improvisation. Despite the danger, they are the backbone of many settlements—feeding travelers, trading with caravans, and quietly proving that even after the world ends, something can still take root.",
+    "tag_skills": [
+      "Survival",
+      "Barter",
+      "Long Guns"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, the creatures in it, its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Animals",
+        "description": "you know how to deal with animals and mutant animals, and can put skittish creatures at ease."
+      },
+      {
+        "name": "Farming",
+        "description": "you know what good soil is, you know how much water plants need, and you know when to plant and when to harvest. you know common pests that threaten your crops, and how to hunt them."
+      }
+    ],
+    "feature": "\"Green Thumb\"; The survival requirement needed to forage crafting ingredients is halved, and when you make survival checks related to growing plants you get a 2d10 bonus.",
+    "starting_items": "a Slam-Fire Pipe Gun, twenty 9mm rounds, a Knife, Waster Outfit, a Satchel, a Makeshift Gas Mask, a Cooking Kit, 2d4x10 caps"
+  },
+  {
+    "name": "Hunter",
+    "description": "Hunters live off what they can track, trap and kill. They know the wasteland better than any map, reading the land through broken branches, fresh droppings and the sudden silence of mutant birds. Somehunt to feed their families, others sell meat andhides to settlements and caravans, and a few hunt the deadliest beasts for the bounty or the thrill. Patient, quiet and practical, a hunter wastes nothing, not a bullet and not a scrap of hide.",
+    "tag_skills": [
+      "Archery",
+      "Long Guns",
+      "Survival"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Hunting",
+        "description": "you know what different game animal tracks look like, you know their routines and when and where its best to trap or ambush them."
+      }
+    ],
+    "feature": "\"Clean Kill\"; When making survival checks to gather meat, hide and crafting ingredients from the bodies of dead creatures you gain 2d10 bonus die.",
+    "starting_items": "a Zap-Lock Pipe Rifle, twenty .75 cal paper cartridges, a knife, Makeshift Clothes, Wasteland Duster, Makeshift Backpack, Makeshift Gas Mask, Cooking Kit, 2d4x10 caps"
+  },
+  {
+    "name": "Soldier",
+    "description": "Soldiers have fought under a banner, whether a disciplined army like the Minutemen or the Brotherhood of Steel, a settlement militia, or a warlord's private army. They know drill, discipline and the ugly truths of battle, and carry the scars and habits to prove it. Some still serve, some deserted, and some outlived the cause they fought for. Wherever they go, a soldier checks the exits, watches the treeline and sleeps with a weapon close.",
+    "tag_skills": [
+      "Long Guns",
+      "Handguns",
+      "Big Guns",
+      "Explosives",
+      "Unarmed",
+      "Melee"
+    ],
+    "knowledge": [
+      {
+        "name": "Warfare",
+        "description": "you know unit tactics, you know what an ambush looks like and how to spring one yourself, you know how to clear a room and how to kill."
+      },
+      {
+        "name": "Factions",
+        "description": "you know about the local factions and how to deal with them."
+      }
+    ],
+    "feature": "\"Comradery\"; You have a friendly faction that you are a soldier or former soldier from. These people will ally themselves with you and show you more hospitality than they would to others. if other wastelanders discover what faction this is they may be more amicable, hostile, or wary towards you.",
+    "starting_items": "A Single Shot Pipe Rifle, twenty 5.56 rounds, a knife, a Molotov Cocktail, Makeshift Clothes, Makeshift Backpack, Scrap Armour, Scrap Helmet, Makeshift Gas Mask, Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Nomad",
+    "description": "Nomads never stay in one place for long. They drift between ruins and settlements with everything they own on their backs, following the seasons, the trade routes and rumours of clean water. Many belong to wandering families or caravans, while others are loners who simply can't stand walls. Nomads travel light, live on little and can make camp almost anywhere. To settled folk they are strangers and outsiders, but no one knows the long roads better.",
+    "tag_skills": [
+      "Archery",
+      "survival",
+      "Medicine"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, whatcreatures roam it, you know its perils and whereto find resources and how to avoid trouble."
+      }
+    ],
+    "feature": "\"Long Haul\"; When travelling, you need to consume half as much food and water, and a short rest acts as a long rest for you.",
+    "starting_items": "a Zap-Lock Pipe Pistol or a Hand Crossbow, 20 bolts or twenty .45 paper cartridges, a lead pipe, a Waster Outfit, a Satchel, a Makeshift Gas Mask, a Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Ranger",
+    "description": "Rangers are the wardens of the wasteland between settlements. They patrol trade routes, hunt down raiders and dangerous mutants, and track people who don't want to be found. Some wear the badge of an organised group, others answer only to their own sense of justice. A ranger moves through the wasteland quietly, reading tracks and signs likewords on a page. They are slow to trust, quick to act, and rarely seen before they want to be.",
+    "tag_skills": [
+      "Survival",
+      "Long Guns",
+      "Stealth"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Hunting",
+        "description": "you know what different game animal tracks look like, you know their routines and when and where its best to trap or ambush them."
+      }
+    ],
+    "feature": "\"Stalker\"; When making survival checks in order to follow another character using their tracks, you gain a 2d10 bonus.",
+    "starting_items": "a Single Shot Pipe Gun, twenty 5.56 rounds, a Knife, Makeshift Clothes, a Wasteland Duster, a Makeshift Backpack, a Makeshift Gas Mask, a Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Merchant",
+    "description": "Merchants keep the wasteland's economy alive. They run caravans across dangerous roads, keep shops behind scrap walls, and haggle over everything from purified water to pre-war tech. A good merchant knows the value of every item, the needs of every settlement and the right price for any favour. Their trade routes make them friends and rivals in every town, and their wealth makes them targets. Caps are their weapon, and a smile is their armour.",
+    "tag_skills": [
+      "Persuasion",
+      "Deception"
+    ],
+    "knowledge": [
+      {
+        "name": "Factions",
+        "description": "you know about the local factions and how to deal with them."
+      },
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Pre-War",
+        "description": "you know about the world before thebombs: its history, brands and technology, andwhat pre-war goods are worth."
+      }
+    ],
+    "feature": "\"The Price is Right.\"; When you critically succeed on a persuasion check when haggling over an item, you can get it for half price.",
+    "starting_items": "a Zap-Lock Pipe Pistol or a Hand Crossbow, 20 bolts or twenty .45 paper cartridges, a lead pipe, a Merchant Outfit, a Satchel, a Makeshift Gas Mask, a Cooking Kit, 4d4x10 caps"
+  },
+  {
+    "name": "Mercenary",
+    "description": "Mercenaries sell the one thing the wasteland always needs: violence. They guard caravans, clear out raider camps, hunt bounties and fight in other people's wars, as long as the price is right. Some keep a strict code and honour every contract, others switch sides the moment a better offer comes along. Mercenaries live by their reputation, and a name for getting the job done is worth more to them than any gun.",
+    "tag_skills": [
+      "Persuasion",
+      "Intimidation",
+      "Handguns"
+    ],
+    "knowledge": [
+      {
+        "name": "Warfare",
+        "description": "you know unit tactics, you know what an ambush looks like and how to spring one yourself, you know how to clear a room and how to kill."
+      },
+      {
+        "name": "Factions",
+        "description": "you know about the local factions and how to deal with them."
+      }
+    ],
+    "feature": "\"The Highest Bidder\"; When making Persuasion or Intimidation checks to negotiate a price for any type of job or work, you gain 2d10 bonus die.",
+    "starting_items": "a Crossbow, a Zip Gun, 10 bolts, ten .38 rounds, a Baton, a Molotov Cocktail, Makeshift Clothes, a Satchel, Wasteland Duster, Makeshift Gas Mask, Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Thug",
+    "description": "Thugs are the muscle of the wasteland. They collect debts, guard doors, break legs and make sure everyone knows who's in charge, whether they work for a crime boss, a gang or a town that needs someone tough. They know the back alleys and the people who live in them, and settle most problems with their fists. Not every thug is cruel, but every thug knows that fear gets results faster than words.",
+    "tag_skills": [
+      "Intimidation",
+      "Unarmed",
+      "Melee"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Streets",
+        "description": "you know the underworld of settlements and cities: fences, black markets, gangs, and whocan be bribed."
+      }
+    ],
+    "feature": "\"Bully\"; When making intimidation checks against humanoids with physical violence, you gain 2d10 bonus die.",
+    "starting_items": "a Hand Crossbow, 20 bolts, a Baseball Bat, a knife, makeshift clothes, Scrap Armour, a Satchel, Makeshift Gas Mask, 2d4x10 caps"
+  },
+  {
+    "name": "Tribal",
+    "description": "Tribals come from communities that rebuilt their lives far from the ruins of the old world. Some tribes descend from vault dwellers or pre-war survivalists, others grew out of scattered families who banded together to survive. They live by the land and by tradition, with their own customs, gods and taboos. Outsiders call them primitive, but tribals survive in places that would kill most wastelanders in a week, and they guard their kin fiercely.",
+    "tag_skills": [
+      "Survival",
+      "Archery"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Animals",
+        "description": "you know how to deal with animals and mutant animals, and can put skittish creatures at ease."
+      },
+      {
+        "name": "Hunting",
+        "description": "you know what different game animal tracks look like, you know their routines and when and where its best to trap or ambush them."
+      }
+    ],
+    "feature": "\"It Takes a Village\"; You have a village out there full of your family that will help you and defend you if you’re nearby and in danger.Or Savage. You come from a war-like tribe of cut-throats that raid as much as they live off the land. They may practice cannibalism for ritual or practical purposes, you gain a 2d10 bonus for gathering food and crafting ingredients from the dead bodies of humanoids.",
+    "starting_items": "Scrap Bow or scrap crossbow, 20 Arrows or Bolts, a knife, makeshift clothes, Makeshift Backpack, Makeshift Gas Mask, Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Hermit",
+    "description": "Hermits have turned their backs on society. They live alone in shacks, caves, bunkers or abandoned buildings, far from settlements and the people in them. Some fled a painful past, some were cast out, and some simply prefer the quiet. Years alone make hermits resourceful and self-reliant, able to fix, forage and make do with whatever the wasteland offers. They are often strange and wary of company, but their solitude has taught them things others never notice.",
+    "tag_skills": [
+      "Insight",
+      "Repair",
+      "Survival"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Animals",
+        "description": "you know how to deal with animals and mutant animals, and can put skittish creatures atease."
+      }
+    ],
+    "feature": "\"Antisocial\"; You don’t like crowds and prefer to be alone or with a small group. When alone or with a small party, you gain a 1d10 bonus to repair, survival, and Insight. When in a city, in a large group or around unfamiliar people you do not gain these benefits.",
+    "starting_items": "a Scrap Bow, 20 arrows, a Knife, Makeshift Clothes, a Wasteland Duster, a Makeshift Backpack, a Makeshift Gas Mask, a Cooking Kit, a Repair Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Tinkerer",
+    "description": "Tinkerers can't leave a broken machine alone. They take apart pre-war junk to see how it works and put it back together as something new: a homemade turret, a jury-rigged generator, a gun that probably shouldn't fire. Settlements value them for keeping water pumps, radios and lights running, even if their workshops occasionally explode. A tinkerer sees every pile of scrap as treasure, and every problem as something that can be fixed with enough duct tape.",
+    "tag_skills": [
+      "Explosives",
+      "Repair",
+      "Science"
+    ],
+    "knowledge": [
+      {
+        "name": "Technology",
+        "description": "you know how pre-war machines, robotsand terminals work, and which salvage is worthkeeping."
+      }
+    ],
+    "feature": "Magic Touch. When making skill checks with your Origin’s tagged skill, your critical success threshold is doubled.",
+    "starting_items": "Slam Fire Pipe Gun, twenty 5.56 rounds, pipe wrench, utility jumpsuit, Welding Mask, Makeshift Backpack, Makeshift Gas Mask  a Repair kit, and a Reloading kit or Chemistry Kit, 2d4x10 caps"
+  },
+  {
+    "name": "Black Thumb",
+    "description": "Black Thumbs are the mechanics of the wasteland, their hands permanently stained with grease and oil. They keep the few working vehicles running, from rusted buggies and motorcycles to caravan trucks and war rigs. Many grew up in garages and scrapyards, learning to salvage engines and cobble together parts from a dozen different wrecks. In a world where most people travel on foot, a Black Thumb's skills are worth their weight in fuel.",
+    "tag_skills": [
+      "Repair",
+      "Drive"
+    ],
+    "knowledge": [
+      {
+        "name": "Vehicles",
+        "description": "you know pre-war and wasteland vehicles, their engines and fuel, and where to find parts for them."
+      },
+      {
+        "name": "Technology",
+        "description": "you know how pre-war machines, robots and terminals work, and which salvage is worthkeeping."
+      }
+    ],
+    "feature": "Mechanic. you are exceptionally familiar with automotive repair and with a variety of vehicles, and you gain 2d10 bonus die when making repair checks on any vehicle.",
+    "starting_items": "a Hand Crossbow, 20 bolts, a Tire Iron,  Utility Jumpsuit, a Satchel, a Makeshift Gas Mask, Repair Kit, 2d4x2 caps"
+  },
+  {
+    "name": "Mad Scientist",
+    "description": "Mad scientists push past the limits of reason and safety. They pour over pre-war research, experiment with chemicals, computers, robotics or stranger things, and build devices most people would call impossible or insane. Some want to cure the wasteland's ills, others want knowledge for its own sake, and a few just want to see what happens. Wherever they go they leave a trail of burned lab coats, angry neighbours and creations that sometimes escape.",
+    "tag_skills": [
+      "Science"
+    ],
+    "knowledge": [
+      {
+        "name": "Pre-War",
+        "description": ""
+      },
+      {
+        "name": "Science",
+        "description": "you know of pre-war research such as computers, robotics, biology, mathemtics, physics, etc."
+      },
+      {
+        "name": "Technology",
+        "description": "you know how pre-war machines, robots and terminals work, and which salvage is worthkeeping."
+      }
+    ],
+    "feature": "\"It’s Alive!\"; If you do not meet the science requirement but meet all the other required skills and items to craft something, you can make a science check to make it anyways. If this check fails all components used in the attempt are lost.",
+    "starting_items": "Scrap hand Crossbow, 20 bolts, a knife, Pre-war Clothes (lab coat), a Makeshift Gas Mask, a satchel, repair kit, chemistry kit, 2d4x10 caps"
+  },
+  {
+    "name": "Road Warrior",
+    "description": "Road warriors live on the highways, behind the wheel or handlebars of whatever machine they can keep running. They race, raid and run convoys across the broken roads, chasing fuel, glory and the thrill of speed. Some are couriers and caravan guards, others are raiders who strike out of the dust and vanish before anyone can follow. To a road warrior a good engine is life itself, and nothing beats the open road.",
+    "tag_skills": [
+      "Drive",
+      "Ride",
+      "Melee",
+      "Handguns"
+    ],
+    "knowledge": [
+      {
+        "name": "Vehicles",
+        "description": "you know pre-war and wasteland vehicles, their engines and fuel, and where to find parts for them."
+      },
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      }
+    ],
+    "feature": "Road Rage. when making drive checks in order to ram enemies, you gain a 2d10 bonus.OrGrease Monkey. When making agility or strength checks to move around on, hold onto, or jump from or onto moving vehicles you gain a 2d10 bonus.",
+    "starting_items": "Scrap hand crossbow, 20 bolts, a knife, makeshift clothes, a satchel makeshift gas mask, a repair kit, a motorcycle or buggy, 1d4x10 caps"
+  },
+  {
+    "name": "Former Slave",
+    "description": "Former slaves have known chains, collars and the whip, and somehow broke free. They may have escaped, been freed, or bought their way out, but the scars of slavery stay with them. Hardship has made them tough, used to hunger, exhaustion and cruelty that would break others. Many carry a burning hatred of slavers, and some have dedicated their freedom to freeing others. Others just want to live, and never be owned again.",
+    "tag_skills": [
+      "Unarmed",
+      "Persuasion"
+    ],
+    "knowledge": [
+      {
+        "name": "Slavers",
+        "description": "you know the slave trade: who runs it,where the markets are, how slaves are moved and how they escape."
+      },
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and whereto find resources and how to avoid trouble."
+      }
+    ],
+    "feature": "It’s a Hard Knock Life. When making endurance checks to resist gaining dehydration, starvation or Fatigue you have a 2d10 bonus.",
+    "starting_items": "Scrap Crossbow or Scrap Hand Crossbow, 20 bolts, a knife, makeshift clothes, makeshift backpack, makeshift gas mask, 1d4x10 caps"
+  },
+  {
+    "name": "Slaver",
+    "description": "Slavers trade in the most valuable commodity in the wasteland: people. They raid settlements, capture travellers and sell their victims to farms, mines and warlords. Explosive collars, cages and brutal discipline are the tools of their trade. Slavers are hated and feared almost everywhere, but they are also rich, organised and well armed, and some towns quietly depend on the labour they provide. Hardened by necessity or cruel by nature, slavers see other people as merchandise.",
+    "tag_skills": [
+      "Melee",
+      "Explosives"
+    ],
+    "knowledge": [
+      {
+        "name": "Slavers",
+        "description": "you know the slave trade: who runs it,where the markets are, how slaves are moved andhow they escape."
+      },
+      {
+        "name": "Factions",
+        "description": "you know about the local factions andhow to deal with them."
+      }
+    ],
+    "feature": "\"Abusive\"; You gain a bonus 1d4 to melee damage to opponents who are prone as long as you are standing. The damage is of the same type your weapon uses.",
+    "starting_items": "a Hand Crossbow, 20 bolts, a lead pipe, Makeshift Clothes, a Wasteland Duster, a Satchel, a Makeshift Gas Mask, Bomb Collar Schematics, 3d4x10 caps"
+  },
+  {
+    "name": "Raider",
+    "description": "Raiders take what they want. They prey on settlements, caravans and travellers, living from one bloody score to the next, often fuelled by chems and the thrill of violence. Some were born into gangs, others were driven to it by desperation or exile. Raider gangs are dangerous, chaotic and short-lived, ruled by whoever is strongest. A raider knows how to fight dirty, how to scare people into submission, and how to survive when everyone wants them dead.",
+    "tag_skills": [
+      "Long gun",
+      "Handgun",
+      "Melee",
+      "Unarmed"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Factions",
+        "description": "you know about the local factions andhow to deal with them."
+      }
+    ],
+    "feature": "Bloodthirsty: Whenever you apply a bleeding effect or wound to an enemy, they take an additional 1 damage.",
+    "starting_items": "a Slam Fire Pipe Gun or Scrap Hand Crossbow, 20 bolts or 5.56 rounds, a Machete, Makeshift Clothes, Scrap Armour, Makeshift Backpack, a Makeshift Gas Mask, 2d4x10 caps."
+  },
+  {
+    "name": "Fugitive",
+    "description": "Fugitives are always running. They might have committed a crime, betrayed someone powerful, escaped from a wasteland prison, or be hunted for something they didn't do. Whatever the reason, they live with one eye over their shoulder, moving from place to place under false names. Fugitives learn to disappear into crowds and wilderness alike, and to trust no one. Their past is never far behind them, and sooner or later it will catch up.",
+    "tag_skills": [
+      "Survival",
+      "Sneak"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, what creatures roam it, you know its perils and where to find resources and how to avoid trouble."
+      },
+      {
+        "name": "Streets",
+        "description": "you know the underworld of settlements and cities: fences, black markets, gangs, and who can be bribed."
+      }
+    ],
+    "feature": "\"Pariah\"; youre known for whatever crime you've committed, based on the nature of this crime, people may hate you, be afraid of you, or are willing to sell you out to the highest bidder.",
+    "starting_items": "Scrap Hand Crossbow, 20 bolts, a Knife, Makeshift Clothes, a Satchel, a Makeshift Gas Mask, a Cooking Kit, 1d4x10 caps"
+  },
+  {
+    "name": "Vault Dweller",
+    "description": "Vault dwellers grew up underground, in one of the vaults Vault-Tec built before the Great War. Life in the vault was ordered, safe and sheltered, though many vaults hid cruel experiments behind their steel doors. Whether exiled, sent out on a mission or fleeing a vault gone wrong, a vault dweller now faces a wasteland they may only know from stories. They are healthier and better educated than most wastelanders, but naive about the dangers and culture of the surface.",
+    "tag_skills": [
+      "Science",
+      "Repair",
+      "Medicine"
+    ],
+    "knowledge": [
+      {
+        "name": "Vaults",
+        "description": "you know Vault-Tec and how vaults work: their systems, their layouts and their many experiments."
+      },
+      {
+        "name": "Pre-War",
+        "description": "you know about the world before the bombs: its history, brands and technology, and what pre-war goods are worth."
+      }
+    ],
+    "feature": "\"The Golden Rule\"; You come from a vault, you may or may not be able to return depending on which vault it is. People seem to like you and trust you wherever you go, and you have a 1d10 bonus to all Persuasion Checks when interacting with non vault dwellers, as long as they know that you come from a vault.",
+    "starting_items": "a Flare Gun, 10 flares, A Baton, a Vault Suit, a Satchel, a Makeshift Gas Mask, a Pip-Boy, 1d4x10 caps"
+  },
+  {
+    "name": "Thief",
+    "description": "Thieves make their living by taking what isn't theirs. Pickpockets, burglars, con artists and safecrackers, they know how to slip into places unseen and leave with full pockets. Some steal to survive, some for the thrill, and some because they simply can't help themselves. Thieves know the fences, black markets and back alleys of every town, and always have a way out planned before they go in.",
+    "tag_skills": [
+      "Sneak",
+      "lockpick"
+    ],
+    "knowledge": [
+      {
+        "name": "Streets",
+        "description": "you know the underworld of settlementsand cities: fences, black markets, gangs, and whocan be bribed."
+      }
+    ],
+    "feature": "\"Who, Me?\"; You like to steal things, and always have. You gain a 2d10 bonus whenever hiding anything on your person, such as a holdout weapon.",
+    "starting_items": "a Hand Crossbow, 20 bolts, a Knife,  Makeshift Clothes, a Satchel, a Makeshift Gas Mask, 10 Bobby Pins, 3d4x10 caps"
+  },
+  {
+    "name": "Healer",
+    "description": "Healers are rare and precious in the wasteland. Some are trained doctors working from scavenged medical texts, others are herbalists, tribal medicine folk, or people who learned to stitch wounds because no one else would. They treat radiation sickness, infections, bullet wounds and the diseases that spread through crowded settlements. Healers are welcome almost everywhere, but they see more death and suffering than anyone, and carry the weight of every patient they couldn't save.",
+    "tag_skills": [
+      "Medicine"
+    ],
+    "knowledge": [
+      {
+        "name": "Remedies",
+        "description": "you know the illnesses, injuries, chemsand folk cures of the wasteland, their symptomsand their treatments."
+      }
+    ],
+    "feature": "Gentle Hand: Whenever you are rolling medicine checks to stop negative status effects, you gain a 2d10 bonus.",
+    "starting_items": "a Zip Gun, twenty .38 rounds, a Knife, Pre-War Clothes (doctors coat), a Wasteland Duster, a Satchel, a Makeshift Gas Mask, a First Aid Kit, 2d4x10 caps"
+  },
+  {
+    "name": "Gambler",
+    "description": "Gamblers live for the thrill of the bet. They drift between casinos, saloons and back-room card games, chasing the next big win and running from the last big loss. They read people as well as they read the odds, and know when someone is bluffing, cheating or about to pull a gun. A gambler can make a fortune in a night and lose it by morning, and most owe money to someone dangerous. Luck seems to follow them, until it doesn't.",
+    "tag_skills": [
+      "Persuasion",
+      "Unarmed"
+    ],
+    "knowledge": [
+      {
+        "name": "Games",
+        "description": "you know games of chance and skill, theodds of winning them, and the ways people cheat atthem."
+      },
+      {
+        "name": "Streets",
+        "description": "you know the underworld of settlementsand cities: fences, black markets, gangs, and whocan be bribed."
+      }
+    ],
+    "feature": "…And Know When to Run. You are definitely addicted to gambling and take every opportunity to do so. You owe a lot of people money, but have a 1d4 bonus to Luck Checks.",
+    "starting_items": "a Zap-Lock Pistol, twenty .45 cal paper cartridges, Brass Knuckles, Makeshift Clothes,a wasteland duster,  a Satchel, a Makeshift Gas Mask, a Deck of Cards, a Set of Dice, 1d4x10 caps"
+  },
+  {
+    "name": "Faithful",
+    "description": "The faithful hold onto belief in a world that seems abandoned by any god. They may follow a pre-war religion, the Children of Atom, or a faith born in the wasteland, and their beliefs guide how they live, fight and treat others. Some are preachers spreading the word, others are quiet believers who pray before every meal. Faith gives them the strength to endure what others can't, and they often find shelter among those who share their creed.",
+    "tag_skills": [
+      "Persuasion",
+      "Medicine"
+    ],
+    "knowledge": [
+      {
+        "name": "Religion",
+        "description": "you know the faiths of the wasteland,old and new: their teachings, holy days, holyplaces and the people who lead them."
+      }
+    ],
+    "feature": "Prayer of the Faithful. When making Endurance checks to resist Fatigue from exhaustion, hunger or thirst, you can pray using your holy symbol and gain a 2d10 bonus to the Endurance check. If in combat this ability costs 6ap to perform.",
+    "starting_items": "a Gamma Gun, 20 gamma rounds,  or a Scrap Sword , Brass Knuckles, Makeshift Clothes, a Satchel, a Makeshift Gas Mask, a holy symbol, 1d4x10 caps"
+  },
+  {
+    "name": "Scavenger",
+    "description": "Scavengers pick through the bones of the old world. They dig through ruined cities, collapsed buildings and forgotten bunkers for anything useful: scrap, ammo, food, medicine and pre-war technology. It's dangerous work, full of traps, collapses, radiation and other scavengers who would kill for a good find. A seasoned scavenger knows where to look, what's worth carrying, and when a haul isn't worth dying for.",
+    "tag_skills": [
+      "observance",
+      "repair"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, whatcreatures roam it, you know its perils and whereto find resources and how to avoid trouble."
+      },
+      {
+        "name": "Technology",
+        "description": "you know how pre-war machines, robotsand terminals work, and which salvage is worthkeeping."
+      }
+    ],
+    "feature": "Sharp eyes. when using the observance skill to scavenge, a scavenger will always reroll a critical fail, and can expend a special point to reroll a failed scavenge check, but must take the new result.",
+    "starting_items": "a Zip Gun, twenty .38 rounds, a lead pipe, Makeshift Clothes, a Makeshift Backpack, a Makeshift Gas Mask, a Repair Kit, 10 Bobby Pins, 1d4x10 caps"
+  },
+  {
+    "name": "Cannibal",
+    "description": "Cannibals have crossed a line most wastelanders never will. Some ate human flesh to survive a hard winter and never stopped, others come from tribes or families where it is tradition, and some have simply come to crave it. Cannibals know the human body intimately: how to butcher it, and how to hide what's left. Most hide their appetites behind ordinary lives, because discovery means exile or death. Those who don't hide it rarely live in settlements at all.",
+    "tag_skills": [
+      "Survival",
+      "Melee",
+      "Stealth"
+    ],
+    "knowledge": [
+      {
+        "name": "Wasteland",
+        "description": "you know of the wasteland, whatcreatures roam it, you know its perils and whereto find resources and how to avoid trouble."
+      },
+      {
+        "name": "Anatomy",
+        "description": "you know how bodies are put together,human and mutant: where they're weak, how tobutcher them and which parts are good to eat."
+      }
+    ],
+    "feature": "Acquired Taste. Eating Strange Meat, or flesh from a fresh humanoid corpse (10 minutes), gives you a 1d6 healing die and removes 1 level of starvation, and humanoid meat never irradiates you. Anyone who sees you do it becomes hostile towards you or terrified of you.",
+    "starting_items": "a Scrap Hand Crossbow, 20 bolts, a Machete, Makeshift Clothes, a Makeshift Backpack, a Makeshift Gas Mask, a Cooking Kit, 2 Strange Meat, 1d4x10 caps"
+  }
+]

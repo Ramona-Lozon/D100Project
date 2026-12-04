@@ -1,0 +1,369 @@
+[
+  {
+    "roll": "1-2",
+    "name": "Acid Split",
+    "effects": "Acid Spit. can spit as a weapon, it costs 3ap and deals 1 damage with a range of 5ft, and your bites now deal 1d4 damage",
+    "description": "In the unforgiving radioactive wastelands, there are those afflicted with a rare mutation known as \"Corrosive Saliva.\" These individuals possess an unsettling ability to produce saliva of extraordinary acidity, turning it into a potent weapon. They can project this acidic substance by spitting it at their adversaries, causing severe damage on contact.\n\nDespite the practicality of this mutation in combat, those with Corrosive Saliva often face deep-seated fear and hatred from other survivors. The wasteland is a harsh and unforgiving place, where mutations are both a source of awe and dread. Mutants with such abilities find themselves isolated and shunned by others, forced to navigate the treacherous terrain alone, as they are seen as a threat even to their fellow survivors.",
+    "modifiers": null
+  },
+  {
+    "roll": "3-4",
+    "name": "Albinism",
+    "effects": "Pale Skin. you must cover up your skin while out in the sun, as it burns easily. if you don’t have proper clothing and you are traveling in the sunlight, you'll take 1 damage for every hour of travel. Red Eyes. You can only see clearly in Dim light, but only gain a 1d10 penalty in pitch black and bright light. If you wear tinted eyewear you negate this penalty in brightly lit environments.",
+    "description": "Radiation-induced albinism is a rare genetic mutation that occurs as a result of exposure to high levels of radiation while in the womb. Those affected by this condition develop a complete absence of pigment in their skin making them extremely pale, and their hair colorless almost white. Their eyes appear red or pink due to the visibility of blood vessels behind the translucent irises.",
+    "modifiers": null
+  },
+  {
+    "roll": "5-6",
+    "name": "Big Brained",
+    "effects": "Mega-Mind. Your intelligence increases by 2, and your maximum intelligence score also increases by 2.",
+    "description": "In the unforgiving landscape of a radiation-ravaged world, rare and unexpected mutations sometimes give birth to exceptional individuals. One such mutation enlarges the brain bestowing the afflicted with remarkable intelligence. These extraordinary individuals possess cranial vaults expanded beyond the norm, encasing their prodigious brains. This unique adaptation allows them to excel in intellectual pursuits, making them invaluable strategists, scientists, and leaders in the post-apocalyptic societies that rely on their unparalleled wisdom to navigate the challenges of their perilous existence.",
+    "modifiers": {
+      "mods": {
+        "I": 2
+      },
+      "max": {
+        "I": 2
+      }
+    }
+  },
+  {
+    "roll": "7-8",
+    "name": "Brittle Bones",
+    "effects": "Brittle Bones. you have a -2 penalty to your maximum hit points",
+    "description": "This mutation causes the bones of those afflicted to become unusually brittle and prone to fractures, making them more susceptible to injury. Those afflicted with brittle bones often lead lives of caution and are wary of physical strain. Many who bear this mutation choose to conceal it from others, fearing the potential prejudice and discrimination they may face due to being a mutant.",
+    "modifiers": {
+      "hp": -2
+    }
+  },
+  {
+    "roll": "9-10",
+    "name": "Clawed Feet",
+    "effects": "Evolved Ectrodactyly. You have mutated feet capable of grasping onto surfaces and objects, giving you a 3d10 bonus when making checks to climb, and a 1d6 bonus when grappling. They aren't capable of complex things like pulling triggers on guns or effectively swinging melee weapons.",
+    "description": "In the radiation-bathed wastelands, some mutants are born with feet that are split down the center with extra joints,allowing them to grasp objects. While once considered a hindrance, these ectrodactylous feet now provide an advantage, allowing their owners to grasp and manipulate objects with a surprising dexterity, making them invaluable in the struggle for survival.",
+    "modifiers": null
+  },
+  {
+    "roll": "11-12",
+    "name": "Cyclops",
+    "effects": "Cyclops. You only have one eye, and poor depth perception. You gain -2 to perception and have a 2d10 penalty to resist blinding effects.",
+    "description": "In the aftermath of relentless radiation exposure, some unfortunate individuals are born with a condition known as \"Cyclops Mutation.\" This rare but striking anomaly results in the affected individual having just one functioning eye, near the center of their face. Survivors born with Cyclops Mutation often face eyesight challenges and social stigma in the unforgiving wasteland, making their journey through the post-apocalyptic world even more arduous.",
+    "modifiers": {
+      "mods": {
+        "P": -2
+      }
+    }
+  },
+  {
+    "roll": "13-14",
+    "name": "Deformed",
+    "effects": "U-G-L-Y. You ain't got no alibi. -2 to charisma.",
+    "description": "Radiation-induced deformities have rendered these individuals horrifically ugly and disturbing to behold, with misshapen features that visibly mar their appearance. Their grotesque visage imposes a -2 penalty to their charisma, as their unsettling appearance often triggers fear, revulsion, or discomfort in those who encounter them. Consequently, they are frequently shunned by non-mutants, who struggle to overcome their visceral reactions and prejudices, further isolating them in the unforgiving wastelands.",
+    "modifiers": {
+      "mods": {
+        "C": -2
+      }
+    }
+  },
+  {
+    "roll": "15-16",
+    "name": "Deformed Leg",
+    "effects": "Bum Leg. you have a deformed leg, which manifests itself as a permanent limp, making you incapable of running, the good news is that if your deformed leg gets crippled, you do not suffer any negative effects.",
+    "description": "This Mutation renders one leg to be deformed and functionally useless, forcing the afflicted into a permanent limp and robbing them of the ability to run. Those afflicted with this mutation often face isolation and rejection from non-mutant survivors who perceive them as burdens or liabilities.",
+    "modifiers": null
+  },
+  {
+    "roll": "17-18",
+    "name": "Dispraportionate",
+    "effects": "Imbalanced. Your off hand is treated as having half the strength of your dominant hand, when using two handed weapons, or versatile melee weapons in two hands, your strength is treated as if it is half its value",
+    "description": "This radiation-induced mutation leads to a striking bodily asymmetry. On one side, their muscles have over developed, bulging with incredible strength, while the opposite side remains stunted and underdeveloped, creating a stark and uneven physical appearance. This mutation poses both advantages and challenges, with one side capable of impressive feats of power, while the other side may struggle with coordination and mobility. individuals with this mutation cannot hide their deformity, and are shunned in many areas because of it.",
+    "modifiers": null
+  },
+  {
+    "roll": "19-20",
+    "name": "Dog Legged",
+    "effects": "Digitigrade Legs. those with this mutation can run at triple their movement distance, instead of double. They gain +10ft to jump distance and height, but have a 1d10 penalty die when making Endurance Checks to resist Exhaustion from travel.",
+    "description": "In the unforgiving world shaped by radiation, there is a peculiar genetic alteration that transforms the legs into digitigrade structures, reminiscent of the legs of a large canine or feline. With these digitigrade legs, they possess enhanced agility and speed, capable of traversing terrain with ease. Their ability to leap, run, and navigate treacherous landscapes is unmatched, making them skilled hunters and agile survivors. However, this mutation alters their posture and gait, requiring them to adapt to their newfound leg structure. Maintaining balance can be challenging, and prolonged standing or walking on two legs can be fatiguing. Yet, those with this mutation have harnessed their unique abilities, becoming formidable scavengers and explorers in the radioactive wilderness, embracing their transformed lower limbs as both a blessing and a curse.",
+    "modifiers": null
+  },
+  {
+    "roll": "21-22",
+    "name": "Dwarf",
+    "effects": "Small Size. You small size, and gain a 1d6 penalty when in melee or grappling with creatures of larger size",
+    "description": "This condition is typically caused by exposure to high levels of radiation during prenatal development or early childhood, disrupting normal growth processes, or it was inherited. Either way, you never grew that big. Dwarves are common, and there are communities of them out in the wasteland.",
+    "modifiers": null
+  },
+  {
+    "roll": "23-24",
+    "name": "Echo Touched",
+    "effects": "Echo Touch. with a successful Intelligence Check you are able to sense the history of objects you touch through psychic echoes, if you fail the first roll with an item you can never know its past.",
+    "description": "In the unforgiving world shaped by radiation, there are those who bear the extraordinary mutation known as \"Echo-Touched.\" These unique individuals possess the rare ability to sense the history of objects they touch, unlocking psychic echoes that reveal the hidden stories and past events associated with those items. Furthermore, they have the innate capacity to connect with the emotions of both people and animals through physical contact. The most gifted among the Echo-Touched can even manipulate the emotions of others, subtly influencing feelings and reactions during skin-to-skin interactions. However, this remarkable gift has also made them objects of fear and prejudice among non-mutants who struggle to understand or accept these extraordinary abilities.",
+    "modifiers": null
+  },
+  {
+    "roll": "25-26",
+    "name": "Electrokinetic",
+    "effects": "Bio-Electricity Detection. Electrokinetics can detect and interpret electrical currents in their surroundings, making them excellent trackers and uncovering hidden electrical devices. With a successful Intelligence Check, Electrokinetics can become aware of any electronic devices or live wires within 30ft. Channel Electricity. if there is a source of electricity nearby, such as exposed live wires, lightning, or the discharge of an electricity based weapon, you can make an Intelligence Check as a bonus action to direct the electric current to a target within 30ft of yourself that you can see. Electric Resistance. If you or another character within 30ft that you can see takes Energy Damage from an electrical source, you can make an Intelligence Check as a bonus action to half any damage taken.",
+    "description": "In the post-apocalyptic wasteland, some individuals exposed to high levels of radiation have undergone a rare and extraordinary mutation, turning them into Electrokinetics. These survivors harness the power of electricity within their bodies, granting them unique abilities.",
+    "modifiers": null
+  },
+  {
+    "roll": "27-28",
+    "name": "Extra Arms",
+    "effects": "Flurry of blows. When you make an attack with one of your arms, you can make an attack with your mutated arm as a bonus action Well Armed. If a weapon has both the two handed and heavy properties, the minimum strength requirement is reduced by one as long as you use all 3 hands to wield it",
+    "description": "Radiation-induced polymelia is a rare mutation that results in the development of a fully functional third arm. Emerging from the torso, this additional limb exhibits strength and dexterity comparable to the individual's other arms, when making attacks this arm acts as a second off hand.",
+    "modifiers": null
+  },
+  {
+    "roll": "29-30",
+    "name": "Extra Fingers",
+    "effects": null,
+    "description": "Radiation-induced polydactyly, a common mutation in the post-apocalyptic world, can bestow individuals with extra fingers and toes. However, these mutants often face discrimination and prejudice from non-mutants who view their physical differences with suspicion and fear. The mutants with polydactyly struggle to find acceptance in a society rife with bigotry.",
+    "modifiers": null
+  },
+  {
+    "roll": "31-32",
+    "name": "Extra Organs",
+    "effects": "Gutsy. you have extra internal organs and gain +2 to endurance Extra Lung. when rolling endurance checks to end endurance loss from lung wounds, you have 3d10 bonus die. Extra liver. you have 3d10 bonus die on Endurance Checks to resist intoxication",
+    "description": "Those born with this genetic alteration possess some extra sets of internal organs from birth, discreetly hidden within their bodies. This unique mutation provides a remarkable level of resilience, as these spare organs can replace damaged or failing ones, ensuring enhanced survivability in the harsh post-apocalyptic world. Innate Redundancy is particularly easy to conceal, as outwardly, individuals appear no different from their non-mutated counterparts. This hidden advantage becomes a well-guarded secret, allowing those who possess it to withstand injuries and illnesses that would incapacitate others..",
+    "modifiers": {
+      "mods": {
+        "E": 2
+      }
+    }
+  },
+  {
+    "roll": "33-34",
+    "name": "Fast Healer",
+    "effects": "Rapid Restoration. Whenever you gain a hit point die, you may reduce its amount by 2 every turn instead of 1, and receive twice the effects. Hemostatic Endurance. if you are suffering from a bleeding effect, you can make an endurance check at the end of each of your turns, ending the effect on a success",
+    "description": "This genetic alteration allows the afflicted to recover from injuries more rapidly than the average survivor, giving them a distinct advantage in the harsh wasteland. While it doesn't make them invulnerable, it provides a fighting chance when every moment counts. This mutation is easy to hide from most people, nad highly values in some circles.",
+    "modifiers": null
+  },
+  {
+    "roll": "35-36",
+    "name": "Flexible",
+    "effects": "Uncanny Contortionist. you are disturbingly flexible, your limbs do not bend like they ought to. you have +1 to Agility and you have a 2d10 bonus when attempting to escape grapples",
+    "description": "Some mutants are extremely flexible, surpassing the natural limitations of the human body. Their joints and limbs can contort and stretch in ways that defy conventional anatomy. Despite their remarkable adaptability, those with this mutation often choose to keep their mutation hidden from others. They live in fear of being stigmatized or ostracized due to their mutation.",
+    "modifiers": {
+      "mods": {
+        "A": 1
+      }
+    }
+  },
+  {
+    "roll": "37-38",
+    "name": "Gills",
+    "effects": "Gills: you can breathe underwater",
+    "description": "Those afflicted with this mutation develop gills on their necks, granting them the astonishing ability to breathe underwater. These individuals can explore submerged ruins, navigate underwater passages, and stay submerged for extended periods, all with ease. Those born with gills often remain away from the un-mutated, wishing to hide their mutation. Many consider them eerie and unnatural, fueling further divisions among survivors already grappling with the harsh realities of their radioactive world.",
+    "modifiers": null
+  },
+  {
+    "roll": "39-40",
+    "name": "Heterochromia",
+    "effects": null,
+    "description": "Radiation-induced heterochromia, a common mutation in our post-apocalyptic world, grants individuals a unique and striking appearance with mismatched iris colors. However, this intriguing characteristic often comes at a cost, as those affected face deep-seated prejudice and discrimination from non-mutants.\n\nIn a world where conformity and mistrust dominate, those with heterochromia find themselves marginalized and treated as outcasts. They are frequently subjected to fear and superstition, with some considering them harbingers of ill omens or carriers of dangerous mutations.",
+    "modifiers": null
+  },
+  {
+    "roll": "41-42",
+    "name": "Humungous",
+    "effects": "Large Size. You are large size giving you a 1d6 bonus us die when attacking smaller creatures in melee or grappling with smaller creatures Mutant Strength. You gain +2 to Strength and your strength cap is increased by 2",
+    "description": "Radiation-induced gigantism is a  severe mutation caused by exposure to high levels of radiation while in the womb. Afflicted individuals experience rapid and uncontrolled growth, leading to colossal stature, physical strength, and an imposing presence. However, this condition is often accompanied by numerous health issues, including cardiovascular strain, joint problems, and a shorter lifespan due to the strain on vital organs. While radiation-induced gigantism grants undeniable physical advantages, it also comes with significant drawbacks and challenges for those who bear its burdens.",
+    "modifiers": {
+      "mods": {
+        "S": 2
+      },
+      "max": {
+        "S": 2
+      }
+    }
+  },
+  {
+    "roll": "43-44",
+    "name": "Invisibility",
+    "effects": "Fading Veil. by making a successful intelligence check to concentrate, you can turn invisible as a bonus action on your turn. in order to remain invisible you need to succeed on an intelligence check at the start of your turn. If you take any damage, you will need to make an additional Intelligence check or you will break concentration, and any damage dice rolled against you are used as penalty dice.",
+    "description": "Those with this extraordinary ability can harness their concentration to turn invisible at will. This unique power allows them to seamlessly blend into their surroundings, rendering themselves unseen by both friend and foe. This mutation is easy to conceal, as it leaves no physical marks or visible alterations to the individual. It grants them a distinct advantage in stealth and evasion, making them elusive and hard to track. However, maintaining invisibility requires intense concentration, making it challenging to sustain for extended periods.",
+    "modifiers": null
+  },
+  {
+    "roll": "45-46",
+    "name": "Light Sensitivity",
+    "effects": "Night Eyes. Penalty due to dim light is reversed, with pure darkness giving no accuracy penalty characters can wear tinted eyewear to reduce the effect of light by 1d10",
+    "description": "In the post-apocalyptic world, there exists a radiation-induced mutation known as \"Twilight Sight.\" Those who bear this unique alteration possess exceptional night vision, allowing them to see in near-total darkness with clarity. This advantage makes them skilled navigators during nighttime excursions, evading danger and uncovering hidden paths. However, there's a flip side to their gift. Those with Twilight Sight suffer from extreme light sensitivity, causing them severe discomfort and temporary blindness in daylight. To mitigate this, they often wear tinted eyewear or goggles when venturing out into the sun. Unfortunately, many wasteland dwellers harbor deep-seated prejudice and fear against mutants like those with Twilight Sight, viewing them with suspicion or even hostility.",
+    "modifiers": null
+  },
+  {
+    "roll": "47-48",
+    "name": "Long Limbed",
+    "effects": "Longshanks. -1 to endurance, +1 to strength, +1 to agility",
+    "description": "Those afflicted with this mutation experience the unnatural elongation and thickening of their limbs to an unsettling degree. This grotesque transformation results in limbs that appear elongated, swollen, and almost otherworldly in their proportions. While the mutation may grant the advantage of increased reach and physical strength, it also comes with a significant social stigma, often marking those affected as outcasts. Their unnerving appearance can lead to fear and prejudice from others in the wasteland, making social interactions a constant challenge.",
+    "modifiers": {
+      "mods": {
+        "E": -1,
+        "S": 1,
+        "A": 1
+      }
+    }
+  },
+  {
+    "roll": "49-50",
+    "name": "Multi-headed",
+    "effects": "Two Heads are Better. Your character gains +1 to intelligence, +2 to perception, and -2 to endurance Redundant Brains. if you take a headshot wound that would normally incapacitate you, only one of your heads is Incapacitated.",
+    "description": "Radiation-induced polycephaly is a rare and unsettling mutation caused by exposure to high levels of radiation while in the womb Those afflicted with this condition develop multiple heads, often resembling grotesque conjoined twins or mythical multi-headed beasts. While it may grant additional sensory perceptions and a sense of uniqueness, it often leads to social isolation and discrimination.",
+    "modifiers": {
+      "mods": {
+        "I": 1,
+        "P": 2,
+        "E": -2
+      }
+    }
+  },
+  {
+    "roll": "51-52",
+    "name": "Multi-Pupiled",
+    "effects": "Excess Pupils. you gain -1 to perception",
+    "description": "Radiation-induced polycoria is a mutation resulting from exposure to high levels of radiation in which the affected individual develops more than one pupillary opening on one eye, often causing sensitivity to light and impaired vision. this type of mutation is obvious and disturbing for many people, and those with these kind of eyes are heavily shunned,",
+    "modifiers": {
+      "mods": {
+        "P": -1
+      }
+    }
+  },
+  {
+    "roll": "53-54",
+    "name": "Muscle Wither",
+    "effects": "Withered. your muscles are weak and thin, and you have -2 to strength and -4 to strength maximum.",
+    "description": "Those affected by this condition are characterized by an emaciated and frail appearance, their bodies suffering from severe muscular atrophy. As a result, they possess limited physical strength and endurance, often struggling with even the simplest of tasks. Unfortunately, the wasteland can be unforgiving not only in terms of its harsh environment but also in the way it treats those with Muscle Wither. These mutants often find themselves marginalized and shunned by non-mutant survivors who perceive their physical weakness as a liability. Forced to rely on their wits and intelligence to navigate this harsh world, they face prejudice and misunderstanding, all while yearning for acceptance and inclusion among their fellow wastelanders.",
+    "modifiers": {
+      "mods": {
+        "S": -2
+      },
+      "max": {
+        "S": -4
+      }
+    }
+  },
+  {
+    "roll": "55-56",
+    "name": "Premonitions",
+    "effects": "Foresight (3). You can reroll any check or cause another character to reroll a check up to 3 times, this ability recharges after a long rest.",
+    "description": "In the unforgiving landscape of the post-apocalyptic world, a rare and unsettling mutation known as \"Foresight\" has emerged among some survivors. Those afflicted with this condition possess the extraordinary ability to glimpse into the near future, allowing them to foresee immediate dangers and make quick, life-saving decisions. On occasion, they may experience fleeting and enigmatic visions, offering limited insights into events that lie ahead in the distant future.\n\nHowever, the gift of foresight comes at a steep cost. Many in the wasteland view those with this mutation with fear and suspicion, believing them to be unnatural or even cursed. As a result, individuals with Foresight often find themselves isolated, ostracized, or even hunted by those who mistrust their extraordinary abilities.",
+    "modifiers": null
+  },
+  {
+    "roll": "57-58",
+    "name": "Pyrokinetic",
+    "effects": "Spread Flame. As long as there is a source of fire and fuel for that fire  available, Pyrokinetics can make it spread at a rate of one 5ft space per turn by spending 6ap and focusing on the flame. Extinguish Flame. with a successful intelligence check, pyrokinetics can snuff out flame that they can see within 30ft, such as a campfire, a room full of candles, and Enflamed character, or an amount of fire that can fit within a 5ft space. Fire Resistance. If you or another character within 30ft that you can see takes Energy Damage from a fire based source, you can make an Intelligence Check as a bonus action to half any damage taken.",
+    "description": "In the aftermath of a catastrophic nuclear event, some individuals have developed a rare and perilous mutation known as Pyrokinesis. This extraordinary ability grants them control over fire and heat, allowing them to manipulate flames with their thoughts.",
+    "modifiers": null
+  },
+  {
+    "roll": "59-60",
+    "name": "Rad Healing",
+    "effects": "Rad–Recovery. as a free action, you can reduce you total rad count by 100 in order to get a 1d4 healing die.",
+    "description": "In the unforgiving wasteland, there exists a rare and discreet radiation-induced mutation known as \"Rad-Recovery.\" Those with this mutation have bodies that paradoxically heal and rejuvenate in the presence of radiation, much like the resilient ghouls. Unlike their ghoul counterparts, individuals with Rad-Recovery exhibit no external signs of their mutation, allowing them to blend seamlessly with non-mutated survivors.\n\nThis ability to thrive in irradiated environments offers them a distinct advantage, as they can seek refuge in places others might deem deadly. Rad-Recovery individuals have learned to harness this unique trait, using radiation as a form of revitalization and regeneration. As a result, they often find themselves acting as valuable healers and medics in the post-apocalyptic world, all while keeping the true nature of their mutation hidden from prying eyes.",
+    "modifiers": null
+  },
+  {
+    "roll": "61-62",
+    "name": "Rad Resistant",
+    "effects": "Radhide. +2 to base rad resistance",
+    "description": "In the unforgiving world of radiation and mutation, some survivors bear the hidden gift of \"Radhide.\" This unique mutation provides them with exceptional resistance to radiation's harmful effects, allowing them to endure and thrive in environments that would prove lethal to others.\n\nWhat sets Radhide apart is its discreet nature. Those who possess it display no outward signs or physical anomalies, making it easy for them to blend in among mutant-fearing wasteland communities. Their ability to withstand high levels of radiation without apparent consequence is a well-guarded secret, granting them a valuable advantage in the post-apocalyptic landscape. These survivors have learned to harness their Radhide mutation to explore radiated zones, recover valuable resources, and navigate the treacherous wasteland, all while concealing their true resilience from the wary eyes of their fellow survivors.",
+    "modifiers": null
+  },
+  {
+    "roll": "63-64",
+    "name": "Rad Walker",
+    "effects": "Rad Walker. when you are irradiated you have an aura of radiation. the aura is 10ft in diameter centered on you, for every 100 rads you’ve taken you deal 1 point of radiation damage per turn.",
+    "description": "Those afflicted with this condition have developed an unusual adaptation to their exposure to radiation. When irradiated, their bodies emit low levels of radiation as a form of self-purification, helping to reduce the harmful effects of radiation poisoning. However, the unfortunate consequence of this unique mutation is the intense fear and prejudice it elicits from other survivors. These individuals, derogatorily labeled \"Rad Walkers,\" often face distrust and hatred from those who fear their radiating presence. Many Rad Walkers are forced to live as outcasts, ostracized from communities that fear their unintentional emissions.",
+    "modifiers": null
+  },
+  {
+    "roll": "65-66",
+    "name": "Regeneration",
+    "effects": "Regeneration. your character can regrow lost limbs, once a limb is lost it takes 1 week for a new one to grow. and if your character has one of their legs, arms or their chest crippled they may make an endurance check at the start of their turns, regenerating the crippled limb back to 1hp on a success.",
+    "description": "This mutation allows its bearers to regenerate limbs lost due to injury or amputation, granting them a second chance at physical wholeness. While the process takes time, limbs are not often lost making it easier for those with this mutation to blend in with other wasteland survivors. However, those who possess this ability must tread cautiously, as revealing their unique gift could attract unwanted attention or exploitation in the unforgiving post-apocalyptic world.",
+    "modifiers": null
+  },
+  {
+    "roll": "67-68",
+    "name": "Scaly Skin",
+    "effects": "Scaly. you gain 1d4 defense die from your skin.",
+    "description": "Radiation-induced hardening of the skin, also known as \"Radiation Scales,\" manifests as thick, interlocking dermal plates loosely resembling reptilian scales. While initially disconcerting, these scales provide natural armor, offering protection against minor injuries and environmental hazards. However, they can limit flexibility and may draw unwanted attention in the post-apocalyptic wasteland.",
+    "modifiers": null
+  },
+  {
+    "roll": "69-70",
+    "name": "Sensitive Hearing",
+    "effects": "Sensitive Ears. if a loud weapon such as a gun is fired within 10ft of you, you must succeed on an Endurance Check or become deafened for 1d4 rounds Sharp Senses. when blinded or unable to see you only have a 2d10 penalty when attacking, and you have 3d10 bonus on perception checks that rely on hearing",
+    "description": "In the radiation-soaked wasteland, some survivors have undergone a unique Mutation that grants them an extraordinary gift of acute hearing, allowing them to pick up even the faintest of sounds. Their perception in situations where hearing is unparalleled, such as detecting distant footsteps or deciphering whispered conversations. However, this newfound sensitivity comes at a price. When exposed to loud, concussive noises, like gunfire or explosions within a 10-foot radius, their ears become overwhelmed, causing temporary deafness and disorientation.",
+    "modifiers": null
+  },
+  {
+    "roll": "71-72",
+    "name": "Small Brained",
+    "effects": "Ain't the sharpest Tool. You have -2 to intelligence and your intelligence cap is decreased by 4.",
+    "description": "In the radiation-bathed world of post-apocalyptic existence, some individuals bear the subtle yet profound mark of a unique mutation. Born with lower-than-average intelligence, these individuals may not immediately stand out in a world where visible mutations are more overt. However, their condition becomes noticeable when paired with additional, more conspicuous mutations, highlighting the complexity and unpredictability of genetic changes in this harsh new reality.",
+    "modifiers": {
+      "mods": {
+        "I": -2
+      },
+      "max": {
+        "I": -4
+      }
+    }
+  },
+  {
+    "roll": "73-74",
+    "name": "Strange Anatomy",
+    "effects": "Weird Guts. Whenever an enemy scores a critical hit on you in combat, roll a luck check. if you succeed the critical is treated as a regular hit",
+    "description": "Those born with this unique genetic alteration possess internal organs and body structures that differ significantly from the norm right from birth. These changes, however, remain concealed beneath a seemingly ordinary exterior. This mutation allows individuals to blend in seamlessly with other wasteland inhabitants, as their physical appearance remains unchanged.",
+    "modifiers": null
+  },
+  {
+    "roll": "75-76",
+    "name": "Superhuman Strength",
+    "effects": "Mutant Strength. you gain +2 to strength and your strength maximum is increased by 2",
+    "description": "Radiation exposure in the post-apocalyptic wasteland has led to a rare and extraordinary mutation in some individuals. Their genetic makeup renders them immune to the effects of myostatin, a naturally occurring protein that regulates muscle growth. As a result, these individuals possess disproportionately large and incredibly dense muscles, granting them unparalleled strength and physical prowess in their struggle for survival.",
+    "modifiers": {
+      "mods": {
+        "S": 2
+      },
+      "max": {
+        "S": 2
+      }
+    }
+  },
+  {
+    "roll": "77-78",
+    "name": "Telekinetic",
+    "effects": "Object Manipulation. Telekinetics can precisely control objects within 60ft, disarming traps, unlocking doors, etc. they must pass an Intelligence Check and spend 6ap. Objects weighing up to 5 pounds can be moved up to 30 feet, if they are being held by another character, that character can make a contested Strength Check to resist this effect. Kinetic Shielding. Telekinetics can slow or deflect incoming physical attacks that they can see. If an attack deals normal damage, Telekinetics can make an Intelligence Check as a reaction to half the damage.",
+    "description": "Radiation-Induced Telekinesis is a rare and mysterious mutation that has manifested in some individuals exposed to high levels of radiation. Those afflicted with this mutation develop the ability to manipulate objects and exert force using only the power of their minds.",
+    "modifiers": null
+  },
+  {
+    "roll": "79-80",
+    "name": "Telepathy",
+    "effects": "Telepathic. you can communicate Telepathically with other creatures within 60ft that you can see, and with a successful intelligence check you can attempt to read the thoughts of an individual, but if you fail they become aware of you presence and you draw their attention.",
+    "description": "In the post-apocalyptic world, a rare and enigmatic mutation known as \"Psionic Gift\" grants certain individuals extraordinary telepathic abilities. Some of these gifted individuals possess the power to create illusions, manipulate minds, and even alter or erase memories. While these abilities can be wielded for both good and ill, those who possess them often choose to hide their unique powers, fearing prejudice and persecution from non-mutant survivors. The telepaths of the wasteland live in the shadows, concealing their remarkable talents to avoid drawing unwanted attention. They yearn for acceptance and understanding, longing for a world where their gifts are seen as a valuable asset rather than a source of fear. .",
+    "modifiers": null
+  },
+  {
+    "roll": "81-82",
+    "name": "Thick Skin",
+    "effects": "Ain’t no Skin off my Back. You have a damage threshold of 1, if you reduce an attack’s damage to 0 with this ability, it only deals 1 damage instead",
+    "description": "Radiation has gifted these individuals with a formidable advantage and a glaring difference. Their skin, unnaturally thick and tough due to genetic mutation, acts as an incredible shield against physical harm, providing resistance to injury and making them exceptionally durable. However, this remarkable adaptation comes at a price. Their appearance is visibly mutated, marked by coarse, rugged skin textures, and unsettlingly pronounced features. In the unforgiving wasteland, these mutants endure not only the harsh environment but also the prejudice and fear of those who cannot look past their external alterations.",
+    "modifiers": null
+  },
+  {
+    "roll": "83-84",
+    "name": "Third Eye",
+    "effects": "Triclops. You have a fully functional third eye somewhere on your face, and gain +1 to perception",
+    "description": "In the aftermath of radiation exposure, a rare but unsettling mutation occasionally occurs, resulting in individuals being born with an extra eye. This eerie and otherworldly feature finds its place within the person's skull, typically on their forehead. While it grants them an unconventional form of vision, it also becomes a distinguishing mark, often shrouded in mystery and eliciting both fascination and unease from those who encounter them in the post apocalyptic wasteland.",
+    "modifiers": {
+      "mods": {
+        "P": 1
+      }
+    }
+  }
+]

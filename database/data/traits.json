@@ -1,0 +1,183 @@
+[
+  {
+    "name": "Ambidextrous",
+    "requirements": null,
+    "description": "When dual wielding with a melee weapon, you get one bonus attack per turn for no AP cost whenever you make the attack action - when dual wielding ranged weapons, both may be fired for the same action point cost - You can however only aim one at a time, if the weapons are not aiming at the same target you have a 1d10 penalty die on any attacks rolls made with the weapon that you are not focusing o",
+    "modifiers": null
+  },
+  {
+    "name": "Bruiser",
+    "requirements": null,
+    "description": "- +2 to strength - +2 to strength maximum - -1 action points",
+    "modifiers": {
+      "mods": {
+        "S": 2
+      },
+      "max": {
+        "S": 2
+      },
+      "ap": -1
+    }
+  },
+  {
+    "name": "Built to Destroy",
+    "requirements": null,
+    "description": "- Critical success chance on attack rolls are increased by 10% - critical failure chance on attack rolls are increased by 10%",
+    "modifiers": null
+  },
+  {
+    "name": "Chem Reliant",
+    "requirements": "cannot be taken by robots (except robobrains), or prototype synths",
+    "description": "- Chem effects last twice as long - you roll at a disadvantage on Luck rolls to avoid addiction",
+    "modifiers": null
+  },
+  {
+    "name": "Good Natured",
+    "requirements": null,
+    "description": "- critical success percentage is doubled for: - Drive - Repair - Ride - Science - Speech - Medicine - survival\n\n- You cannot critically succeed: -in combat - when trying to harm another creature - when making something or doing something that will result in creatures being harmed or killed.",
+    "modifiers": null
+  },
+  {
+    "name": "Jinxed",
+    "requirements": null,
+    "description": "- You cannot critically succeed on attack rolls - creatures targeting you with attacks cannot critically succeed - allies within 30ft of you cannot critically succeed.",
+    "modifiers": null
+  },
+  {
+    "name": "Kamikaze",
+    "requirements": null,
+    "description": "You have 1 additional AP, but can only rolls defense die for your armour and helmet, you get no bonus from shields, agility, or bonus defense dice granted by melee or unarmed weapons.",
+    "modifiers": null
+  },
+  {
+    "name": "Loose Cannon",
+    "requirements": null,
+    "description": "- Throwing a weapon or object costs 1 less Action Points, to a minimum of 1 - the effective range on all throwables is reduced by 10 feet",
+    "modifiers": null
+  },
+  {
+    "name": "Small Frame",
+    "requirements": "cannot be taken by robots or super mutants",
+    "description": "- You are quite lanky, or just petite - +2 bonus to agility - +2 to maximum agility - -2 to maximum hit points.",
+    "modifiers": {
+      "mods": {
+        "A": 2
+      },
+      "max": {
+        "A": 2
+      },
+      "hp": -2
+    }
+  },
+  {
+    "name": "Trigger Discipline",
+    "requirements": null,
+    "description": "- You can trade 1 AP for 1d6 bonus die to hit on a ranged attack while aiming, instead of 1d4 - whenever you fire a burst, it will always have 1 less shot fired than normal",
+    "modifiers": null
+  },
+  {
+    "name": "Trigger Happy",
+    "requirements": null,
+    "description": "- When using burst fire a character can take a 1d4 penalty die on their chance to hit the target to fire an extra bullet in the burst - This can be done a maximum of 3 extra shots per burst.",
+    "modifiers": null
+  },
+  {
+    "name": "Overclocked",
+    "requirements": "Robot or Prototype Synth Phenotype",
+    "description": "- even though you are a robot you need to enter standby mode every night in order t",
+    "modifiers": null
+  },
+  {
+    "name": "Retain intelligence",
+    "requirements": "Super Mutant Phenotype",
+    "description": "you do not have the penalty to intelligence that most super mutants have, but your bonuses to strength and endurance are halfed",
+    "modifiers": null
+  },
+  {
+    "name": "Heavy Handed",
+    "requirements": null,
+    "description": "When making an Unarmed or Melee Attack roll, you can spend a special point to reroll a missed attack once per turm.",
+    "modifiers": null
+  },
+  {
+    "name": "Hot Blooded",
+    "requirements": null,
+    "description": "-2 to WILL and -1 to PER, but roll an additonal 1d4 damage die when attacking when using the melee, unarmed, and the impact (not explosions or secondary effects) of thrown weapons.",
+    "modifiers": null
+  },
+  {
+    "name": "Ham Fisted",
+    "requirements": "Super Mutant",
+    "description": "You gain an additonal tag skill in unarmed, but suffer a 2d6 penalty to Dexterity Checks",
+    "modifiers": null
+  },
+  {
+    "name": "Vat Skin",
+    "requirements": "Super Mutant",
+    "description": "You gain an additional 2d4 defense die, but your skin is irradiated and faintly glows, causing -1 END and a 1d10 penalty to stealth rolls",
+    "modifiers": null
+  },
+  {
+    "name": "Fear the Reaper",
+    "requirements": "Ghoul",
+    "description": "start with an additonal perk, HP is only equal your END score, not 2x",
+    "modifiers": null
+  },
+  {
+    "name": "Sturdy",
+    "requirements": null,
+    "description": "You were build to last, +1 END -1 AGI but may roll Endurance as Defense Die instead of Agility",
+    "modifiers": {
+      "mods": {
+        "E": 1,
+        "A": -1
+      }
+    }
+  },
+  {
+    "name": "Beta Software",
+    "requirements": "Robot/Synth",
+    "description": "Gain 3 additional tag skills, -1d4 AP at start of turn",
+    "modifiers": null
+  },
+  {
+    "name": "Proprietary Hardware",
+    "requirements": "Robot/Synth",
+    "description": "+2 INT, Require twice as many materials to repair HP",
+    "modifiers": null
+  },
+  {
+    "name": "EMP Shielding",
+    "requirements": "Robot/Synth",
+    "description": "+4 Soak when taking Energy or Radiation Damage, -1 AGI",
+    "modifiers": null
+  },
+  {
+    "name": "Wheels of Steel",
+    "requirements": "Robot",
+    "description": "Move twice as fast when running, But cannot jump, and move twice as slow in difficult terrain",
+    "modifiers": null
+  },
+  {
+    "name": "Thick Skin",
+    "requirements": "Ghoul",
+    "description": "+2 END, -1d10 to DEX rolls",
+    "modifiers": null
+  },
+  {
+    "name": "Wasteland Gourmand",
+    "requirements": "Ghoul",
+    "description": "When consuming irradiated food in combat, Gain an additional 1d10 rads and +1AP for 1d4 turns",
+    "modifiers": null
+  },
+  {
+    "name": "Walking Tank",
+    "requirements": "Super Mutant",
+    "description": "-1 AGI Use Strength Instead of Agility for your defense Die",
+    "modifiers": {
+      "mods": {
+        "A": -1
+      }
+    }
+  }
+]

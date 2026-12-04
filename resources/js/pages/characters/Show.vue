@@ -1,0 +1,457 @@
+<script setup>
+import { Head, Link, router } from '@inertiajs/vue3';
+import { computed, reactive, ref, watch } from 'vue';
+import AddItemModal from '@/components/AddItemModal.vue';
+import AdjustModal from '@/components/AdjustModal.vue';
+import EffectChips from '@/components/EffectChips.vue';
+import EffectModal from '@/components/EffectModal.vue';
+import InventoryTable from '@/components/InventoryTable.vue';
+import ItemTip from '@/components/ItemTip.vue';
+import Tip from '@/components/Tip.vue';
+import CheckDialog from '@/components/CheckDialog.vue';
+import HpBar from '@/components/HpBar.vue';
+import LastRoll from '@/components/LastRoll.vue';
+import Modal from '@/components/Modal.vue';
+import SendItemModal from '@/components/SendItemModal.vue';
+
+const props = defineProps({
+    character: Object,
+    canEdit: Boolean,
+    isGm: Boolean,
+    recipients: Array,
+    incoming: Array,
+    outgoing: Array,
+    perkOptions: Array,
+    traitOptions: Array,
+    mutationOptions: Array,
+    conditions: Array,
+});
+
+const c = computed(() => props.character);
+const patch = (data) => router.patch(`/characters/${c.value.id}`, data, { preserveScroll: true, preserveState: true });
+
+// ---------- vitals ----------
+const vitals = reactive({});
+watch(
+    c,
+    (v) => Object.assign(vitals, { level: v.level, xp: v.xp, caps: v.caps, rads: v.rads, fatigue: v.fatigue, special_dice: v.special_dice }),
+    { immediate: true },
+);
+const saveVital = (key) => vitals[key] !== c.value[key] && patch({ [key]: Number(vitals[key]) || 0 });
+
+const setHp = (loc, value) => {
+    const hp = Object.fromEntries(c.value.hit_locations.map((l) => [l.key, l.current]));
+    hp[loc.key] = Math.max(0, Math.min(loc.max, value));
+    patch({ hp_current: hp });
+};
+const rest = () => router.post(`/characters/${c.value.id}/rest`, {}, { preserveScroll: true });
+const adjusting = ref(false);
+const addingEffect = ref(false);
+const setArmourHp = (loc, value) => {
+    const item = c.value.items.find((i) => i.id === loc.armour.item_id);
+    router.patch(`/character-items/${item.id}`, { condition: { ...(item.condition || {}), [loc.key]: Math.max(0, Math.min(loc.armour.hp_max, value)) } }, { preserveScroll: true, preserveState: true });
+};
+
+// ---------- abilities ----------
+const editingAbilities = ref(false);
+const abilityDraft = reactive({});
+const openAbilities = () => {
+    c.value.abilities.forEach((a) => (abilityDraft[a.key] = a.base));
+    editingAbilities.value = true;
+};
+const saveAbilities = () => {
+    patch({ base_abilities: { ...abilityDraft } });
+    editingAbilities.value = false;
+};
+
+// ---------- checks ----------
+const check = ref(null);
+const rollSkill = (s) => (check.value = { label: `${s.name} check`, target: s.total, characterId: c.value.id, skill: s.name });
+const rollAbility = (a) => (check.value = { label: `${a.name} check`, target: a.check, characterId: c.value.id, ability: a.key });
+const rollKnowledge = (k) => (check.value = { label: `${k.name} knowledge`, target: k.total, characterId: c.value.id });
+const setRank = (skill, rank) => patch({ skill_ranks: { ...c.value.skill_ranks, [skill]: Number(rank) } });
+
+// ---------- perks / traits / mutations ----------
+const editing = ref(null); // 'perks' | 'traits' | 'mutations'
+const picked = ref([]);
+const filter = ref('');
+const optionKey = { perks: 'perkOptions', traits: 'traitOptions', mutations: 'mutationOptions' };
+const openEditor = (kind) => {
+    editing.value = kind;
+    picked.value = c.value[kind].map((x) => x.id);
+    filter.value = '';
+    if (!props[optionKey[kind]]) router.reload({ only: [optionKey[kind]] });
+};
+const options = computed(() => {
+    const list = props[optionKey[editing.value]] || [];
+    const q = filter.value.toLowerCase();
+    return list.filter((o) => !q || o.name.toLowerCase().includes(q) || (o.tree || '').toLowerCase().includes(q));
+});
+const togglePick = (id) => (picked.value.includes(id) ? (picked.value = picked.value.filter((x) => x !== id)) : picked.value.push(id));
+const saveEditor = () => {
+    patch({ [editing.value]: picked.value });
+    editing.value = null;
+};
+
+// ---------- inventory ----------
+const adding = ref(false);
+const sending = ref(null);
+const itemFilter = ref('');
+const items = computed(() => {
+    const q = itemFilter.value.toLowerCase();
+    return c.value.items.filter((i) => !q || i.name.toLowerCase().includes(q) || (i.category || '').toLowerCase().includes(q));
+});
+const worn = computed(() => c.value.items.filter((i) => i.equipped && !i.is_weapon && i.equippable));
+const transfer = (t, action) => router.post(`/transfers/${t.id}/${action}`, {}, { preserveScroll: true });
+
+// ---------- notes ----------
+const notes = ref(c.value.notes || '');
+const backstory = ref(c.value.backstory || '');
+const destroy = () => confirm(`Delete ${c.value.name} for good?`) && router.delete(`/characters/${c.value.id}`);
+
+const tab = ref('skills');
+const combat = computed(() => c.value.skills.filter((s) => s.category === 'combat'));
+const vocational = computed(() => c.value.skills.filter((s) => s.category === 'vocational'));
+const RANKS = [0, 1, 2, 3, 4, 5];
+const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
+</script>
+
+<template>
+    <Head :title="c.name" />
+    <LastRoll />
+
+    <!-- header -->
+    <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <h1 class="font-mono text-2xl font-semibold text-vault-200">{{ c.name }}</h1>
+            <p class="text-sm text-vault-400">
+                {{ [c.subtype, c.phenotype].filter(Boolean).join(' ') }} · {{ c.origin }}
+                <span v-if="c.concept"> · {{ c.concept }}</span>
+            </p>
+            <p class="text-xs text-vault-500">
+                <span v-if="c.kind !== 'character'" class="chip mr-1 text-[10px]">{{ c.kind_label }}</span>
+                <span v-if="isGm">Controlled by {{ c.owner }}</span>
+                <Link v-if="c.party" :href="`/parties/${c.party.id}`" class="ml-1 text-pip-400 hover:underline">· {{ c.party.name }}</Link>
+            </p>
+        </div>
+        <div v-if="canEdit" class="flex flex-wrap gap-2">
+            <button class="btn-ghost" @click="adjusting = true">Damage / heal / rads</button>
+            <button class="btn-ghost" @click="rest">Full heal</button>
+            <button class="btn-danger" @click="destroy">Delete</button>
+        </div>
+    </div>
+
+    <!-- vitals strip -->
+    <div class="panel mb-6 grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 lg:grid-cols-7">
+        <div v-for="v in [
+            { key: 'level', label: 'Level' },
+            { key: 'xp', label: c.xp_next ? `XP / ${c.xp_next}` : 'XP' },
+            { key: 'caps', label: 'Caps' },
+            { key: 'rads', label: 'Rads' },
+            { key: 'fatigue', label: 'Fatigue' },
+            { key: 'special_dice', label: 'Special dice' },
+        ]" :key="v.key">
+            <label class="label" :for="v.key">{{ v.label }}</label>
+            <input :id="v.key" v-model.number="vitals[v.key]" type="number" class="input font-mono" :disabled="!canEdit" @change="saveVital(v.key)" />
+        </div>
+        <div>
+            <div class="label">Action points</div>
+            <div class="py-1.5 font-mono text-lg text-pip-300">{{ c.ap_max }}</div>
+        </div>
+    </div>
+
+    <section v-if="c.effects.length || canEdit" class="panel mb-6 flex flex-wrap items-center gap-3 p-3">
+        <h2 class="panel-title">Status effects</h2>
+        <EffectChips :effects="c.effects" :can-edit="canEdit" />
+        <span v-if="!c.effects.length" class="text-sm text-vault-500">None.</span>
+        <button v-if="canEdit" class="btn-ghost ml-auto px-2 py-0.5 text-xs" @click="addingEffect = true">+ Effect</button>
+    </section>
+
+    <div class="grid gap-6 lg:grid-cols-[320px_1fr]">
+        <!-- left column -->
+        <div class="space-y-6">
+            <section class="panel p-4">
+                <div class="mb-3 flex items-center justify-between">
+                    <h2 class="panel-title">Core abilities</h2>
+                    <button v-if="canEdit" class="btn-ghost px-2 py-0.5 text-xs" @click="openAbilities">Edit</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button
+                        v-for="a in c.abilities"
+                        :key="a.key"
+                        class="rounded-md border border-vault-700 p-2 text-center transition hover:border-pip-500"
+                        :aria-label="`Roll a ${a.name} check (${a.check}%)`"
+                        @click="canEdit && rollAbility(a)"
+                    >
+                        <div class="font-mono text-[10px] tracking-wider text-vault-500 uppercase">{{ a.name }}</div>
+                        <div class="font-mono text-2xl font-bold text-pip-300">{{ a.score }}</div>
+                        <div class="font-mono text-[10px] text-vault-400">{{ a.die || '—' }} · {{ a.check }}%</div>
+                    </button>
+                </div>
+                <p class="mt-2 text-[11px] text-vault-500">
+                    Tap an ability to roll a check.
+                    <Tip title="Abilities" text="Each box shows the score, its ability die and its check percentage (8 × score). Tap to roll a d100 check against it." />
+                </p>
+            </section>
+
+            <section class="panel p-4">
+                <div class="mb-3 flex items-center justify-between">
+                    <h2 class="panel-title">Hit points</h2>
+                    <span class="font-mono text-xs text-vault-400">{{ c.hp_total }}/{{ c.hp_total_max }}</span>
+                </div>
+                <div class="space-y-2.5">
+                    <div v-for="loc in c.hit_locations" :key="loc.key">
+                        <div class="mb-1 flex items-center justify-between text-sm">
+                            <span :class="loc.current <= 0 ? 'text-danger' : 'text-vault-300'">
+                                {{ loc.label }} <span v-if="loc.current <= 0" class="text-xs">(crippled)</span>
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <button v-if="canEdit" class="btn-ghost h-6 w-6 p-0" @click="setHp(loc, loc.current - 1)" :aria-label="`Damage ${loc.label}`">−</button>
+                                <span class="w-12 text-center font-mono text-xs">{{ loc.current }}/{{ loc.max }}</span>
+                                <button v-if="canEdit" class="btn-ghost h-6 w-6 p-0" @click="setHp(loc, loc.current + 1)" :aria-label="`Heal ${loc.label}`">+</button>
+                            </span>
+                        </div>
+                        <HpBar :current="loc.current" :max="loc.max" />
+                        <div v-if="loc.armour" class="mt-1 flex items-center justify-between text-[11px] text-vault-400">
+                            <span>
+                                {{ loc.armour.name }} · soak {{ loc.armour.soak }}
+                                <Tip :title="loc.armour.name" text="Armour soaks damage up to its Soak; the soaked amount comes off the armour's own HP and the rest goes to this hit location. At 0 armour HP it stops soaking until repaired." />
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <button v-if="canEdit" class="px-1 hover:text-pip-300" :aria-label="`Damage ${loc.armour.name}`" @click="setArmourHp(loc, loc.armour.hp - 1)">−</button>
+                                <span class="font-mono">{{ loc.armour.hp }}/{{ loc.armour.hp_max }}</span>
+                                <button v-if="canEdit" class="px-1 hover:text-pip-300" :aria-label="`Repair ${loc.armour.name}`" @click="setArmourHp(loc, loc.armour.hp + 1)">+</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel space-y-3 p-4 text-sm">
+                <div class="flex items-center justify-between">
+                    <h2 class="panel-title">Equipped</h2>
+                    <span class="font-mono text-xs" :class="c.slots.fits ? 'text-vault-400' : 'text-danger'">
+                        {{ c.slots.used }}/{{ c.slots.total }} weapon slots
+                        <Tip title="Weapon slots" :text="`Everyone has 2 weapon slots. Armour with Equip Slots (+N) adds general slots; holsters add a slot for their weapon type (max 4 holsters).\n\nGeneral slots: ${c.slots.general}${Object.entries(c.slots.typed).map(([t, n]) => `\n${t} slots: ${n}`).join('')}\nHolsters worn: ${c.slots.holsters}/4`" />
+                    </span>
+                </div>
+                <ul v-if="c.weapons.length" class="space-y-1">
+                    <li v-for="w in c.weapons" :key="w.id" class="flex items-center justify-between gap-2">
+                        <span class="text-vault-200">⚔ {{ w.name }}<ItemTip :item="w" /></span>
+                        <span class="font-mono text-xs text-vault-400">{{ w.skill }} · {{ w.damage_text || w.damage }}</span>
+                    </li>
+                </ul>
+                <p v-else class="text-xs text-vault-500">No weapons equipped. Tick “Equipped” on a weapon in the inventory.</p>
+                <div v-if="worn.length">
+                    <div class="label mt-2">Wearing</div>
+                    <div class="flex flex-wrap gap-1">
+                        <span v-for="i in worn" :key="i.id" class="chip">{{ i.name }}<span v-if="i.quantity > 1"> ×{{ i.quantity }}</span><ItemTip :item="i" /></span>
+                    </div>
+                </div>
+                <div v-if="c.defense.length">
+                    <div class="label mt-2">Defense dice <Tip title="Defense dice" text="When an attack hits you, you can react by rolling one of these. It's added to the attacker's roll; if that pushes it over their skill, the attack misses." /></div>
+                    <div class="flex flex-wrap gap-1"><span v-for="d in c.defense" :key="d.label" class="chip">{{ d.label }}</span></div>
+                </div>
+            </section>
+
+            <section v-if="c.phenotype_detail" class="panel space-y-3 p-4 text-sm">
+                <h2 class="panel-title">Phenotype</h2>
+                <div class="font-mono text-xs text-vault-400">
+                    <div>Size: <span class="text-vault-200">{{ c.phenotype_detail?.size }}</span></div>
+                    <div>Speed: <span class="text-vault-200">{{ c.phenotype_detail?.speed }}</span></div>
+                    <div>Unarmed: <span class="text-vault-200">{{ c.phenotype_detail?.unarmed }}</span></div>
+                </div>
+                <details v-for="f in c.phenotype_detail?.features" :key="f.name">
+                    <summary class="cursor-pointer text-vault-200">{{ f.name }}</summary>
+                    <p class="mt-1 text-xs text-vault-400">{{ f.description }}</p>
+                </details>
+                <details v-if="c.subtype_detail" open>
+                    <summary class="cursor-pointer text-vault-200">{{ c.subtype_detail.name }}</summary>
+                    <p class="mt-1 text-xs text-vault-400">{{ c.subtype_detail.description }}</p>
+                </details>
+            </section>
+        </div>
+
+        <!-- right column -->
+        <div class="space-y-6">
+            <div class="flex gap-1 border-b border-vault-700">
+                <button
+                    v-for="t in [
+                        { key: 'skills', label: 'Skills' },
+                        { key: 'features', label: 'Features & perks' },
+                        { key: 'inventory', label: `Inventory (${c.items.length})` },
+                        { key: 'notes', label: 'Notes' },
+                    ]"
+                    :key="t.key"
+                    class="-mb-px border-b-2 px-4 py-2 text-sm transition"
+                    :class="tab === t.key ? 'border-pip-500 text-pip-300' : 'border-transparent text-vault-400 hover:text-vault-200'"
+                    @click="tab = t.key"
+                >
+                    {{ t.label }}
+                </button>
+            </div>
+
+            <!-- skills -->
+            <section v-if="tab === 'skills'" class="space-y-6">
+                <div class="grid gap-6 xl:grid-cols-2">
+                    <div v-for="group in [{ title: 'Combat skills', rows: combat }, { title: 'Vocational skills', rows: vocational }]" :key="group.title" class="panel p-4">
+                        <h2 class="panel-title mb-2">{{ group.title }}</h2>
+                        <table class="w-full text-sm">
+                            <thead class="font-mono text-[10px] tracking-wider text-vault-500 uppercase">
+                                <tr>
+                                    <th class="py-1 text-left">Skill</th>
+                                    <th>Base <Tip title="Base" text="The two governing ability scores added together." /></th>
+                                    <th>Rank</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="s in group.rows" :key="s.name" class="border-t border-vault-800">
+                                    <td class="py-1.5" :class="s.tag ? 'text-pip-300' : 'text-vault-200'">
+                                        {{ s.name }}
+                                        <span v-if="s.tag" class="ml-1 font-mono text-[10px] text-pip-500">TAG</span>
+                                        <span v-if="s.bonus" class="ml-1 font-mono text-[10px] text-amber-glow">+{{ s.bonus }}</span>
+                                    </td>
+                                    <td class="text-center font-mono text-xs text-vault-400">{{ s.base }} <span class="text-vault-600">({{ s.abilities.join('+') }})</span></td>
+                                    <td class="text-center">
+                                        <select
+                                            v-if="canEdit"
+                                            :value="s.rank"
+                                            class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5 font-mono text-xs"
+                                            @change="setRank(s.name, $event.target.value)"
+                                        >
+                                            <option v-for="r in RANKS" :key="r" :value="r">{{ r }}{{ r ? ` (+${RANK_BONUS[r]})` : '' }}</option>
+                                        </select>
+                                        <span v-else class="font-mono text-xs">{{ s.rank }}</span>
+                                    </td>
+                                    <td class="text-center font-mono font-bold text-pip-300">{{ s.total }}%</td>
+                                    <td class="text-right">
+                                        <button v-if="canEdit" class="btn-ghost px-2 py-0.5 text-xs" @click="rollSkill(s)">Roll</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div v-if="c.knowledge.length" class="panel p-4">
+                    <h2 class="panel-title mb-2">Knowledge skills <span class="text-vault-500 normal-case">(Intelligence check)</span></h2>
+                    <ul class="divide-y divide-vault-800 text-sm">
+                        <li v-for="k in c.knowledge" :key="k.name" class="flex items-start gap-3 py-2">
+                            <div class="flex-1">
+                                <span class="font-semibold text-vault-200">{{ k.name }}</span>
+                                <span class="text-vault-400"> — {{ k.description }}</span>
+                            </div>
+                            <span class="font-mono font-bold text-pip-300">{{ k.total }}%</span>
+                            <button v-if="canEdit" class="btn-ghost px-2 py-0.5 text-xs" @click="rollKnowledge(k)">Roll</button>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- features -->
+            <section v-if="tab === 'features'" class="space-y-4">
+                <div v-if="c.origin_detail" class="panel p-4 text-sm">
+                    <h2 class="panel-title mb-2">Origin: {{ c.origin_detail?.name }}</h2>
+                    <p class="text-vault-300">{{ c.origin_detail?.feature }}</p>
+                    <p class="mt-2 text-xs text-vault-500">Origin tag skill: {{ c.origin_detail?.tag || '—' }}</p>
+                </div>
+                <div v-for="kind in [
+                    { key: 'perks', title: 'Perks', canChange: canEdit, text: (p) => p.description, sub: (p) => `${p.tree} · level ${p.level}` },
+                    { key: 'traits', title: 'Traits', canChange: canEdit, text: (t) => t.description },
+                    { key: 'mutations', title: 'Mutations', canChange: canEdit, text: (m) => m.effects },
+                ]" :key="kind.key" class="panel p-4 text-sm">
+                    <div class="mb-2 flex items-center justify-between">
+                        <h2 class="panel-title">{{ kind.title }}</h2>
+                        <button v-if="kind.canChange" class="btn-ghost px-2 py-0.5 text-xs" @click="openEditor(kind.key)">Edit</button>
+                    </div>
+                    <p v-if="!c[kind.key].length" class="text-vault-500">None.</p>
+                    <dl class="space-y-2">
+                        <div v-for="x in c[kind.key]" :key="x.id">
+                            <dt class="font-semibold text-vault-200">{{ x.name }} <span v-if="kind.sub" class="font-normal text-vault-500">· {{ kind.sub(x) }}</span></dt>
+                            <dd class="text-xs whitespace-pre-line text-vault-400">{{ kind.text(x) }}</dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- inventory -->
+            <section v-if="tab === 'inventory'" class="space-y-4">
+                <div v-if="incoming.length || outgoing.length" class="panel border-amber-glow/40 p-4 text-sm">
+                    <h2 class="panel-title mb-2 text-amber-glow!">Item mail</h2>
+                    <div v-for="t in incoming" :key="'i' + t.id" class="flex flex-wrap items-center gap-2 py-1">
+                        <span>From <b>{{ t.from.name }}</b>: {{ t.quantity }} × {{ t.name }}</span>
+                        <span v-if="t.message" class="text-vault-400 italic">“{{ t.message }}”</span>
+                        <span v-if="canEdit" class="ml-auto flex gap-2">
+                            <button class="btn-primary px-2 py-0.5 text-xs" @click="transfer(t, 'accept')">Accept</button>
+                            <button class="btn-ghost px-2 py-0.5 text-xs" @click="transfer(t, 'decline')">Decline</button>
+                        </span>
+                    </div>
+                    <div v-for="t in outgoing" :key="'o' + t.id" class="flex flex-wrap items-center gap-2 py-1 text-vault-400">
+                        <span>Waiting for <b class="text-vault-200">{{ t.to.name }}</b> to accept {{ t.quantity }} × {{ t.name }}</span>
+                        <button v-if="canEdit" class="btn-ghost ml-auto px-2 py-0.5 text-xs" @click="transfer(t, 'cancel')">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="panel p-4">
+                    <div class="mb-3 flex flex-wrap items-center gap-2">
+                        <h2 class="panel-title mr-auto">Inventory</h2>
+                        <input v-model="itemFilter" class="input max-w-48" placeholder="Filter" />
+                        <button v-if="canEdit" class="btn-primary" @click="adding = true">+ Add item</button>
+                    </div>
+                    <InventoryTable :items="items" :can-edit="canEdit" @send="sending = $event" />
+                </div>
+            </section>
+
+            <!-- notes -->
+            <section v-if="tab === 'notes'" class="space-y-4">
+                <div class="panel p-4">
+                    <h2 class="panel-title mb-2">Session notes</h2>
+                    <textarea v-model="notes" rows="8" class="input" :disabled="!canEdit" />
+                    <button v-if="canEdit" class="btn-primary mt-2" @click="patch({ notes })">Save notes</button>
+                </div>
+                <div class="panel p-4">
+                    <h2 class="panel-title mb-2">Backstory</h2>
+                    <textarea v-model="backstory" rows="8" class="input" :disabled="!canEdit" />
+                    <button v-if="canEdit" class="btn-primary mt-2" @click="patch({ backstory })">Save backstory</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <CheckDialog v-if="check" :check="check" @close="check = null" />
+    <AddItemModal v-if="adding" :character-id="c.id" @close="adding = false" />
+    <AdjustModal v-if="adjusting" :character="c" @close="adjusting = false" />
+    <EffectModal v-if="addingEffect" :character="c" :conditions="conditions" @close="addingEffect = false" />
+    <Modal v-if="editingAbilities" title="Edit abilities" @close="editingAbilities = false">
+        <p class="mb-3 text-xs text-vault-400">
+            {{ c.kind === 'character' ? 'These are the scores bought with points; phenotype, traits and mutations are applied on top.' : 'Ability scores (0–20).' }}
+        </p>
+        <div class="grid grid-cols-3 gap-2">
+            <div v-for="a in c.abilities" :key="a.key">
+                <label class="label" :for="`edit-${a.key}`">{{ a.name }}</label>
+                <input :id="`edit-${a.key}`" v-model.number="abilityDraft[a.key]" type="number" min="0" :max="c.kind === 'character' ? 14 : 20" class="input font-mono" />
+            </div>
+        </div>
+        <div class="mt-4 flex justify-end"><button class="btn-primary" @click="saveAbilities">Save</button></div>
+    </Modal>
+    <SendItemModal v-if="sending" :item="sending" :recipients="recipients" @close="sending = null" />
+
+    <Modal v-if="editing" :title="`Edit ${editing}`" wide @close="editing = null">
+        <input v-model="filter" class="input mb-3" placeholder="Filter" />
+        <p v-if="!props[optionKey[editing]]" class="text-sm text-vault-400">Loading…</p>
+        <div class="grid max-h-[55vh] gap-1.5 overflow-y-auto sm:grid-cols-2">
+            <button
+                v-for="o in options"
+                :key="o.id"
+                class="rounded border p-2 text-left text-xs"
+                :class="picked.includes(o.id) ? 'border-pip-500 bg-pip-500/10' : 'border-vault-700 hover:border-vault-500'"
+                @click="togglePick(o.id)"
+            >
+                <div class="font-semibold text-vault-200">{{ o.name }} <span v-if="o.tree" class="font-normal text-vault-500">· {{ o.tree }} · lvl {{ o.level }}</span></div>
+                <div class="mt-0.5 line-clamp-2 text-vault-400">{{ o.description || o.effects }}</div>
+            </button>
+        </div>
+        <div class="mt-4 flex justify-end"><button class="btn-primary" @click="saveEditor">Save</button></div>
+    </Modal>
+</template>

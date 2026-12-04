@@ -1,0 +1,250 @@
+[
+  {
+    "key": "human",
+    "name": "Human",
+    "size": "Medium",
+    "hp_multiplier": 2,
+    "speed": "5 ft (1 hex) per AP walking, 10 ft running",
+    "unarmed": "1d4n (2 AP)",
+    "description": "Still clinging to their existence since the great atomic collapse of 2077, and have built a Laissez-Faire society for themselves in the absence of over shrouding law. Prejudice against mutants and ghouls is common amongst humans, but there are many who are more open minded.",
+    "modifiers": null,
+    "features": [
+      {
+        "name": "Humans and Mutants",
+        "description": "Radiation exposure is known to cause mutations and birth defects among humans. Over time it has caused almost all humans left on earth to become mutated in some way, with the exception of some societies that fled from the bombs into sealed bunkers before the war."
+      }
+    ],
+    "subtypes": [
+      {
+        "key": "genetically_pure",
+        "name": "Genetically Pure",
+        "description": "Humans that come from sealed societies where there is little to no radiation. They gain a bonus perk and +1 to one core stat upon character creation.",
+        "choose_ability_bonus": 1,
+        "bonus_perk": true
+      },
+      {
+        "key": "poisoned_blood",
+        "name": "Poisoned Blood",
+        "description": "Wastelanders are all mutated in some small way, altering their genes. Those born in the wastes gain an additional tag skill, and +1 to Endurance.",
+        "modifiers": {
+          "mods": {
+            "E": 1
+          }
+        },
+        "extra_tag_skills": 1
+      },
+      {
+        "key": "mildly_mutated",
+        "name": "Mildly Mutated",
+        "description": "You can choose 1 mutation of your choice, and 1 random mutation rolled on the mutations table. If you do not like the random mutation you don't need to use it.",
+        "chosen_mutations": 1,
+        "random_mutations": 1
+      },
+      {
+        "key": "mutant",
+        "name": "Mutant",
+        "description": "You gain 3 to 5 random mutations rolled on the mutations table. If you wish you can reroll one mutation, but you must keep the new result.",
+        "random_mutations": "3-5"
+      }
+    ]
+  },
+  {
+    "key": "ghoul",
+    "name": "Ghoul",
+    "size": "Medium",
+    "hp_multiplier": 2,
+    "speed": "5 ft (1 hex) per AP walking, 10 ft running",
+    "unarmed": "Claws 1d6n (2 AP)",
+    "description": "Ghouls are healed by radiation, and metabolize it quickly, allowing them to operate normally in areas where humans would die within days. The radiation has turned their outer flesh necrotic; they look like corpses that have come back to life.",
+    "modifiers": {
+      "mods": {
+        "E": -2,
+        "A": 2
+      }
+    },
+    "features": [
+      {
+        "name": "Ghouls and Radiation",
+        "description": "Ghouls suffer no negative effects from absorbing radiation; instead radiation can heal them. If they take on enough radiation they begin to glow, and are known as Glowing Ones."
+      },
+      {
+        "name": "Ghoul Fragility",
+        "description": "Ghouls have a -2 penalty to Endurance, and a +2 bonus to Agility."
+      },
+      {
+        "name": "Radioactive Healing",
+        "description": "As a free action, a ghoul may reduce their total Rad Count by 100 to activate a 1d4 healing die that heals 1 HP in every hit location each turn."
+      },
+      {
+        "name": "Becoming Feral",
+        "description": "When a ghoul's Fatigue reaches 12, or their total radiation is 1000 or higher, they must make a Willpower save or begin turning feral."
+      }
+    ],
+    "subtypes": []
+  },
+  {
+    "key": "super_mutant",
+    "name": "Super Mutant",
+    "size": "Large",
+    "hp_multiplier": 2,
+    "speed": "2 hexes per AP walking, 4 running",
+    "unarmed": "1d6n",
+    "description": "Humans mutated by the Forced Evolutionary Virus. Strains include Mariposa, Vault 87, Institute, Huntersville and Empire Wasteland super mutants.",
+    "modifiers": {
+      "mods": {
+        "S": 2,
+        "E": 2,
+        "I": -3
+      },
+      "max": {
+        "S": 2,
+        "E": 2
+      },
+      "cap": {
+        "I": 6
+      }
+    },
+    "features": [
+      {
+        "name": "Superhuman Fortitude",
+        "description": "+2 to Strength and Endurance, and the maximum for both is raised by 2."
+      },
+      {
+        "name": "Super Mutant Intelligence",
+        "description": "-3 to Intelligence, and your maximum Intelligence is 6."
+      },
+      {
+        "name": "FEV Physiology",
+        "description": "You suffer no negative effects from radiation and are immune to disease. Radiation doesn't heal you, and RadAway does nothing for you. You're sterile."
+      },
+      {
+        "name": "Oversized",
+        "description": "Human armour, clothing and power armour don't fit you. Refitting a piece takes a Repair check and double the materials. 1d10 penalty to Lockpick, Sleight of Hand and fine tasks, and to Stealth unless you're Nightkin."
+      }
+    ],
+    "subtypes": [
+      {
+        "key": "continued_growth",
+        "name": "Continued Growth",
+        "description": "Each time you absorb 1000 rads or are exposed to FEV again, make a Willpower check. If you fail, you gain +1 Strength and +1 Endurance (maximums rise too) and lose 1 Intelligence. When your Intelligence reaches 1, you become a Behemoth."
+      },
+      {
+        "key": "retained_mind",
+        "name": "Retained Mind",
+        "description": "You keep more of who you were. Your Intelligence penalty is only -1, and your maximum Intelligence is 8 instead of 6.",
+        "modifiers": {
+          "mods": {
+            "I": 2
+          },
+          "cap": {
+            "I": 8
+          }
+        }
+      },
+      {
+        "key": "nightkin",
+        "name": "Nightkin",
+        "description": "You ignore Oversized's Stealth penalty, gain a 1d10 bonus to Stealth, and a Stealth Boy lasts twice as long for you. Under stress make a Willpower check or suffer a hallucination."
+      }
+    ]
+  },
+  {
+    "key": "gen3_synth",
+    "name": "Gen 3 Synth",
+    "size": "Medium",
+    "hp_multiplier": 2,
+    "speed": "5 ft (1 hex) per AP walking, 10 ft running",
+    "unarmed": "1d4n (2 AP)",
+    "description": "Created by the Institute, Gen 3 synths are indistinguishable from humans without surgery or advanced scanners.",
+    "modifiers": null,
+    "features": [
+      {
+        "name": "Perfect Replica",
+        "description": "You breathe, bleed, eat and sleep like a human. You gain +1 to one SPECIAL stat and one extra tag skill from your Institute programming."
+      },
+      {
+        "name": "Synth Component",
+        "description": "A small device sits in your skull. Anyone who learns your Recall Code controls you, with no check to resist."
+      },
+      {
+        "name": "Artificial Lifeform",
+        "description": "You can't die from starvation, dehydration or exhaustion, but you still suffer their Fatigue penalties. 1d10 bonus to checks against disease."
+      },
+      {
+        "name": "ID Number & Recall Code",
+        "description": "Every synth has an Institute ID number (such as M9-34) and a unique recall code."
+      }
+    ],
+    "subtypes": [
+      {
+        "key": "standard",
+        "name": "Standard Gen 3",
+        "description": "An ordinary Gen 3 synth.",
+        "choose_ability_bonus": 1,
+        "extra_tag_skills": 1
+      },
+      {
+        "key": "courser",
+        "name": "Courser",
+        "description": "Institute enforcer. +1 Strength and Agility (maximums +1), +15% to one combat skill and Stealth, free Targeting Computer perk, 2d10 penalty to Persuasion (Lack of Empathy).",
+        "choose_ability_bonus": 1,
+        "extra_tag_skills": 1,
+        "modifiers": {
+          "mods": {
+            "S": 1,
+            "A": 1
+          },
+          "max": {
+            "S": 1,
+            "A": 1
+          }
+        },
+        "skill_bonus": {
+          "Stealth": 15
+        }
+      }
+    ]
+  },
+  {
+    "key": "prototype_synth",
+    "name": "Prototype Synth (Gen 2)",
+    "size": "Medium",
+    "hp_multiplier": 2,
+    "speed": "5 ft (1 hex) per AP walking, 10 ft running",
+    "unarmed": "1d4n (2 AP)",
+    "description": "Experimental synths that pushed past the 2nd generation. Each prototype was a different experiment; see the Prototype Synth Experiments tab and agree the details with your Overseer.",
+    "modifiers": null,
+    "features": [
+      {
+        "name": "Robotic",
+        "description": "No food, water or sleep; immune to radiation, poison and bleeding. Heals with a repair kit and scrap."
+      },
+      {
+        "name": "Uncanny Valley",
+        "description": "1d10 bonus to Intimidation against humans and mutants while not concealed."
+      }
+    ],
+    "subtypes": []
+  },
+  {
+    "key": "robot",
+    "name": "Robot",
+    "size": "Varies",
+    "hp_multiplier": 2,
+    "speed": "Set by parts",
+    "unarmed": "Set by parts",
+    "description": "A robot's SPECIAL stats, speed, unarmed damage, size, hit points and features come from the parts installed (see the Robot Parts tab). Build the robot with your Overseer and adjust the sheet after creation.",
+    "modifiers": null,
+    "features": [
+      {
+        "name": "Robotic",
+        "description": "Robots do not require food, water, or sleep, are immune to poison and cannot bleed. They heal with a repair kit and scrap."
+      },
+      {
+        "name": "Robots and Radiation",
+        "description": "Radiation degrades circuits, causing software errors that need repair."
+      }
+    ],
+    "subtypes": []
+  }
+]
