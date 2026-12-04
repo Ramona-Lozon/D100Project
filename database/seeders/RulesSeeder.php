@@ -9,6 +9,7 @@ use App\Models\Origin;
 use App\Models\Perk;
 use App\Models\Phenotype;
 use App\Models\Skill;
+use App\Models\StatBlock;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -41,6 +42,12 @@ class RulesSeeder extends Seeder
             }
             foreach ($this->data('items') as $i) {
                 Item::updateOrCreate(['category' => $i['category'], 'name' => $i['name']], $i);
+            }
+            // NPC and creature stat blocks from the Overseer's Handbook (tools/extract_handbook.py)
+            if (file_exists(database_path('data/npcs.json'))) {
+                foreach ($this->data('npcs') as $n) {
+                    StatBlock::updateOrCreate(['category' => $n['category'], 'name' => $n['name']], $n);
+                }
             }
         });
     }

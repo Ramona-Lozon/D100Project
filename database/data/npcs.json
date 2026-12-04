@@ -1,0 +1,4475 @@
+[
+ {
+  "name": "Naggy",
+  "category": "Named NPC",
+  "type": "Humanoid (Poisoned Blood)",
+  "cr": "2CR (75xp)",
+  "data": {
+   "hit_points": "Head/12\nTorso/12\nR.Arm/12\nL.Arm/12\nR.Leg/12\nL.Leg/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "Ranged:\n1d10+2d4\n\nMelee:\n1d10+1d6+3d4",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 7,
+    "C": 5,
+    "A": 8,
+    "P": 7,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 65,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 13,
+    "Long Guns": 55,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 12,
+    "Deception": 25,
+    "Insight": 25,
+    "Intimidation": 25,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 55,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 40,
+    "Medicine": 40,
+    "Observance": 60,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 55,
+    "Stealth": 55,
+    "Survival": 55
+   },
+   "skills_text": "Archery: 65%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 13%\nLong Guns: 55%\nMelee: 55%\nThrow: 55%\nUnarmed: 12%\nDeception: 25%\nInsight: 25%\nIntimidation: 25%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 55%\nDrive: 10%\nKnowledge: 40%\nLockpick: 40%\nMedicine: 40%\nObservance: 60%\npilot: 10%\nRepair: 10%\nRide: 12%\nScience: 10%\nSlight of Hand: 55%\nStealth: 55%\nSurvival: 55%",
+   "traits": "Assassin. Attacks made from stealth have 1d10 soak negation.\nGhost. If Naggy ever fails a stealth check, she can spend 1 special die and choose to succeed instead",
+   "attacks": "Full Attack. Naggy fires 2 arrows from her bow, or swings twice with her scrap sword and once with her handaxe while dual wielding.\n\nScrap Recurve bow. Archery: 3ap, 65% to hit, rof:1, range: 14\"/28\". Hit: 1d8n, (arrows)\nPoisoned arrows. Naggy often applies poison to her arrowheads; her bow attacks deal an extra 1d4 poison damage if it exceeds a target's soak.\nScrap Sword. Melee: 3ap, 55% to hit, Range: 1\" \nHit: 1d6n\nHandaxe. Melee: 3ap, 55% to hit, Range: 1\"/6\"/12\" (thrown) \nHit: 1d6n",
+   "loot": "Makeshift clothes, Makeshift Gas Mask, Scrap Armour, Scrap Helmet, 1d4 purified water, 1d4 stimpaks, 1d4 bloodsap,"
+  }
+ },
+ {
+  "name": "Thomas Garvey",
+  "category": "Named NPC",
+  "type": "Humanoid",
+  "cr": "3CR (200xp)",
+  "data": {
+   "hit_points": "Head/5/14\nTorso/3/14\nR.Arm/3/14\nL.Arm/3/14\nR.Leg/3/14\nL.Leg/3/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 5,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "R.Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "L.Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+1d8+1d10\n1d8 (Agility)\n1d10 (Armour)\n1d6 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 8,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 8,
+    "A": 6,
+    "P": 5,
+    "E": 7,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 60,
+    "Handguns": 60,
+    "Long Guns": 60,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 40,
+    "Intimidation": 40,
+    "Leadership": 60,
+    "Pursuasion": 60,
+    "Athleticism": 60,
+    "Coordination": 40,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 50,
+    "Observance": 50,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 55,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 40,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 60%\nHandguns: 60%\nLong Guns: 60%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 40%\nIntimidation: 40%\nLeadership: 60%\nPursuasion: 60%\nAthleticism: 60%\nCoordination: 40%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 50%\nObservance: 50%\npilot: 10%\nRepair: 25%\nRide: 55%\nScience: 10%\nSlight of Hand: 10%\nStealth: 40%\nSurvival: 50%",
+   "traits": "Trigger Discipline. the Minuteman gains 1d6 for ever AP spent aiming instead of 1d4, but all burst fire attacks have 1 less bullet.\n\nSharpshooter. the Minuteman will try to shoot from an elevated position (+1d6) while kneeling (+1d6) while resting their weapon (+1d6) and will spend 3ap aiming (+3d6) before firing on their turn, if possible the Badlander will also try to attack from stealth (+1d10)\n\nHold The Line. Thomas Garvey can indicate a circular area that is 8\"/spaces in diameter as a free action on his turn. As long a firendly character is within this space, they and any allies within this space gain a 1d12 bonus die to attack rolls, defense die, and checks made to resist damage or negative status effects or conditions.\n\nInspiring & Rally. Thomas Garvey can spend 3ap on his turn to inspire those around you. any friendly character that can see or hear him when he does this gains a 1d12 bonus die they can use on an attack roll or ability check, and gain 1d4 bonus damage per Attack for the rest of the encounter.",
+   "attacks": "Frontier Justice. Long Gun: 3ap, hit: 60%+1d6 Bonus, crit: 15%, rof:1, range: 16\"/32\". \nDamage: 1d6+1e, (MFC/1, Charge 1/1d6/6, Exposing, Two-Handed, Scoped 1d10 Long Range, Focused Emitter, Accurate/1d6, Lethal/10)\n\nLaser Revolver. Handgun: 3ap, hit: 60%+1d4 Penalty, crit: 5%, rof:1, range: 14\"/28\".\nDamage: 1d4e, (SEC/20, charging/1/1d4/4, Exposing)\n\nKnife. Melee: 3/-/3 AP, 60% to hit, crit: 10%, range: 1\"/6\"/12\".\nDamage: 1d4n, Parry: 1d4 \n\nBaseball Grenade. Thrown Explosive: 3ap, hit: 60%, crit: 5%, range: 8\"/16\"ft. \nDamage: 2d4e/1d4b, blast (1\"/3\")\n\nStimpak. Healing item: 3 AP, Healing dice (2/1d8)",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Reinforced Leather Armour, Minutemen Army Helmet, Boiled Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Caps (3d6), Stimpak (1d4), Makeshift Backpack."
+  }
+ },
+ {
+  "name": "Minuteman",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1CR (50xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+2d4\n1d6 (Agility)\n1d4 (Armour)\n1d4 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 6,
+    "P": 5,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 55,
+    "Explosives": 15,
+    "Handguns": 55,
+    "Long Guns": 55,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 55,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 14,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 55,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 35,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 55%\nExplosives: 15%\nHandguns: 55%\nLong Guns: 55%\nMelee: 55%\nThrow: 55%\nUnarmed: 55%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 14%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 55%\nScience: 10%\nSlight of Hand: 10%\nStealth: 35%\nSurvival: 50%",
+   "traits": "Trigger Discipline. the Minuteman gains 1d6 for ever AP spent aiming instead of 1d4, but all burst fire attacks have 1 less bullet.\n\nSharpshooter. the Minuteman will try to shoot from an elevated position (+1d6) while kneeling (+1d6) while resting their weapon (+1d6) and will spend 3ap aiming (+3d6) before firing on their turn, if possible the Badlander will also try to attack from stealth (+1d10)",
+   "attacks": "Laser Musket. Long Gun: 3ap, hit: 60%+1d4 penalty, crit: 5%, rof:1, range: 16\"/32\". \nDamage: 1d6e, (MFC/1, Charge 1/1d6/4, Exposing, Two-Handed)\n\nPipe Revolver. Handgun: 3ap, hit: 60%+1d4 Penalty, crit: 5%, rof:1, range: 10\"/20\".\nDamage: 1d6b, (.38/6, Holdout)\n\nKnife. Melee: 3/-/3 AP, 60% to hit, crit: 10%, range: 1\"/6\"/12\".\nDamage: 1d4n, Parry: 1d4 \n\nBaseball Grenade. Thrown Explosive: 3ap, hit: 60%, crit: 5%, range: 8\"/16\"ft. \nDamage: 2d4e/1d4b, blast (1\"/3\")\n\nStimpak. Healing item: 3 AP, Healing dice (2/1d8)",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Leather Armour, Sports Helmet, Boiled Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Caps (3d6), Stimpack (2), Makeshift Backpack."
+  }
+ },
+ {
+  "name": "Raven Knight of the Hospitaller (Sword & Shield)",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "10CR (500xp)",
+  "data": {
+   "hit_points": "Head/5/20\nTorso/5/20\nR.Arm/6/20\nL.Arm/6/20\nR.Leg/6/20\nL.Leg/6/20",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 5,
+     "hp": 20
+    },
+    {
+     "label": "Torso",
+     "soak": 5,
+     "hp": 20
+    },
+    {
+     "label": "R.Arm",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "L.Arm",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "R.Leg",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "L.Leg",
+     "soak": 6,
+     "hp": 20
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "3d6+2d8+1d12\n1d6 (Agility)\n2d6 (Armour)\n1d12 (Helmet)\n2d8 (Shield)",
+   "size": "Medium",
+   "abilities": {
+    "W": 8,
+    "I": 5,
+    "L": 5,
+    "D": 8,
+    "C": 5,
+    "A": 6,
+    "P": 5,
+    "E": 10,
+    "S": 10
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 15,
+    "Handguns": 55,
+    "Long Guns": 55,
+    "Melee": 80,
+    "Throw": 80,
+    "Unarmed": 80,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 80,
+    "Coordination": 70,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 60,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 75,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 35,
+    "Survival": 60
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 15%\nHandguns: 55%\nLong Guns: 55%\nMelee: 80%\nThrow: 80%\nUnarmed: 80%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 80%\nCoordination: 70%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 60%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 75%\nScience: 10%\nSlight of Hand: 10%\nStealth: 35%\nSurvival: 60%",
+   "traits": "Bulwark of Flame. the knight Bashed with his shield, and then swings with his sword twice, spraying arcs of flame an additional 4\" from the blade. any character hit by these can make an agility check, if they succeed they take no damage, if they fail they gain the enflamed condition with 2/1d4 fire die that deacreases by 1 at the start of the target character's turn.",
+   "attacks": "Raven Knight Greatsword. Melee: 3 AP, 75% to hit, crit: 10%, range: 2\".\nDamage: 2d8n+1d8e+5 Parry: 1d10 (Flaming Bumper Sword) \n\n\nShield Bash. Melee: 3 AP, 75% to hit, crit: 10%, range: 1\".\nDamage: 2d4+5n, (Knockdown)",
+   "loot": "Tattered Robes, Heavy Srap Armour, Heavy Scrap Helmet, Purified Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Caps (3d6), Makeshift Satchel."
+  }
+ },
+ {
+  "name": "Raven Knight of the Hospitaller (Two Swords)",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "10CR (500xp)",
+  "data": {
+   "hit_points": "Head/5/20\nTorso/5/20\nR.Arm/6/20\nL.Arm/6/20\nR.Leg/6/20\nL.Leg/6/20",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 5,
+     "hp": 20
+    },
+    {
+     "label": "Torso",
+     "soak": 5,
+     "hp": 20
+    },
+    {
+     "label": "R.Arm",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "L.Arm",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "R.Leg",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "L.Leg",
+     "soak": 6,
+     "hp": 20
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "3d6+2d8+1d12\n1d6 (Agility)\n2d6 (Armour)\n1d12 (Helmet)\n2d8 (Shield)",
+   "size": "Medium",
+   "abilities": {
+    "W": 8,
+    "I": 5,
+    "L": 5,
+    "D": 8,
+    "C": 5,
+    "A": 6,
+    "P": 5,
+    "E": 10,
+    "S": 10
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 15,
+    "Handguns": 55,
+    "Long Guns": 55,
+    "Melee": 80,
+    "Throw": 80,
+    "Unarmed": 80,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 80,
+    "Coordination": 70,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 60,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 75,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 35,
+    "Survival": 60
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 15%\nHandguns: 55%\nLong Guns: 55%\nMelee: 80%\nThrow: 80%\nUnarmed: 80%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 80%\nCoordination: 70%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 60%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 75%\nScience: 10%\nSlight of Hand: 10%\nStealth: 35%\nSurvival: 60%",
+   "traits": "Whirlwind of Cleansing Flame. the knight swings his Bumper Swords in flowing, wide arcs. any characters that are not directly behind the knight are within the threat range of this attack. 3 Bumper sword attacks are made, and the flame from the bumper swords extend beyond the range of the sword by 2 inches.",
+   "attacks": "Twinflame Bumper Swords(x2). Melee: 3 AP, 75% to hit, crit: 10%, range: 2\".\nDamage: 2d8n+1d8e+5 Parry: 1d10",
+   "loot": "Tattered Robes, Heavy Srap Armour, Heavy Scrap Helmet, Heavy Scrap Shield, Purified Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Caps (3d6), Makeshift Satchel."
+  }
+ },
+ {
+  "name": "New Haven man-at-arms",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1CR (50xp)",
+  "data": {
+   "hit_points": "Head/4/12\nTorso/4/12\nR.Arm/4/12\nL.Arm/4/12\nR.Leg/4/12\nL.Leg/4/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+1d8+1d10+1d12\n1d6 (Agility)\n1d10 (Armour)\n1d8 (Helmet)\n2d12 (Shield)",
+   "size": "Medium",
+   "abilities": {
+    "W": 8,
+    "I": 5,
+    "L": 5,
+    "D": 8,
+    "C": 5,
+    "A": 6,
+    "P": 5,
+    "E": 10,
+    "S": 10
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 15,
+    "Handguns": 55,
+    "Long Guns": 55,
+    "Melee": 80,
+    "Throw": 80,
+    "Unarmed": 80,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 80,
+    "Coordination": 70,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 60,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 75,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 35,
+    "Survival": 60
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 15%\nHandguns: 55%\nLong Guns: 55%\nMelee: 80%\nThrow: 80%\nUnarmed: 80%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 80%\nCoordination: 70%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 60%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 75%\nScience: 10%\nSlight of Hand: 10%\nStealth: 35%\nSurvival: 60%",
+   "traits": "Shield Wall. If The Man-at-Arms' model base is adjacent to a friendly Character with a shield, they both gain a 1d10 bonus to their defense checks and agility saving throws.",
+   "attacks": "Knifespear. Melee: 3 AP, 60% to hit, crit: 10%, range: 2\".\nDamage: 1d6n+1 Parry: 1d8 \n\nScrap Sword. Melee: 3 AP, 60% to hit, crit: 10%, range: 1\".\nDamage: 2d4n+1 Parry: 1d8 \n\nShield Bash. Melee: 3 AP, 75% to hit, crit: 10%, range: 1\".\nDamage: 1d6+1n. \n\nScrap Crossbow. Long Gun: 3ap, hit: 60%+1d4 penalty, crit: 5%, rof:1, range: 10\"/20\". \nDamage: 1d6n, (bolts/1, Loading, Two-Handed)",
+   "loot": "Tattered Robes, Reinforced Srap Armour, Enclosed Scrap Helmet, Scrap Shield, Purified Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Caps (3d6), Makeshift Satchel."
+  }
+ },
+ {
+  "name": "Raider Badlander",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1CR (50xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+2d4\n1d6 (Agility)\n1d4 (Armour)\n1d4 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 7,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 15,
+    "Handguns": 55,
+    "Long Guns": 55,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 55,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 14,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 55,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 35,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 15%\nHandguns: 55%\nLong Guns: 55%\nMelee: 55%\nThrow: 55%\nUnarmed: 55%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 14%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 55%\nScience: 10%\nSlight of Hand: 10%\nStealth: 35%\nSurvival: 50%",
+   "traits": "Sharpshooter. the Badlander will try to shoot from an elevated position (+1d6) while kneeling (+1d6) while resting their weapon (+1d6) and will spend 3ap aiming (+3d4) before firing on their turn, if possible the Badlander will also try to attack from stealth (+1d10)",
+   "attacks": "Scrap Crossbow. Long Gun: 3ap, hit: 55%+1d4 penalty, crit: 5%, rof:1, range: 10\"/20\". \nDamage: 1d6n, (bolts/1, Loading, Two-Handed)\n\nScrap Hand Crossbow. Handgun: 3ap, hit: 55%, crit: 5%, rof:1, range: 8\"/16\".\nDamage: 1d4n, (bolts/1, Loading)\n\nKnife. Melee: 3/-/3 AP, 55% to hit, crit: 10%, range: 1\"/6\"/12\".\nDamage: 1d4n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Srap Armour, Scrap Helmet, Boiled Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Bolts (3d6), Caps (3d6), Wateland Backpack."
+  }
+ },
+ {
+  "name": "Raider Bullet Monger",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "6CR (300xp)",
+  "data": {
+   "hit_points": "Head/4/19\nTorso/4/19\nR.Arm/4/19\nL.Arm/4/19\nR.Leg/4/19\nL.Leg/4/19",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 19
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 19
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 19
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 19
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 19
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 19
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+1d8+1d10\n1d6 (Agility)\n1d10 (Armour)\n1d8 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 7,
+    "S": 8
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 60,
+    "Explosives": 15,
+    "Handguns": 60,
+    "Long Guns": 60,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 45,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 60%\nExplosives: 15%\nHandguns: 60%\nLong Guns: 60%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 45%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "High on Buffout (+5 temp HP, 1d4 bonus to melee/unarmed damage)\n\nWalking Fire & Hip Shooter (bullet dice 4-6)\n\nTrigger Happy (can take 1d4 penalty to hit to add 3 shots to a burst)",
+   "attacks": "Pipe Machine Gun. Big Gun: 3/3ap, hit: 60%+1d6+1d4 penalty, crit: 5%, rof:1/6, range: 12\"/36\". \nDamage: 1d10b, (.308/Chain Fed, Two-Handed)\n\nScavenged Sawed-off. Handgun: 3ap, hit: 60%+1d6 bonus, crit: 5%, rof:1-2, range: 6\" Cone or 6\"/18\".\nDamage: 3d4b, (12ga/2, Spread 1d4/2\")\n\nPipe Pistol. Handgun: 3/3ap, hit: 60%+1d8 Penalty, crit: 5%, rof:1/3, range: 6\"/12\".\nDamage: 1d4b, (.38/8)\n\nKnife. Melee: 3/-/3 AP, hit: 60%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 2d4+3n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Reinforced Scrap Armour, Reinforced Scrap Helmet, Buffout (1d4), boiled water (1d4), Strange Meat (1d4), caps (5d10), .308 Rounds (6d10 in belts), .38 rounds (1d4 8 round magazines), 12 guage shells (2d6), Reloading Kit, Makeshift Backpack."
+  }
+ },
+ {
+  "name": "Raider Boss",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "10CR (500xp)",
+  "data": {
+   "hit_points": "Head/5/23\nTorso/6/23\nR.Arm/6/23\nL.Arm/6/23\nR.Leg/6/23\nL.Leg/6/23",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 5,
+     "hp": 23
+    },
+    {
+     "label": "Torso",
+     "soak": 6,
+     "hp": 23
+    },
+    {
+     "label": "R.Arm",
+     "soak": 6,
+     "hp": 23
+    },
+    {
+     "label": "L.Arm",
+     "soak": 6,
+     "hp": 23
+    },
+    {
+     "label": "R.Leg",
+     "soak": 6,
+     "hp": 23
+    },
+    {
+     "label": "L.Leg",
+     "soak": 6,
+     "hp": 23
+    }
+   ],
+   "ap": "9",
+   "movement": "6/Run 12",
+   "defense": "2d6+1d12\n2d6 (Armour)\n1d12 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 9,
+    "S": 9
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 70,
+    "Explosives": 70,
+    "Handguns": 70,
+    "Long Guns": 70,
+    "Melee": 70,
+    "Throw": 70,
+    "Unarmed": 70,
+    "Deception": 45,
+    "Insight": 40,
+    "Intimidation": 65,
+    "Leadership": 55,
+    "Pursuasion": 50,
+    "Athleticism": 65,
+    "Coordination": 25,
+    "Drive": 25,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 40,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 70%\nExplosives: 70%\nHandguns: 70%\nLong Guns: 70%\nMelee: 70%\nThrow: 70%\nUnarmed: 70%\nDeception: 45%\nInsight: 40%\nIntimidation: 65%\nLeadership: 55%\nPursuasion: 50%\nAthleticism: 65%\nCoordination: 25%\nDrive: 25%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 40%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "High on Buffout (+5 temp HP, 1d4 bonus to melee/unarmed damage)\n\nHigh on Jet. +2 AP.\n\nHigh on Med-X. +1 Damage Threshold\n\nHigh on Psycho. +1d10 bonus to attack rolls, +1d4 bonus to melee/unarmed damage\n\nWalking Fire & Hip Shooter (bullet dice 4-6)\n\nTrigger Happy. can take 1d4 penalty to hit to add 3 shots to a burst, and will always use burst fire, giving them a 1d10 bonus to hit.\n\nKamikaze. +1 to ap but no bonus to defense die from agility, shields or parry dice",
+   "attacks": "Pipe Minigun. Big Gun: 3ap, hit: 70%+2d10 Bonus+1d4 Penalty, crit: 5%, rof:-/15, range: 12\"/36\". \nDamage: 1d6b, (9mm/Chain Fed, Two-Handed)\n\n\"Oakum\" Pipe Machine Pistol. Handgun: 3/3ap, hit: 70%+2d10 Bonus+1d4 Penalty, crit: 5%, rof:1/8, range: 10\"/20\".\nDamage: 1d4b, (.38/20)\n\nPipe Bomb. Thrown Explosive: 3ap, hit: 70%+1d10 Bonus, crit: 5%, range: 6\"/12\"ft. \nDamage: 2d6e/1d8b, blast (2\"/15\")\n\nPipe Sword. Melee: 3/3/- AP, hit: 70%+1d10 Bonus, crit: 5%, range: 1\"/-/-.\nDamage: 1d8n+2d4+4n/1d10+2d4+4n (Versatile, Sweep/3) \n\nStimpak. Healing item: 3 AP, Healing dice (2/1d8)",
+   "loot": "Makeshift Clothes, Heavy Scrap Armour, Heavy Scrap Helmet, 9mm Rounds (1d10 in Belt/chain), Pipe Bomb (1d6), .38 Rounds (2d6 20 round magazines), Buffout (1d6), Jet (1d6), Med-x (1d6), Psycho (1d6), Stimpak (1d4), Caps (6d10+50), Purified Water (1d6), Strange Meat (1d6), Makeshift Rucksack"
+  }
+ },
+ {
+  "name": "Raider Bone Breaker",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "6CR (300xp)",
+  "data": {
+   "hit_points": "Head/4/14\nTorso/4/14\nR.Arm/4/14\nL.Arm/8/14\nR.Leg/4/14\nL.Leg/4/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Arm",
+     "soak": 8,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+1d10+1d8+1d12(+1d8)\n1d6 (agility)\n1d10 (Armour)\n1d8 (Helmet)\n1d12 (Shield)\n1d8 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 7,
+    "S": 8
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 60,
+    "Handguns": 60,
+    "Long Guns": 15,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 55,
+    "Leadership": 35,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 60%\nHandguns: 60%\nLong Guns: 15%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 10%\nIntimidation: 55%\nLeadership: 35%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 10%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "High on Psycho (+1d10 bonus to attack rolls, +1d4 bonus to melee/unarmed damage)\n\n\nHot Blooded (-2 willpower, -1 perception, +1d4 melee/unarmed damage)\n\nSavage Attacker (reroll 1s and 2s when determining melee/unarmed damage)",
+   "attacks": "Sawaxe. Melee: 3/3/- AP, hit: 60%+1d10 Bonus, crit: 10%, range: 1\"/-/-.\nDamage: 1d8n+2d4+3n/1d10+2d4+3n, Parry: 1d8 (Versatile, Reroll 1/2) \n\nScrap Shield. Melee: 3 AP, hit: 60%+1d10 Bonus, crit: 5%, range: 1\"/-/-.\nDamage: 3d4n+3n, Soak: 4, HP: 45, Parry: 1d12 (Reroll 1/2)\n\nScavenged Sawed-off. Handgun: 3ap, hit: 60%+1d6+1d10 bonus, crit: 5%, rof:1-2, range: 6\" Cone or 6\"/18\".\nDamage: 3d4b, (12ga/2, Spread 1d4/2\", Reroll 1/2)\n\nTin Can Grenade. Thrown Explosive: 3ap, hit: 60%+1d10 Bonus, crit: 5%, range: 8\"/16\"ft. \nDamage: 2d6e/1d6b, blast (1\"/10\")\n\nDefensive Stance. the raider can enter a defensive stance as a free action or as a reaction, interposing their shield between them and attackers, if any attacks comes from a cone in front of the raider, the raider can add their shield's soak to their torso or head's hit location. while in this stance the raider cannot run, and while attacking this stance is not active.\n\nBull Rush. if the raider moves at least 3\" before making a shield attack against a character of medium size or smaller, they must succeed on an Agility or Strength check or be knocked prone.",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Reinforced Scrap Armour, Reinforced Scrap Helmet, Psycho (1d4), Tin Can Grenade (1d4), 12ga Shells (2d6), Shotgun Shell Bandolier, Boiled Water (1d4), Strange Meat (1d4), Caps (3d10), Makeshift Backpack"
+  }
+ },
+ {
+  "name": "Raider Cannibal",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1CR (50xp)",
+  "data": {
+   "hit_points": "Head/-/14\nTorso/2/14\nR.Arm/2/14\nL.Arm/2/14\nR.Leg/2/14\nL.Leg/2/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 14
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 14
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d4+1d6(+1d8/1d4)\n1d6 (Agility)\n1d4 (Armour)\n1d8 or 1d4 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 3,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 6,
+    "S": 7
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 10,
+    "Handguns": 10,
+    "Long Guns": 10,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 55,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 55,
+    "Leadership": 35,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 32,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 10%\nHandguns: 10%\nLong Guns: 10%\nMelee: 55%\nThrow: 55%\nUnarmed: 55%\nDeception: 10%\nInsight: 10%\nIntimidation: 55%\nLeadership: 35%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 13%\nDrive: 10%\nKnowledge: 32%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 10%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "Hot Blooded (-2 willpower, -1 perception, +1d4 melee/unarmed damage)\n\nCannibal. the main goal of the raider cannibal is to acquire more food, if an enemy is downed in combat and only Cannibals are on their side, they will attempt to retreat while dragging away their next meal.\n\nGrisly Trophies. The raider cannibal keep trohpies from the people they kill, and display them proudly on their clothing and armour, this gives them a 3d6 bonus to intimidation checks against humanoid Characters.",
+   "attacks": "Pipe Sword. Melee: 3 AP, hit: 55%, crit: 5%, range: 1\"/-/-. \nDamage: 1d8+1d4+3n/1d10+1d4+3n, Parry: 1d8 (Versatile, Sweep/3) \n\nCleaver. Melee: 3/-/3 AP, hit: 60%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 2d4+2n, Parry: 1d4 \n\nBite. Unarmed: 3 AP, hit: 60%, crit: 10%, range: 1\"/-/-. \nDamage: 1d6+2n,\n\nGrapple and bite. if the Raider Cannibal successfully grapples a humanoid character, they can make a bite attack as a bonus action with a 3d10 bonus to hit due to grappling their target.",
+   "loot": "Makeshift Clothes, Bone Armour, Dirty Water (1d4), Strange meat (2d4)"
+  }
+ },
+ {
+  "name": "Raider Sniper",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "2CR (100xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "2d4+1d6\n1d6 (Agility)\n1d4 (Armour)\n1d4 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 8,
+    "E": 6,
+    "S": 5
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 60,
+    "Long Guns": 60,
+    "Melee": 10,
+    "Throw": 10,
+    "Unarmed": 10,
+    "Deception": 55,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 14,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 55,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 50,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 60%\nLong Guns: 60%\nMelee: 10%\nThrow: 10%\nUnarmed: 10%\nDeception: 55%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 14%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 55%\nScience: 10%\nSlight of Hand: 10%\nStealth: 50%\nSurvival: 50%",
+   "traits": "High on Steady (the raider sniper gains 1d10 for ever AP spent aiming)\n\nDeadeye. Raider Snipers are crack shots, they reroll 1s and 2s when determining the damage from ranged attack rolls.\n\nCenter of Mass (when rolling max damage or scoring a critical hit, the target must succeed on an Endurance check or be knocked prone) \n\nSniper. +10% to critical threat range when not using burst fire.\n\nSharpshooter. the sniper will try to shoot from an elevated position (+1d6) while kneeling (+1d6) while resting their weapon (+1d6) and will spend 3ap aiming (+3d10) before firing on their turn, if possible the Sniper will also try to attack from stealth (+1d10)",
+   "attacks": "Scoped Bolt Action Pipe Gun. Long Gun: 3ap, hit: 60%+1d8 penalty, crit: 15%, rof:1, range: 8\"/16\". \nDamage: 1d8b, (5.56/5, Two-Handed, Telescopic Sight: 1d10 Long Range Penalty)\n\nPipe Revolver. Handgun: 3ap, hit: 60%+1d4 Penalty, crit: 15%, rof:1, range: 10\"/20\".\nDamage: 1d6b, (.38/6, Holdout)\n\nKnife. Melee: 3/-/3 AP, hit: 60%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 1d4+2n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Scrap Armour, Scrap Helmet, Boiled Water (2d4), Strange Meat (1d4), Crispy Squirrel Bits (1d4), Steady (1d6), 5.56mm Rounds (1d6 5-Round Magazines), .38 Rounds (3d6) .38 bandolier, Cooking Kit, Makeshift Backpack"
+  }
+ },
+ {
+  "name": "Raider Savage",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1/2CR (25xp)",
+  "data": {
+   "hit_points": "Head/-/12\nTorso/-/12\nR.Arm/-/12\nL.Arm/-/12\nR.Leg/-/12\nL.Leg/-/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6\n1d6 (Agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 3,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 10,
+    "Long Guns": 10,
+    "Melee": 45,
+    "Throw": 45,
+    "Unarmed": 45,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 55,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 35,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 24,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 10%\nLong Guns: 10%\nMelee: 45%\nThrow: 45%\nUnarmed: 45%\nDeception: 10%\nInsight: 10%\nIntimidation: 55%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 35%\nCoordination: 13%\nDrive: 10%\nKnowledge: 24%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 10%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "Hot Blooded (-2 willpower, -1 perception, +1d4 melee/unarmed damage)\n\nCannibal. the main goal of the Raider Savage is to acquire more food, if an enemy is downed in combat and only Cannibals are on the Savage's side, they will attempt to retreat while dragging away their next meal.",
+   "attacks": "Nail Board. Melee: 3 AP, hit: 45%, crit: 5%, range: 1\"/-/-. \nDamage: 1d6+1d4+2n/1d8+1d4+2n, Def: 1d6 (Versatile) \n\nZip Gun. Handgun: 3/3ap, hit: 45%+1d4 Penalty, crit: 5%, rof:1, range: 8\"/16\".\nDamage: 1d6b, (9mm/1, Loading)\n\nLead Pipe. Melee: 3/-/- AP, hit: 45%, crit: 5%, range: 1\"/-/-. \nDamage: 1d6+1d4+2n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Hockey Mask, Strange Meat (1d4)"
+  }
+ },
+ {
+  "name": "Raider Wanderer",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1/2CR (25xp)",
+  "data": {
+   "hit_points": "Head/-/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d4+1d6\n1d6 (Agility)\n1d4 (Armour)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 10,
+    "Long Guns": 55,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 55,
+    "Deception": 35,
+    "Insight": 35,
+    "Intimidation": 35,
+    "Leadership": 10,
+    "Pursuasion": 20,
+    "Athleticism": 35,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 32,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 50,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 50,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 10%\nLong Guns: 55%\nMelee: 55%\nThrow: 55%\nUnarmed: 55%\nDeception: 35%\nInsight: 35%\nIntimidation: 35%\nLeadership: 10%\nPursuasion: 20%\nAthleticism: 35%\nCoordination: 13%\nDrive: 10%\nKnowledge: 32%\nLockpick: 10%\nMedicine: 10%\nObservance: 50%\npilot: 10%\nRepair: 10%\nRide: 50%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 50%",
+   "traits": "Trigger Discipline. the Raider Wanderer gains 1d6 for ever AP spent aiming instead of 1d4, but all burst fire attacks have 1 less bullet.\n\nRapid Reload. When the Raider Wanderer reload it costs 1 less Action Point, to a minimum of 2. when they reload a \"loading\" weapon that has an AP cost for every bullet loaded, they can add up all the ap spent that turn on reloading and reduce the total by 2, to a minimum of 2.\n\nGunfighter. the raider wanderer is no stranger to shootouts, they will seek cover to fire from, and kneel (+1d6) when firing from cover and will take an elevated position (+1d6) if they can.",
+   "attacks": "Lever Action Pipe Gun. Long Gun: 2ap, hit: 55%+1d6 penalty, crit: 5%, rof:1, range: 12\"/30\". \nDamage: 1d6b, (.45/7, Loading 1/1, Two-Handed)\n\nPipe Revolver. Handgun: 3ap, hit: 55%+1d4 Penalty, crit: 5%, rof:1, range: 10\"/20\".\nDamage: 1d6b, (.38/6)\n\nKnife. Melee: 3/-/3 AP, hit: 55%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 1d4+2n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Makeshift gas mask, Wasteland Duster, Boiled Water (1d4), Crispy Squirrel bits (1d4), Cooking Kit, Caps (2d6), .45 rounds (4d6) .45acp Bandolier, .38 Rounds (3d6), .38 Bandolier, Makeshift Satchel"
+  }
+ },
+ {
+  "name": "Raider Sharpshooter",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1CR (55xp)",
+  "data": {
+   "hit_points": "Head/3/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d4+2d6\n1d6 (Agility)\n1d4 (Armour)\n1d6 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 7,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 10,
+    "Long Guns": 55,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 55,
+    "Deception": 35,
+    "Insight": 35,
+    "Intimidation": 35,
+    "Leadership": 10,
+    "Pursuasion": 20,
+    "Athleticism": 35,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 32,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 60,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 50,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 50,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 10%\nLong Guns: 55%\nMelee: 55%\nThrow: 55%\nUnarmed: 55%\nDeception: 35%\nInsight: 35%\nIntimidation: 35%\nLeadership: 10%\nPursuasion: 20%\nAthleticism: 35%\nCoordination: 13%\nDrive: 10%\nKnowledge: 32%\nLockpick: 10%\nMedicine: 10%\nObservance: 60%\npilot: 10%\nRepair: 10%\nRide: 50%\nScience: 10%\nSlight of Hand: 10%\nStealth: 50%\nSurvival: 50%",
+   "traits": "Deadeye. Raider sharpshooters are crack shots, they reroll 1s and 2s when determining the damage from ranged attack rolls.\n\nSharpshooter. the Sharpshooter will try to shoot from an elevated position (+1d6) while kneeling (+1d6) while resting their weapon (+1d6) and will spend 3ap aiming (+3d4) before firing on their turn, if possible the Sharpshooter will also try to attack from stealth (+1d10)",
+   "attacks": "Revolving Pipe Gun. Long Gun: 3/4ap, hit: 55%+1d6 penalty, crit: 5%, rof:1/3, range: 10\"/30\". \nDamage: 1d6b, (5.56/6, Loading 1/1, Two-Handed, Reroll 1/2)\n\nPipe Revolver. Handgun: 3ap, hit: 55%+1d4 Penalty, crit: 5%, rof:1, range: 10\"/20\".\nDamage: 1d6b, (.38/6, Reroll 1/2)\n\nKnife. Melee: 3/-/3 AP, hit: 55%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 1d4+2n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Makeshift gas mask, Wasteland Duster, Motorcycle Helmet, Boiled Water (1d4), Crispy Squirrel bits (1d4), Cooking Kit, Caps (2d6), .45 rounds (4d6) .45acp Bandolier, .38 Rounds (3d6), .38 Bandolier, Makeshift Satchel"
+  }
+ },
+ {
+  "name": "Raider Slicer",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "2CR (100xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d4+1d6+1d12(+4d6)\n1d12 (Agility)\n1d4 (Armour)\n1d6 (Helmet)\n4d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 8,
+    "P": 5,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 10,
+    "Long Guns": 10,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 35,
+    "Coordination": 60,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 50,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 10,
+    "Science": 10,
+    "Slight of Hand": 40,
+    "Stealth": 60,
+    "Survival": 30
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 10%\nLong Guns: 10%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 35%\nCoordination: 60%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 50%\npilot: 10%\nRepair: 10%\nRide: 10%\nScience: 10%\nSlight of Hand: 40%\nStealth: 60%\nSurvival: 30%",
+   "traits": "Ambidextrous. when dual wielding with melee weapons, the Raider Slicer gets one bonus attack per turn for no AP cost whenever they make the attack action.\n\nFlourish. If the Raider Slicer scores a critical hit in melee combat, They also gain a bonus attack with the same \nweapon that costs no Action Points, they cannot move before you take this attack.\"\n\nDuelist. for the Raider Slicer, shields gain 1d4 to their armour dice, and weapons have 1d6 added to their Parry dice.\n\nUncanny Dodge. any area of effect damage the Raider Slicer takes is reduced by 8.",
+   "attacks": "Scrap Sword (x2). Melee: 3/3/- AP, hit: 60%, crit: 5%, range: 1\"/-/-.\nDamage: 1d8n+3n/2d4+3n, Parry: 2d6 (Versatile) \n\nRazor Blade Gloves. Unarmed: 2 AP, hit: 60%, crit: 10%, range: 1\".\nDamage: 1d6n+3n \n\nStraight Razor. Melee: 3 AP, hit: 60%, crit: 15%, range: 1\"/-/-. \nDamage: 1d4+2n, Parry: 1d4 (Holdout)\n\nKnife. Melee: 3/-/3 AP, hit: 60%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 1d4+2n, Parry: 1d4",
+   "loot": "Scrap Armour, Enclosed Scrap Helmet, Boiled Water (1d4), Strange Meat (1d4), Caps (3d6), Makeshift Satchel"
+  }
+ },
+ {
+  "name": "Raider Thug",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "6CR (300xp)",
+  "data": {
+   "hit_points": "Head/4/14\nTorso/4/14\nR.Arm/4/14\nL.Arm/8/14\nR.Leg/4/14\nL.Leg/4/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Arm",
+     "soak": 8,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+1d8+1d10(+1d6/1d8)\n1d6 (Agility)\n1d10 (Armour)\n1d8 (Helmet)\n1d6 or 1d8 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 5,
+    "E": 6,
+    "S": 7
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 60,
+    "Handguns": 60,
+    "Long Guns": 15,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 55,
+    "Leadership": 35,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 60%\nHandguns: 60%\nLong Guns: 15%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 10%\nIntimidation: 55%\nLeadership: 35%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 10%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "High on Psycho (+1d10 bonus to attack rolls, +1d4 bonus to melee/unarmed damage)\n\n\nHot Blooded (-2 willpower, -1 perception, +1d4 melee/unarmed damage)\n\nSavage Attacker (reroll 1s and 2s when determining melee/unarmed damage)",
+   "attacks": "Sledgehammer. Melee: -/3/- AP, hit: 60%, crit: 5%, range: 1\"/-/-.\nDamage: 2d6n+2n, Parry: 1d6 (Knockdown, Two-Handed)\n\nTire Iron. Melee: 3/-/- AP, hit: 60%, crit: 5%, range: 1\"/-/-. \nDamage: 1d4+2n, Parry: 1d8",
+   "loot": "Rainforced Scrap Armour, Reinforced Scrap Helmet, Boiled Water (1d4), Strange Meat (1d4), Psycho (1d4), Makeshift Satchel, Caps (3d6)"
+  }
+ },
+ {
+  "name": "Raider Bombshell",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "2CR (100xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "8",
+   "movement": "6/Run 12",
+   "defense": "2d4+1d10\nAgility (1d10)\nArmour (1d4)\nHelmet (1d4)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 8,
+    "A": 7,
+    "P": 5,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 60,
+    "Long Guns": 10,
+    "Melee": 60,
+    "Throw": 10,
+    "Unarmed": 10,
+    "Deception": 60,
+    "Insight": 30,
+    "Intimidation": 45,
+    "Leadership": 60,
+    "Pursuasion": 60,
+    "Athleticism": 35,
+    "Coordination": 60,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 50,
+    "pilot": 10,
+    "Repair": 10,
+    "Ride": 10,
+    "Science": 10,
+    "Slight of Hand": 40,
+    "Stealth": 60,
+    "Survival": 30
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 60%\nLong Guns: 10%\nMelee: 60%\nThrow: 10%\nUnarmed: 10%\nDeception: 60%\nInsight: 30%\nIntimidation: 45%\nLeadership: 60%\nPursuasion: 60%\nAthleticism: 35%\nCoordination: 60%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 50%\npilot: 10%\nRepair: 10%\nRide: 10%\nScience: 10%\nSlight of Hand: 40%\nStealth: 60%\nSurvival: 30%",
+   "traits": "Ambidextrous. when dual wielding with Ranged weapons, the Raider Bombshell can attack with Two Pipe Machine Pistols for the cost of one.\n\nTrigger Happy. can take 1d4 penalty to hit to add 3 shots to a burst, and will always use burst fire, giving them a 1d10 bonus to hit.\n\nHigh on Jet. +2 AP.\n\nWalking Fire. Bullet dice hit on a 5-6.",
+   "attacks": "\"Oakum\" Pipe Machine Pistol (x2). Handgun: 3/3ap, hit: 70%+2d4 Penalty, crit: 5%, rof:1/8, range: 10\"/20\".\nDamage: 1d4b, (.38/20)\n\nSwitchblade. Melee: 2 AP, hit: 60%, crit: 10%, range: 1\"/-/-. \nDamage: 1d4+2n, (Holdout)",
+   "loot": "Scrap Armour, Scrap Helmet, Makeshift Gas Mask, Boiled Water (1d4), Strange Meat (1d4), Caps (3d6), .38 Rounds (1d6x 20-Round .38 round magazines), Makeshift Satchel, Jet (1d4)"
+  }
+ },
+ {
+  "name": "Raider Commando",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "2CR (100xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d4+2d6\n1d6 (Agility)\n1d4 (Armour)\n1d6 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 6,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 60,
+    "Explosives": 15,
+    "Handguns": 60,
+    "Long Guns": 60,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 45,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 60%\nExplosives: 15%\nHandguns: 60%\nLong Guns: 60%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 45%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "Walking Fire (bullet dice 5-6)\n\nTrigger Discipline. the Raider Commando gains 1d6 for ever AP spent aiming instead of 1d4, but all burst fire attacks have 1 less bullet.\n\nCommando. all burst fire attack have 1 extra bullet,\n\nGunfighter. the raider commando is no stranger to shootouts, they will seek cover to fire from, and kneel (+1d6) when firing from cover and will take an elevated position (+1d6) if they can, they will also rest their weapon, giving them a +1 to their Bullet Dice Hit Threshold, and will always use automatic fire, giving them a 1d10 bonus die to hit.",
+   "attacks": "Automatic Pipe Gun. Long Gun: 3/3ap, hit: 55%+1d4 penalty, crit: 5%, rof:1/3, range: 6\"/18\". \nDamage: 1d6b, (5.56/20, Two-Handed)\nor\nPipe Light Machine Gun. Long Gun: 2/3ap, hit: 55%+1d6 penalty, crit: 5%, rof:1/4, range: 12\"/24\". \nDamage: 1d6b, (5.56/20, Two-Handed)\n\nPipe Pistol. Handgun: 3/3ap, hit: 60%+1d8 Penalty, crit: 5%, rof:1/3, range: 6\"/12\".\nDamage: 1d4b, (.38/8)\n\nKnife. Melee: 3/-/3 AP, hit: 60%, crit: 10%, range: 1\"/6\"/12\". \nDamage: 1d4+2n, Parry: 1d4 \n\nBaseball Grenade. Thrown Explosive: 3ap, hit: 60%, crit: 5%, range: 8\"/16\"ft. \nDamage: 2d4e/1d4b, blast (1\"/3\")",
+   "loot": "Scrap Armour, Enclosed Scrap Helmet, Makeshift Gas Mask, Boiled Water (1d4), Strange Meat (1d4), Caps (4d6), 5.56 Rounds (1d6x 20-Round 5.56 Magazines), .38 Rounds (1d4x 8-round.38 magazines), Baseball Grenade (1d4), Makeshift Backpack, Reloading Kit"
+  }
+ },
+ {
+  "name": "Raider Metal Master",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "2CR (100xp)",
+  "data": {
+   "hit_points": "Head/3/12\nTorso/4/12\nR.Arm/4/12\nL.Arm/4/12\nR.Leg/4/12\nL.Leg/412",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 412
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "3d6\n1d6 (Armour)\n1d6 (Robot Helmet)\n1d6 (agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 7,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 7,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 10,
+    "Big Guns": 10,
+    "Explosives": 10,
+    "Handguns": 55,
+    "Long Guns": 55,
+    "Melee": 55,
+    "Throw": 55,
+    "Unarmed": 55,
+    "Deception": 30,
+    "Insight": 60,
+    "Intimidation": 30,
+    "Leadership": 50,
+    "Pursuasion": 20,
+    "Athleticism": 35,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 56,
+    "Lockpick": 10,
+    "Medicine": 40,
+    "Observance": 40,
+    "pilot": 10,
+    "Repair": 50,
+    "Ride": 10,
+    "Science": 50,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 30
+   },
+   "skills_text": "Archery: 10%\nBig Guns: 10%\nExplosives: 10%\nHandguns: 55%\nLong Guns: 55%\nMelee: 55%\nThrow: 55%\nUnarmed: 55%\nDeception: 30%\nInsight: 60%\nIntimidation: 30%\nLeadership: 50%\nPursuasion: 20%\nAthleticism: 35%\nCoordination: 13%\nDrive: 10%\nKnowledge: 56%\nLockpick: 10%\nMedicine: 40%\nObservance: 40%\npilot: 10%\nRepair: 50%\nRide: 10%\nScience: 50%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 30%",
+   "traits": "Walking Fire (bullet dice 5-6)\n\nGunfighter. the raider commando is no stranger to shootouts, they will seek cover to fire from, and kneel (+1d6) when firing from cover and will take an elevated position (+1d6) if they can, they will also rest their weapon, giving them a +1 to their Bullet Dice Hit Threshold, and will always use automatic fire, giving them a 1d10 bonus die to hit.\n\nHigh on Mentats. 1d10 to INT and PER based checks.",
+   "attacks": "Scavenged Laser Gun. Long Gun: 3/3ap, hit: 55%, crit: 5%, rof:1/3, range: 14\"/28\". \nDamage: 1d6e, (MFC/12, Exposing, Two-Handed)\n\nJunkblaster. Handgun: 3/3ap, hit: 60%, crit: 5%, rof:1/3, range: 12\"/24\".\nDamage: 1d6e, (SEC/8, Exposing)\n\nCrowbar. Melee: 3/-/- AP, hit: 60%, crit: 5%, range: 1\"/-/-. \nDamage: 1d6+2n, Parry: 1d8",
+   "loot": "Light Metal Armour, Robot Helmet, Purified Water (1d4), Crispy Squirrel Bits (1d6), Microfusion Cells (2d4), Small energy Cells (1d6), Caps (6d6), Water Mule Bag, Portable charge Back, Mentats (1d4)"
+  }
+ },
+ {
+  "name": "Raider Pyromaniac",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "3CR (150xp)",
+  "data": {
+   "hit_points": "Head/4/12\nTorso/4/12\nR.Arm/4/12\nL.Arm/4/12\nR.Leg/4/12\nL.Leg/4/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d4+1d8+1d10\n1d10 (Armour)\n1d8 (Helmet)\n1d4 (agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 6,
+    "E": 8,
+    "S": 7
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 60,
+    "Explosives": 60,
+    "Handguns": 10,
+    "Long Guns": 10,
+    "Melee": 60,
+    "Throw": 60,
+    "Unarmed": 60,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 55,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 25,
+    "pilot": 10,
+    "Repair": 45,
+    "Ride": 12,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 10,
+    "Survival": 10
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 60%\nExplosives: 60%\nHandguns: 10%\nLong Guns: 10%\nMelee: 60%\nThrow: 60%\nUnarmed: 60%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 55%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 25%\npilot: 10%\nRepair: 45%\nRide: 12%\nScience: 10%\nSlight of Hand: 10%\nStealth: 10%\nSurvival: 10%",
+   "traits": "Pyromaniac. +5% to criritcal hit threshold with flame based weapons",
+   "attacks": "Junk Flamer. Big Gun: 3ap, hit: 60%+1d6 bonus, crit: 10%, rof:1, range: 6\" Cone.\nDamage: 1d10e, (Flamer Fuel/8, Exposing, Incendiary, Two-Handed)\n\nMolotov Cocktail. Thrown: 3ap, hit: 60%, crit: 10%, range: 6\"/12\"ft. \nDamage: 2d6e, (blast 1\", Incendiary 2/1d6)\n\nPipe Wrench. Melee: 3/-/- AP, hit: 60%, crit: 5%, range: 1\"/-/-. \nDamage: 1d6+2n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Reinforced Scrap Armour, Reinforced Scrap Helmet, Boiled water (1d4), Strange Meat (1d4), Flame Fuel (1d6 canisters), Molotov cocktail (1d4), Caps (3d6), Makeshift Backpack."
+  }
+ },
+ {
+  "name": "Wastelander, Hunter",
+  "category": "Humanoid",
+  "type": "Humanoid",
+  "cr": "1CR (50xp)",
+  "data": {
+   "hit_points": "Head/3/12\nTorso/2/12\nR.Arm/2/12\nL.Arm/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Arm",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+2d4\n1d6 (Agility)\n1d4 (Armour)\n1d4 (Helmet)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 5,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 7,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Archery": 15,
+    "Big Guns": 15,
+    "Explosives": 15,
+    "Handguns": 15,
+    "Long Guns": 60,
+    "Melee": 60,
+    "Throw": 15,
+    "Unarmed": 15,
+    "Deception": 10,
+    "Insight": 10,
+    "Intimidation": 11,
+    "Leadership": 10,
+    "Pursuasion": 10,
+    "Athleticism": 14,
+    "Coordination": 13,
+    "Drive": 10,
+    "Knowledge": 40,
+    "Lockpick": 10,
+    "Medicine": 10,
+    "Observance": 55,
+    "pilot": 10,
+    "Repair": 25,
+    "Ride": 55,
+    "Science": 10,
+    "Slight of Hand": 10,
+    "Stealth": 35,
+    "Survival": 50
+   },
+   "skills_text": "Archery: 15%\nBig Guns: 15%\nExplosives: 15%\nHandguns: 15%\nLong Guns: 60%\nMelee: 60%\nThrow: 15%\nUnarmed: 15%\nDeception: 10%\nInsight: 10%\nIntimidation: 11%\nLeadership: 10%\nPursuasion: 10%\nAthleticism: 14%\nCoordination: 13%\nDrive: 10%\nKnowledge: 40%\nLockpick: 10%\nMedicine: 10%\nObservance: 55%\npilot: 10%\nRepair: 25%\nRide: 55%\nScience: 10%\nSlight of Hand: 10%\nStealth: 35%\nSurvival: 50%",
+   "traits": "Trigger Discipline. the Wastelander gains 1d6 for ever AP spent aiming instead of 1d4, but all burst fire attacks have 1 less bullet.\n\nDeadeye. Hunters are crack shots, they reroll 1s and 2s when determining the damage from ranged attack rolls.\n\nSniper. +10% to critical threat range when not using burst fire.\n\nSharpshooter. the Wastelander will try to shoot from an elevated position (+1d6) while kneeling (+1d6) while resting their weapon (+1d6) and will spend 3ap aiming (+3d6) before firing on their turn, if possible the Wastelander will also try to attack from stealth (+1d10)",
+   "attacks": "Bolt Action Pipe Gun. Long Gun: 3ap, hit: 60%+1d8 penalty, crit: 15%, rof:1, range: 8\"/16\". \nDamage: 1d8b, (5.56/5, Two-Handed)\nor\nZap-Lock Pipe Gun. Long Gun: 3ap, hit: 60%+1d6 penalty, crit: 20%, rof:1, range: 10\"/20\". \nDamage: 2d8n, (.75 Shot/1, Lethal, Loading/6, Two-Handed)\n\n\nPipe Revolver. Handgun: 3ap, hit: 60%+1d4 Penalty, crit: 15%, rof:1, range: 10\"/20\".\nDamage: 1d6b, (.38/6, Holdout)\n\nKnife. Melee: 3/-/3 AP, 55% to hit, crit: 10%, range: 1\"/6\"/12\".\nDamage: 1d4n, Parry: 1d4",
+   "loot": "Makeshift Clothes, Makeshift Gas Mask, Leather Armour, Sports Helmet, Boiled Water (1d6), Squirrel on a stick (1d4), Crispy Squirrel Bits (1d4), Cooking Kit, Bolts (3d6), Caps (3d6), Wateland Backpack."
+  }
+ },
+ {
+  "name": "lakelurk",
+  "category": "Creature",
+  "type": "Abomination",
+  "cr": "3 CR (150xp)",
+  "data": {
+   "hit_points": "Head/2/14\nTorso/5/20\nR.Arm/3/14\nL.Arm/3/14\nR.Leg/3/14\nL.Leg/3/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 5,
+     "hp": 20
+    },
+    {
+     "label": "R.Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "L.Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "5\" (walk)\n12\" (run)\n10\" (swim)",
+   "defense": "1d10 bonus\n1d10 (Shell)\n1d8 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 3,
+    "L": 5,
+    "D": 4,
+    "C": 2,
+    "A": 6,
+    "P": 7,
+    "E": 8,
+    "S": 8
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Throw": 60,
+    "Athleticism": 60,
+    "Coordination": 55,
+    "Search": 55,
+    "Stealth": 55,
+    "Survival": 55
+   },
+   "skills_text": "Unarmed: 60%\nThrow: 60%\n-----------------\nAthleticism: 60%\nCoordination: 55%\nSearch: 55%\nStealth: 55%\nSurvival: 55%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nWeak Face. The shell does not protect the face: Called Shots to the Head ignore the Shell defense die.\n\nLake Dweller. A mirelurk relative from freshwater lakes and reservoirs. Fights from the shoreline and drops back into the water when hurt.",
+   "attacks": "Claw. Unarmed: 3 AP, hit: 60%, crit: 5%, range 1\".\nDamage: 1d8+3n, Parry: 1d6\n\nSonic Pulse. 3 AP, hit: 60% (Throw), crit: 5%, range 10\"/20\". Cover doesn't block it.\nDamage: 2d6n (Stun (1))",
+   "loot": "Lakelurk Meat (1d4), Lakelurk Egg (1d4 chance in nests)"
+  }
+ },
+ {
+  "name": "snallygaster",
+  "category": "Creature",
+  "type": "Abomination (FEV)",
+  "cr": "8CR (500xp)",
+  "data": {
+   "hit_points": "Head/25\nTorso/25\nR.Arms/25\nL.Arms/25\nR.Leg/25\nL.Leg/4/25",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 25
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 25
+    },
+    {
+     "label": "R.Arms",
+     "soak": 0,
+     "hp": 25
+    },
+    {
+     "label": "L.Arms",
+     "soak": 0,
+     "hp": 25
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 25
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 25
+    }
+   ],
+   "ap": "6",
+   "movement": "2/Run 4",
+   "defense": "1d6+1d10\n1d6 (Agility)\n1d10 (Hide)",
+   "size": "Large",
+   "abilities": {
+    "W": 5,
+    "I": 2,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 8,
+    "E": 12,
+    "S": 12
+   },
+   "skills": {
+    "Athleticism": 85,
+    "Coordination": 50,
+    "Melee": 65,
+    "Throw": 65,
+    "Unarmed": 65,
+    "Stealth": 65,
+    "Survival": 65
+   },
+   "skills_text": "Athleticism: 85%\nCoordination: 50%\nMelee: 65%\nThrow: 65%\nUnarmed: 65%\nStealth: 65%\nSurvival: 65%",
+   "traits": null,
+   "attacks": "Claw. Melee: 3 AP, hit: 65%, crit: 5%, range: 2\". \nDamage: 1d6+7n, Parry: - (Knockdown)",
+   "loot": "Gatorclaw Meat"
+  }
+ },
+ {
+  "name": "Gatorclaw",
+  "category": "Creature",
+  "type": "Abomination (FEV)",
+  "cr": "8CR (500xp)",
+  "data": {
+   "hit_points": "Head/4/25\nTorso/4/25\nR.Arm/4/25\nL.Arm/4/25\nR.Leg/4/25\nL.Leg/4/25",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 25
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 25
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 25
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 25
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 25
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 25
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": "1d6+1d10\n1d6 (Agility)\n1d10 (Hide)",
+   "size": "Huge",
+   "abilities": {
+    "W": 5,
+    "I": 2,
+    "L": 5,
+    "D": 5,
+    "C": 5,
+    "A": 5,
+    "P": 8,
+    "E": 12,
+    "S": 12
+   },
+   "skills": {
+    "Athleticism": 85,
+    "Coordination": 50,
+    "Melee": 65,
+    "Throw": 65,
+    "Unarmed": 65,
+    "Stealth": 65,
+    "Survival": 65
+   },
+   "skills_text": "Athleticism: 85%\nCoordination: 50%\nMelee: 65%\nThrow: 65%\nUnarmed: 65%\nStealth: 65%\nSurvival: 65%",
+   "traits": null,
+   "attacks": "Claw. Melee: 3 AP, hit: 65%, crit: 5%, range: 2\". \nDamage: 1d6+7n, Parry: - (Knockdown)",
+   "loot": "Gatorclaw Meat"
+  }
+ },
+ {
+  "name": "Synth, Gen 3",
+  "category": "Creature",
+  "type": "Human (Synth)",
+  "cr": null,
+  "data": {
+   "hit_points": "Head/10\nTorso/10\nR.Arm/10\nL.Arm/10\nR.Leg/10\nL.Leg/10",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "R.Arm",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "L.Arm",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 10
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": null,
+   "size": null,
+   "abilities": {},
+   "skills": {},
+   "skills_text": null,
+   "traits": null,
+   "attacks": null,
+   "loot": null
+  }
+ },
+ {
+  "name": "Feral Ghouls",
+  "category": "Creature",
+  "type": "Mutant",
+  "cr": "1/2 CR (25xp)",
+  "data": {
+   "hit_points": "Head/0/8\nTorso/0/12\nR.Arm/0/8\nL.Arm/0/8\nR.Leg/0/8\nL.Leg/0/8",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 8
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 12
+    },
+    {
+     "label": "R.Arm",
+     "soak": 0,
+     "hp": 8
+    },
+    {
+     "label": "L.Arm",
+     "soak": 0,
+     "hp": 8
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 8
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 8
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n14\" (run)",
+   "defense": "1d10 bonus\n1d10 (Agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 2,
+    "I": 1,
+    "L": 5,
+    "D": 3,
+    "C": 1,
+    "A": 7,
+    "P": 5,
+    "E": 7,
+    "S": 6
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Athleticism": 55,
+    "Coordination": 45,
+    "Search": 40,
+    "Stealth": 50
+   },
+   "skills_text": "Unarmed: 55%\n-----------------\nAthleticism: 55%\nCoordination: 45%\nSearch: 40%\nStealth: 50%",
+   "traits": "Ghoul. Immune to radiation. Instead of taking radiation damage it regains 1 HP to every hit location per point of radiation it would have taken.\n\nPlaying Dead. While lying prone among corpses or rubble it has a 3d10 bonus to Stealth. Rising from this position does not provoke attacks of opportunity and starts a Surprise Round if undetected.\n\nMindless. Immune to Intimidation, Persuasion and fear. It cannot open locked doors or use items.\n\nLurch. Movement is jerky and erratic: ranged attacks against a running feral ghoul have a 1d6 penalty.",
+   "attacks": "Claw. Unarmed: 2 AP, hit: 55%, crit: 5%, range 1\".\nDamage: 1d6+1n\n\nBite. Unarmed: 3 AP, hit: 55%, crit: 5%, range 1\".\nDamage: 1d6n+1d4r (Grappling)",
+   "loot": "Caps (1d6), Pre-War Clothes (ragged), 1d4 Junk"
+  }
+ },
+ {
+  "name": "Super Mutant Behemoth",
+  "category": "Creature",
+  "type": "Mutant (FEV)",
+  "cr": "15 CR (1000xp)",
+  "data": {
+   "hit_points": "Head/4/40\nTorso/4/60\nR.Arm/4/40\nL.Arm/4/40\nR.Leg/4/45\nL.Leg/4/45",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 40
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 60
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 40
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 40
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 45
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 45
+    }
+   ],
+   "ap": "6",
+   "movement": "8\" (walk)\n16\" (run)",
+   "defense": "1d6 bonus\n1d6 (Hide)\n1d4 (Agility)\n2d6p (Size)",
+   "size": "Huge\n(2d6p)",
+   "abilities": {
+    "W": 6,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 4,
+    "P": 5,
+    "E": 14,
+    "S": 14
+   },
+   "skills": {
+    "Melee": 60,
+    "Throw": 55,
+    "Unarmed": 60,
+    "Athleticism": 80,
+    "Intimidation": 80,
+    "Search": 40,
+    "Survival": 50
+   },
+   "skills_text": "Melee: 60%\nThrow: 55%\nUnarmed: 60%\n-----------------\nAthleticism: 80%\nIntimidation: 80%\nSearch: 40%\nSurvival: 50%",
+   "traits": "Super Mutant. Immune to radiation and disease.\n\nHuge. Can't be grappled by Medium or smaller creatures, and is immune to Knockdown from them. Takes up a 3x3 hex area.\n\nUnstoppable. Crippled arms or legs don't stop it until both legs are crippled. It ignores the movement penalty from one crippled leg.\n\nTerrifying. When it first appears, everyone who can see it makes a Willpower check or gains 1 Stress.",
+   "attacks": "Improvised Club (fire hydrant, anchor, girder…). Melee: 4 AP, hit: 60%, crit: 5%, range 2\".\nDamage: 3d10+6n (Knockdown (15)). Hits every target in a 2\" arc in front of it.\n\nGrab & Hurl. Unarmed: 4 AP, hit: 60%, crit: 5%, range 2\". The target is grappled. On its next turn it can throw them 14\".\nDamage: 2d6n, +1d6n per 2\" thrown\n\nBoulder / Car Throw. Throw: 5 AP, hit: 55%, crit: 5%, range 10\"/30\".\nDamage: 4d8n, blast (1\"/2\") (Knockdown (10))\n\nStomp. Unarmed: 3 AP, hit: 60%, crit: 5%, range 1\". Only against prone or Small targets.\nDamage: 2d10+6n",
+   "loot": "Caps (4d10), 2d6 Junk, Super Mutant Behemoth's weapon (too heavy to carry for anything smaller than Large)"
+  }
+ },
+ {
+  "name": "mole rat",
+  "category": "Creature",
+  "type": "Mutant Animal",
+  "cr": "1/4 CR (10xp)",
+  "data": {
+   "hit_points": "6",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "4\" (walk)\n8\" (run)",
+   "defense": "1d8 bonus\n1d6b (Size)\n1d8 (Agility)",
+   "size": "Small\n(1d6b)",
+   "abilities": {
+    "W": 3,
+    "I": 2,
+    "L": 5,
+    "D": 2,
+    "C": 2,
+    "A": 6,
+    "P": 7,
+    "E": 6,
+    "S": 3
+   },
+   "skills": {
+    "Unarmed": 40,
+    "Athleticism": 40,
+    "Coordination": 40,
+    "Observance": 60,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 40%\n-----------------\nAthleticism: 40%\nCoordination: 40%\nObservance: 60%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation",
+   "attacks": "Bite. Unarmed: AP 2, hit: 60%, crit: 5%, range 1\".\nDamage: 1d4n+1d4p\n\nClaw. Unarmed: AP 2, hit: 60%, crit: 5%, range 1\".\nDamage: 1d4n",
+   "loot": "Mole Rat Meat"
+  }
+ },
+ {
+  "name": "Yao Guai",
+  "category": "Creature",
+  "type": "Mutant Animal",
+  "cr": "5 CR (250xp)",
+  "data": {
+   "hit_points": "Head/4/20\nTorso/4/20\nR.Arm/4/20\nL.Arm/4/20\nR.Leg/4/20\nL.Leg/4/20",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "R.Arm",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "L.Arm",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 20
+    }
+   ],
+   "ap": "6",
+   "movement": "6 (walk)\n16 (run)",
+   "defense": "1d8 bonus\n1d6b (Hide)\n1d8p (Size)\n1d8 (Agility)\n+1d8 (Parry)",
+   "size": "Large\n(1d6p)",
+   "abilities": {
+    "W": 3,
+    "I": 2,
+    "L": 5,
+    "D": 2,
+    "C": 2,
+    "A": 6,
+    "P": 7,
+    "E": 10,
+    "S": 12
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 70,
+    "Coordination": 65,
+    "Observance": 55,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 70%\nCoordination: 65%\nObservance: 55%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation",
+   "attacks": "Bite. Unarmed: AP 2, hit: 60%, crit: 5%, range 1\".\nDamage: 2d6n (Grappling, Knockdown)\n\nClaw. Unarmed: AP 2, hit: 60%, crit: 5%, range 1\".\nDamage: 2d6n Parry: 1d8 (Knockdown)\n\nSlam. Unarmed: AP 3, hit: 60%, crit: 5%, range 1\".\nDamage: 3d6n (Knockdown)",
+   "loot": "Yao Guai Meat (1d6)"
+  }
+ },
+ {
+  "name": "Bark Scorpion",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/4 CR (10xp)",
+  "data": {
+   "hit_points": "6",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "4\" (crawl)\n8\" (run)",
+   "defense": "1d8 bonus\n1d6b (Size)\n1d8 (Agility)",
+   "size": "Small\n(1d6b)",
+   "abilities": {
+    "W": 2,
+    "I": 1,
+    "L": 5,
+    "D": 2,
+    "C": 1,
+    "A": 6,
+    "P": 6,
+    "E": 5,
+    "S": 3
+   },
+   "skills": {
+    "Unarmed": 50,
+    "Athleticism": 40,
+    "Coordination": 50,
+    "Search": 40,
+    "Stealth": 60,
+    "Survival": 40
+   },
+   "skills_text": "Unarmed: 50%\n-----------------\nAthleticism: 40%\nCoordination: 50%\nSearch: 40%\nStealth: 60%\nSurvival: 40%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBug. Can climb onto walls and ceilings.\n\nLurker. Hides in rubble, boots and bedrolls. A character who searches a campsite or loot pile without a Search check may get stung (Overseer's call).\n\nWeak Venom. Its sting injects Radscorpion Venom at half strength: 1d4 poison to that location and a 1d4 Stunned Status Die (Stamina check negates).",
+   "attacks": "Stinger. Unarmed: 3 AP, hit: 50%, crit: 5%, range 1\".\nDamage: 1d4n (Weak Venom)",
+   "loot": "Bark Scorpion Poison Gland"
+  }
+ },
+ {
+  "name": "bloatfly",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/4 CR (10xp)",
+  "data": {
+   "hit_points": "8",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "3 (Crawl)\n8 (Fly)",
+   "defense": "2d8+1d6 bonus\n1d6b (small size)\n2d8b (agility)",
+   "size": "Small (1d6b)",
+   "abilities": {
+    "W": 3,
+    "I": 1,
+    "L": 5,
+    "D": 1,
+    "C": 1,
+    "A": 10,
+    "P": 7,
+    "E": 8,
+    "S": 1
+   },
+   "skills": {
+    "Unarmed": 15,
+    "Athleticism": 10,
+    "Coordination": 65,
+    "Search": 30,
+    "Survival": 25
+   },
+   "skills_text": "Unarmed: 15%\n-----------------\nAthleticism: 10%\nCoordination: 65%\nSearch: 30%\nSurvival: 25%",
+   "traits": "Mutant: Immune to negative effects of radiation",
+   "attacks": "Stinger\nAP: 3\nDamage: 1n+1d4p\nEffects: 1d4 Burrow dice, at the start of the affected character's turn they take an additional 1n damage, if the dice reaches 0 the Larvae burrow into the affected character. can be removed for 3ap, once burrowed they require a successful medicine check to remove",
+   "loot": "Bloatfly Meat\nBloatfly Larvae"
+  }
+ },
+ {
+  "name": "bloodworm",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1 CR (50xp)",
+  "data": {
+   "hit_points": "Head/2/12\nBody/2/20",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Body",
+     "soak": 2,
+     "hp": 20
+    }
+   ],
+   "ap": "6",
+   "movement": "4\" (crawl)\n6\" (burrow)\nCannot run",
+   "defense": "1d10 bonus\n1d6b (Hide)\n1d10 (Agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 1,
+    "L": 5,
+    "D": 1,
+    "C": 1,
+    "A": 7,
+    "P": 6,
+    "E": 8,
+    "S": 8
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Athleticism": 60,
+    "Coordination": 40,
+    "Search": 50,
+    "Stealth": 70,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 55%\n-----------------\nAthleticism: 60%\nCoordination: 40%\nSearch: 50%\nStealth: 70%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nTremorsense. While touching the ground it senses anything moving within 12\". Immune to Blinded and ignores darkness penalties. A character who spends no AP on movement this turn can make a Stealth check opposed by the worm's Search; on a success the worm loses track of them.\n\nBurrow. Going under or surfacing costs 2 AP. While burrowed it cannot be targeted and counts as hidden. Loose soil and sand only, it cannot burrow through concrete, rock or pavement.\n\nRumble. When a burrowed worm moves within 3\" of a character, they can make a Search check opposed by the worm's Stealth. On a success Erupt loses its bonus against them and they may use their reaction to move 1\".\n\nDive. When it takes damage, it can use its reaction to burrow immediately if it is on loose ground.",
+   "attacks": "Erupt. Unarmed: 4 AP, hit: 55%+3d10 bonus, crit: 5%, range 1\". Only when surfacing adjacent to a target.\nDamage: 2d6n (Knockdown)\n\nBite. Unarmed: 3 AP, hit: 55%, crit: 5%, range 1\".\nDamage: 1d8n (Bleeding)\n\nLatch & Drain. If Bite or Erupt hits with 2+ Levels of Success the worm latches on: the target is Restrained and grappled (worm has supremacy). At the start of each of the worm's turns the target takes 1d4n straight to HP (ignores soak) and the worm heals that much. Break free with Unarmed or Athleticism opposed by the worm's Unarmed. If damaged, the worm may let go and Dive.",
+   "loot": "Bloodworm Meat (1d4)"
+  }
+ },
+ {
+  "name": "cave cricket",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/2 CR (25xp)",
+  "data": {
+   "hit_points": "10",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "4\" (crawl)\n8\" (run)\n12\" (leap)",
+   "defense": "2d6 bonus\n1d6b (Size)\n2d6 (Agility)",
+   "size": "Small\n(1d6b)",
+   "abilities": {
+    "W": 2,
+    "I": 1,
+    "L": 5,
+    "D": 2,
+    "C": 1,
+    "A": 9,
+    "P": 6,
+    "E": 5,
+    "S": 3
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Athleticism": 65,
+    "Coordination": 70,
+    "Search": 45,
+    "Stealth": 55,
+    "Survival": 40
+   },
+   "skills_text": "Unarmed: 55%\n-----------------\nAthleticism: 65%\nCoordination: 70%\nSearch: 45%\nStealth: 55%\nSurvival: 40%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBug. Can climb onto walls and ceilings.\n\nChirrup. Usually found in swarms of 3-6. Their chirping can be heard through walls; a party listening at a door gets a 1d10 bonus on Search checks to tell how many are inside.\n\nSkittish. A cave cricket that loses more than half its HP leaps away on its next turn unless cornered.",
+   "attacks": "Leap Attack. Unarmed: 3 AP, hit: 55%+1d10 bonus (Charge), crit: 5%, range 12\". Jumps up to 12\" and bites in the same action; jumping over obstacles and enemies does not provoke attacks of opportunity.\nDamage: 1d6n+1d4p\n\nBite. Unarmed: 2 AP, hit: 55%, crit: 5%, range 1\".\nDamage: 1d6n+1d4p",
+   "loot": "Cave Cricket Meat (1d4)"
+  }
+ },
+ {
+  "name": "Giant Ant, Worker",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/2 CR (25xp)",
+  "data": {
+   "hit_points": "Head/3/8\nThorax/3/12\nAbdomen/1/10\nLegs/2/8",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 8
+    },
+    {
+     "label": "Thorax",
+     "soak": 3,
+     "hp": 12
+    },
+    {
+     "label": "Abdomen",
+     "soak": 1,
+     "hp": 10
+    },
+    {
+     "label": "Legs",
+     "soak": 2,
+     "hp": 8
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (crawl)\n12\" (run)",
+   "defense": "1d8 bonus\n1d6 (Chitin)\n1d8 (Agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 1,
+    "L": 5,
+    "D": 2,
+    "C": 1,
+    "A": 6,
+    "P": 6,
+    "E": 6,
+    "S": 6
+   },
+   "skills": {
+    "Unarmed": 50,
+    "Athleticism": 55,
+    "Coordination": 50,
+    "Search": 45,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 50%\n-----------------\nAthleticism: 55%\nCoordination: 50%\nSearch: 45%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBug. Can climb onto walls and ceilings.\n\nAntennae. If the Head is crippled the ant loses its scent trail and goes berserk: each turn it attacks the nearest creature, friend or foe, with a 1d6 bonus to hit.\n\nColony. When a worker dies, every ant within 12\" gains a 1d6 bonus die on its next attack.",
+   "attacks": "Mandibles. Unarmed: 3 AP, hit: 50%, crit: 5%, range 1\".\nDamage: 1d6+1n (Grappling)",
+   "loot": "Giant Ant Meat (1d4)"
+  }
+ },
+ {
+  "name": "Radroach",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/4 CR (10xp)",
+  "data": {
+   "hit_points": "5",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "3 (Crawl)\n2 (Fly)",
+   "defense": "1d8+1d6 bonus\n1d6b (small size)\n1d8b (agility)",
+   "size": "Small (1d6b)",
+   "abilities": {
+    "W": 3,
+    "I": 1,
+    "L": 5,
+    "D": 1,
+    "C": 1,
+    "A": 6,
+    "P": 7,
+    "E": 8,
+    "S": 1
+   },
+   "skills": {
+    "Unarmed": 15,
+    "Athleticism": 10,
+    "Coordination": 65,
+    "Search": 30,
+    "Survival": 25
+   },
+   "skills_text": "Unarmed: 15%\n-----------------\nAthleticism: 10%\nCoordination: 65%\nSearch: 30%\nSurvival: 25%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBug. Can Climb onto walls and ceilings",
+   "attacks": "Bite. Unarmed: AP 3, hit: 40%, crit: 5%, range 1\".\nDamage: 1n+1d4p+5d10r",
+   "loot": "Radroach Meat"
+  }
+ },
+ {
+  "name": "Radroach, Giant",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/2 CR (25xp)",
+  "data": {
+   "hit_points": "20",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "6\" (Crawl)\n3\" (Fly)",
+   "defense": "1d8 bonus\n1d8b (agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 1,
+    "L": 5,
+    "D": 1,
+    "C": 1,
+    "A": 6,
+    "P": 7,
+    "E": 10,
+    "S": 1
+   },
+   "skills": {
+    "Unarmed": 15,
+    "Athleticism": 10,
+    "Coordination": 65,
+    "Search": 30,
+    "Survival": 25
+   },
+   "skills_text": "Unarmed: 15%\n-----------------\nAthleticism: 10%\nCoordination: 65%\nSearch: 30%\nSurvival: 25%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBug. Can Climb onto walls and ceilings\n\nGlowing. Emits a faint green glow, casting dim light in a 1\" radius.",
+   "attacks": "Bite. Unarmed: AP 3, hit: 50%, crit: 5%, range 1\".\nDamage: 1d6n+1d4p+5d10r",
+   "loot": "Radroach Meat (2d4)"
+  }
+ },
+ {
+  "name": "Radroach, Glowing",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "1/4 CR (10xp)",
+  "data": {
+   "hit_points": "10",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "3 (Crawl)\n2 (Fly)",
+   "defense": "1d8+1d6 bonus\n1d6b (small size)\n1d8b (agility)",
+   "size": "Small (1d6b)",
+   "abilities": {
+    "W": 3,
+    "I": 1,
+    "L": 5,
+    "D": 1,
+    "C": 1,
+    "A": 6,
+    "P": 7,
+    "E": 10,
+    "S": 1
+   },
+   "skills": {
+    "Unarmed": 15,
+    "Athleticism": 10,
+    "Coordination": 65,
+    "Search": 30,
+    "Survival": 25
+   },
+   "skills_text": "Unarmed: 15%\n-----------------\nAthleticism: 10%\nCoordination: 65%\nSearch: 30%\nSurvival: 25%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBug. Can Climb onto walls and ceilings\n\nGlowing. Emits a faint green glow, casting dim light in a 1\" radius.",
+   "attacks": "Bite. Unarmed: AP 3, hit: 60%, crit: 5%, range 1\".\nDamage: 1n+1d4p+5d10r",
+   "loot": "Radroach Meat, Nuclear Material"
+  }
+ },
+ {
+  "name": "Radscorpion",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "3 CR (150xp)",
+  "data": {
+   "hit_points": "Head/4/14\nBody/6/22\nR.Pincer/4/14\nL.Pincer/4/14\nTail/4/14\nLegs/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "Body",
+     "soak": 6,
+     "hp": 22
+    },
+    {
+     "label": "R.Pincer",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Pincer",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "Tail",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "Legs",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (crawl)\n14\" (run)\n4\" (burrow)",
+   "defense": "1d12 bonus\n1d12 (Carapace)\n1d8 (Agility)\n1d6p (Size)\n+1d8 (Parry)",
+   "size": "Large\n(1d6p)",
+   "abilities": {
+    "W": 5,
+    "I": 1,
+    "L": 5,
+    "D": 3,
+    "C": 1,
+    "A": 6,
+    "P": 6,
+    "E": 9,
+    "S": 9
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 65,
+    "Coordination": 50,
+    "Search": 50,
+    "Stealth": 55,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 65%\nCoordination: 50%\nSearch: 50%\nStealth: 55%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBurrow. In sand or loose soil it burrows for 2 AP and can move underground at 4\". It surfaces in an adjacent hex with a 3d10 bonus on its first attack if undetected (Search vs Stealth).\n\nRadscorpion Venom. When the Stinger deals damage past soak, the target is exposed to Radscorpion Venom (see the Poison tab: 1d6 poison to that location, 1 to all others, and a 1d6 Stunned Status Die; Stamina check halves it). Antivenom removes it.\n\nGrip & Sting. A target grappled by its Pincer is Restrained, so the Stinger gets the 3d10 restrained bonus.\n\nTail. If the Tail is crippled it can't use its Stinger.",
+   "attacks": "Pincer. Unarmed: 2 AP, hit: 60%, crit: 5%, range 1\".\nDamage: 1d8+4n, Parry: 1d8 (Grappling)\n\nStinger. Unarmed: 3 AP, hit: 60%, crit: 10%, range 2\".\nDamage: 1d10+4n (Radscorpion Venom)",
+   "loot": "Radscorpion Meat (1d6), Radscorpion Poison Gland, Radscorpion Stinger"
+  }
+ },
+ {
+  "name": "Radscorpion (Glowing)",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "5 CR (250xp)",
+  "data": {
+   "hit_points": "Head/4/16\nBody/6/26\nR.Pincer/4/16\nL.Pincer/4/16\nTail/4/16\nLegs/3/18",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "Body",
+     "soak": 6,
+     "hp": 26
+    },
+    {
+     "label": "R.Pincer",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "L.Pincer",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "Tail",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "Legs",
+     "soak": 3,
+     "hp": 18
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (crawl)\n14\" (run)\n4\" (burrow)",
+   "defense": "1d12 bonus\n1d12 (Carapace)\n1d8 (Agility)\n1d6p (Size)\n+1d8 (Parry)",
+   "size": "Large\n(1d6p)",
+   "abilities": {
+    "W": 5,
+    "I": 1,
+    "L": 5,
+    "D": 3,
+    "C": 1,
+    "A": 6,
+    "P": 6,
+    "E": 10,
+    "S": 9
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Athleticism": 65,
+    "Coordination": 50,
+    "Search": 50,
+    "Stealth": 40,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 65%\n-----------------\nAthleticism: 65%\nCoordination: 50%\nSearch: 50%\nStealth: 40%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBurrow. In sand or loose soil it burrows for 2 AP and can move underground at 4\". It surfaces in an adjacent hex with a 3d10 bonus on its first attack if undetected (Search vs Stealth).\n\nRadscorpion Venom. When the Stinger deals damage past soak, the target is exposed to Radscorpion Venom (see the Poison tab: 1d6 poison to that location, 1 to all others, and a 1d6 Stunned Status Die; Stamina check halves it). Antivenom removes it.\n\nGrip & Sting. A target grappled by its Pincer is Restrained, so the Stinger gets the 3d10 restrained bonus.\n\nGlowing. Emits a sickly green glow, casting dim light in a 2\" radius. Everything within 2\" of it is a Mild radiation zone (3 RPT).\n\nRad Burst. When it dies, every creature within 3\" takes 2d10r (Agility check halves).",
+   "attacks": "Pincer. Unarmed: 2 AP, hit: 65%, crit: 5%, range 1\".\nDamage: 1d8+4n+1d4r, Parry: 1d8 (Grappling)\n\nStinger. Unarmed: 3 AP, hit: 65%, crit: 10%, range 2\".\nDamage: 1d10+4n+1d6r (Radscorpion Venom)",
+   "loot": "Glowing Radscorpion Meat (1d6), Radscorpion Poison Gland, Radscorpion Stinger, 1d4 Nuclear Material"
+  }
+ },
+ {
+  "name": "Radscorpion, Albino",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "7 CR (350xp)",
+  "data": {
+   "hit_points": "Head/5/18\nBody/7/30\nR.Pincer/5/18\nL.Pincer/5/18\nTail/5/18\nLegs/4/20",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 5,
+     "hp": 18
+    },
+    {
+     "label": "Body",
+     "soak": 7,
+     "hp": 30
+    },
+    {
+     "label": "R.Pincer",
+     "soak": 5,
+     "hp": 18
+    },
+    {
+     "label": "L.Pincer",
+     "soak": 5,
+     "hp": 18
+    },
+    {
+     "label": "Tail",
+     "soak": 5,
+     "hp": 18
+    },
+    {
+     "label": "Legs",
+     "soak": 4,
+     "hp": 20
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (crawl)\n14\" (run)\n4\" (burrow)",
+   "defense": "1d12 bonus\n2d6 (Carapace)\n1d10 (Agility)\n1d6p (Size)\n+1d10 (Parry)",
+   "size": "Large\n(1d6p)",
+   "abilities": {
+    "W": 6,
+    "I": 1,
+    "L": 5,
+    "D": 3,
+    "C": 1,
+    "A": 7,
+    "P": 7,
+    "E": 10,
+    "S": 10
+   },
+   "skills": {
+    "Unarmed": 70,
+    "Athleticism": 70,
+    "Coordination": 55,
+    "Search": 55,
+    "Stealth": 60,
+    "Survival": 65
+   },
+   "skills_text": "Unarmed: 70%\n-----------------\nAthleticism: 70%\nCoordination: 55%\nSearch: 55%\nStealth: 60%\nSurvival: 65%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBurrow. In sand or loose soil it burrows for 2 AP and can move underground at 4\". It surfaces in an adjacent hex with a 3d10 bonus on its first attack if undetected (Search vs Stealth).\n\nGrip & Sting. A target grappled by its Pincer is Restrained, so the Stinger gets the 3d10 restrained bonus.\n\nPotent Venom. As Radscorpion Venom, but the Stamina check to resist has a 1d10 penalty and the Stunned die is a 1d8.\n\nHardened Carapace. Rarer and much older than a normal radscorpion. Attacks that hit its Body need 2+ Levels of Success to deal more than half damage, unless they come from behind.\n\nTail. If the Tail is crippled it can't use its Stinger.",
+   "attacks": "Pincer. Unarmed: 2 AP, hit: 70%, crit: 5%, range 1\".\nDamage: 1d10+5n, Parry: 1d10 (Grappling)\n\nStinger. Unarmed: 3 AP, hit: 70%, crit: 10%, range 2\".\nDamage: 2d6+5n (Potent Venom)",
+   "loot": "Radscorpion Meat (2d4), Radscorpion Poison Gland x2, Radscorpion Stinger, Albino Carapace (crafting, valuable)"
+  }
+ },
+ {
+  "name": "Radscorpion, Giant",
+  "category": "Creature",
+  "type": "Mutant Animal (Bug)",
+  "cr": "10 CR (500xp)",
+  "data": {
+   "hit_points": "Head/6/30\nBody/8/45\nR.Pincer/6/30\nL.Pincer/6/30\nTail/6/30\nLegs/5/32",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 6,
+     "hp": 30
+    },
+    {
+     "label": "Body",
+     "soak": 8,
+     "hp": 45
+    },
+    {
+     "label": "R.Pincer",
+     "soak": 6,
+     "hp": 30
+    },
+    {
+     "label": "L.Pincer",
+     "soak": 6,
+     "hp": 30
+    },
+    {
+     "label": "Tail",
+     "soak": 6,
+     "hp": 30
+    },
+    {
+     "label": "Legs",
+     "soak": 5,
+     "hp": 32
+    }
+   ],
+   "ap": "6",
+   "movement": "8\" (crawl)\n16\" (run)\n4\" (burrow)",
+   "defense": "1d8 bonus\n2d8 (Carapace)\n1d6 (Agility)\n2d6p (Size)\n+1d10 (Parry)",
+   "size": "Huge\n(2d6p)",
+   "abilities": {
+    "W": 6,
+    "I": 1,
+    "L": 5,
+    "D": 3,
+    "C": 1,
+    "A": 5,
+    "P": 6,
+    "E": 12,
+    "S": 13
+   },
+   "skills": {
+    "Unarmed": 70,
+    "Athleticism": 80,
+    "Coordination": 45,
+    "Intimidation": 70,
+    "Search": 50,
+    "Stealth": 40,
+    "Survival": 65
+   },
+   "skills_text": "Unarmed: 70%\n-----------------\nAthleticism: 80%\nCoordination: 45%\nIntimidation: 70%\nSearch: 50%\nStealth: 40%\nSurvival: 65%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nBurrow. In sand or loose soil it burrows for 2 AP and can move underground at 4\". It surfaces in an adjacent hex with a 3d10 bonus on its first attack if undetected (Search vs Stealth).\n\nGrip & Sting. A target grappled by its Pincer is Restrained, so the Stinger gets the 3d10 restrained bonus.\n\nHuge. Takes up a 3x3 hex area. Can't be grappled by Medium or smaller creatures, and is immune to their Knockdown.\n\nDeadly Venom. As Radscorpion Venom, but deals 2d6 poison to the stung location and 1d4 to all others, with a 1d10 Stunned die.\n\nTail Sweep. Instead of stinging it can sweep its tail through every target in a 2\" arc behind or beside it.\n\nTail. If the Tail is crippled it can't use its Stinger or Tail Sweep.",
+   "attacks": "Pincer ×2. Unarmed: 4 AP, hit: 70%, crit: 5%, range 2\". Makes two pincer attacks.\nDamage: 2d8+6n each, Parry: 1d10 (Grappling)\n\nStinger. Unarmed: 3 AP, hit: 70%, crit: 10%, range 3\".\nDamage: 3d6+6n (Deadly Venom)\n\nTail Sweep. Unarmed: 4 AP, hit: 70%, crit: 5%, range 2\" arc.\nDamage: 2d8+6n (Knockdown (10))",
+   "loot": "Radscorpion Meat (3d6), Radscorpion Poison Gland x3, Giant Radscorpion Stinger, Giant Carapace (crafting)"
+  }
+ },
+ {
+  "name": "mongrels",
+  "category": "Creature",
+  "type": "Mutated Animal",
+  "cr": "1/2 CR (25xp)",
+  "data": {
+   "hit_points": "12",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "6\" (walk)\n16\" (run)",
+   "defense": "1d10 bonus\n1d10 (Agility)",
+   "size": "Medium",
+   "abilities": {
+    "W": 3,
+    "I": 2,
+    "L": 5,
+    "D": 2,
+    "C": 2,
+    "A": 7,
+    "P": 7,
+    "E": 6,
+    "S": 5
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Athleticism": 60,
+    "Coordination": 50,
+    "Search": 65,
+    "Stealth": 45,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 55%\n-----------------\nAthleticism: 60%\nCoordination: 50%\nSearch: 65%\nStealth: 45%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nKeen Nose. 2d6 bonus to Search checks to track or find hidden creatures by scent.\n\nPack Tactics. Gains a 1d6 bonus die to hit for each other mongrel adjacent to its target (max 3d6). Usually hunts in packs of 3-5.\n\nCowardly. If half the pack is killed, the rest must succeed on a Willpower check or flee.",
+   "attacks": "Bite. Unarmed: 3 AP, hit: 55%, crit: 5%, range 1\".\nDamage: 1d6+1n (Grappling)\n\nPounce. Charge: hit: 55%+1d10 bonus, crit: 5%. Uses its movement AP.\nDamage: 1d6n (Knockdown)",
+   "loot": "Mongrel Meat (1d4)"
+  }
+ },
+ {
+  "name": "glowing mirelurk",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "4 CR (200xp)",
+  "data": {
+   "hit_points": "Head/2/14\nTorso/6/24\nR.Claw/4/16\nL.Claw/4/16\nR.Leg/4/16\nL.Leg/4/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 6,
+     "hp": 24
+    },
+    {
+     "label": "R.Claw",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "L.Claw",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 16
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "5\" (walk)\n10\" (run)\n6\" (swim)",
+   "defense": "1d12 bonus\n1d12 (Shell)\n1d6 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 5,
+    "P": 6,
+    "E": 9,
+    "S": 9
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Athleticism": 65,
+    "Coordination": 45,
+    "Search": 50,
+    "Stealth": 40,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 65%\n-----------------\nAthleticism: 65%\nCoordination: 45%\nSearch: 50%\nStealth: 40%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nWeak Face. The shell does not protect the face: Called Shots to the Head ignore the Shell defense die.\n\nMud Burrow. In mud, sand or shallow water it can bury itself for 2 AP. While buried it counts as hidden (Stealth vs Search) and attacking as it rises gives a 3d10 bonus (melee from stealth).\n\nGlowing. Emits a sickly green glow, casting dim light in a 2\" radius. Everything within 2\" of it is a Mild radiation zone (3 RPT).\n\nRad Burst. When it dies it releases a burst of radiation: every creature within 3\" takes 2d10r (Agility check halves).",
+   "attacks": "Claw ×2. Unarmed: 3 AP, hit: 65%, crit: 5%, range 1\". Makes two claw attacks.\nDamage: 1d8+3n+1d6r each, Parry: 1d6 (Grappling)",
+   "loot": "Glowing Mirelurk Meat (1d4), 1d4 Nuclear Material"
+  }
+ },
+ {
+  "name": "mirelurk",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "2 CR (100xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/6/20\nR.Claw/4/14\nL.Claw/4/14\nR.Leg/4/14\nL.Leg/4/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "R.Claw",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Claw",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "5\" (walk)\n10\" (run)\n6\" (swim)",
+   "defense": "1d12 bonus\n1d12 (Shell)\n1d6 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 5,
+    "P": 6,
+    "E": 8,
+    "S": 8
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 60,
+    "Coordination": 45,
+    "Search": 50,
+    "Stealth": 50,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 60%\nCoordination: 45%\nSearch: 50%\nStealth: 50%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nWeak Face. The shell does not protect the face: Called Shots to the Head ignore the Shell defense die.\n\nMud Burrow. In mud, sand or shallow water it can bury itself for 2 AP. While buried it counts as hidden (Stealth vs Search) and attacking as it rises gives a 3d10 bonus (melee from stealth).",
+   "attacks": "Claw ×2. Unarmed: 3 AP, hit: 60%, crit: 5%, range 1\". Makes two claw attacks.\nDamage: 1d8+2n each, Parry: 1d6 (Grappling)",
+   "loot": "Mirelurk Meat (1d4), Mirelurk Egg (1d4 chance in nests)"
+  }
+ },
+ {
+  "name": "Nuka-Lurk",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "2 CR (100xp)",
+  "data": {
+   "hit_points": "Head/2/12\nTorso/6/20\nR.Claw/4/14\nL.Claw/4/14\nR.Leg/4/14\nL.Leg/4/14",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "Torso",
+     "soak": 6,
+     "hp": 20
+    },
+    {
+     "label": "R.Claw",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Claw",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 14
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "5\" (walk)\n10\" (run)\n6\" (swim)",
+   "defense": "1d12 bonus\n1d12 (Shell)\n1d6 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 5,
+    "P": 6,
+    "E": 8,
+    "S": 8
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Throw": 50,
+    "Athleticism": 60,
+    "Coordination": 45,
+    "Search": 50,
+    "Stealth": 45,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 60%\nThrow: 50%\n-----------------\nAthleticism: 60%\nCoordination: 45%\nSearch: 50%\nStealth: 45%\nSurvival: 50%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation. Also immune to the Nuka-Cola Quantum contamination in the Bottling Plant's water.\n\nAmphibious. Breathes air and water, and can wait submerged in the glowing water to ambush.\n\nWeak Face. The shell does not protect the face: Called Shots to the Head ignore the Shell defense die.\n\nQuantum Glow. Emits a faint blue glow, casting dim light in a 1\" radius. Can't benefit from Stealth in darkness.",
+   "attacks": "Claw ×2. Unarmed: 3 AP, hit: 60%, crit: 5%, range 1\". Makes two claw attacks.\nDamage: 1d8+2n each, Parry: 1d6 (Grappling)\n\nQuantum Spit. Throw: 3 AP, hit: 50%, crit: 5%, range 6\"/12\".\nDamage: 1d6p+2d6r (Exposing)",
+   "loot": "Nuka-Lurk Meat (1d4), 1d4 Nuka-Lurk Shell fragments"
+  }
+ },
+ {
+  "name": "Nuka-Lurk Hunter",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "5 CR (250xp)",
+  "data": {
+   "hit_points": "Head/3/16\nTorso/4/24\nR.Claw/3/16\nL.Claw/3/16\nR.Leg/3/16\nL.Leg/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 24
+    },
+    {
+     "label": "R.Claw",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Claw",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n16\" (run)\n8\" (swim)",
+   "defense": "1d10 bonus\n1d8 (Shell)\n1d10 (Agility)\n+1d8 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 7,
+    "P": 7,
+    "E": 9,
+    "S": 9
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Throw": 55,
+    "Athleticism": 70,
+    "Coordination": 55,
+    "Search": 60,
+    "Stealth": 55,
+    "Survival": 55
+   },
+   "skills_text": "Unarmed: 65%\nThrow: 55%\n-----------------\nAthleticism: 70%\nCoordination: 55%\nSearch: 60%\nStealth: 55%\nSurvival: 55%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nQuantum-Soaked. Immune to the Nuka-Cola Quantum contamination in the Bottling Plant's water.\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nQuantum Glow. Emits a faint blue glow, casting dim light in a 1\" radius. Can't benefit from Stealth in darkness.\n\nHunter. Stalks prey through the flooded plant and charges for the kill (1d10 charge bonus).\n\nExposed Head. The Head has no Shell die and Called Shots to it get a 1d6 bonus.",
+   "attacks": "Claw ×2. Unarmed: 4 AP, hit: 65%, crit: 10%, range 1\". Makes two claw attacks.\nDamage: 1d10+4n+1d4r each, Parry: 1d8 (Bleeding)\n\nQuantum Spit. Throw: 3 AP, hit: 55%, crit: 5%, range 6\"/12\".\nDamage: 1d6p+2d6r (Exposing)",
+   "loot": "Nuka-Lurk Hunter Meat (1d6)"
+  }
+ },
+ {
+  "name": "Nuka-Lurk King",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "6 CR (300xp)",
+  "data": {
+   "hit_points": "Head/2/16\nTorso/3/24\nR.Arm/3/16\nL.Arm/3/16\nR.Leg/3/16\nL.Leg/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 16
+    },
+    {
+     "label": "Torso",
+     "soak": 3,
+     "hp": 24
+    },
+    {
+     "label": "R.Arm",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Arm",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n14\" (run)\n12\" (swim)",
+   "defense": "1d10 bonus\n1d6 (Hide)\n1d10 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 6,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 3,
+    "A": 7,
+    "P": 7,
+    "E": 8,
+    "S": 8
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Throw": 60,
+    "Athleticism": 70,
+    "Coordination": 60,
+    "Search": 55,
+    "Stealth": 50,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 65%\nThrow: 60%\n-----------------\nAthleticism: 70%\nCoordination: 60%\nSearch: 55%\nStealth: 50%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nQuantum-Soaked. Immune to the Nuka-Cola Quantum contamination in the Bottling Plant's water.\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nQuantum Glow. Emits a faint blue glow, casting dim light in a 1\" radius. Can't benefit from Stealth in darkness.\n\nTool User. Bipedal and clever. It picks up and throws debris, crates and Nuka-Cola bottles, and uses cover.\n\nLord of the Plant. Nuka-Lurks within 12\" that can hear it get a 1d6 bonus die on attacks.",
+   "attacks": "Claw. Unarmed: 3 AP, hit: 65%, crit: 5%, range 1\".\nDamage: 1d10+3n, Parry: 1d6 (Bleeding)\n\nSonic Scream. 4 AP, hit: 60% (Throw), crit: 5%, range 8\"/16\". Cover doesn't block it.\nDamage: 2d6n (Stun (2)); target is Deafened (1d6)\n\nThrown Debris. Throw: 3 AP, hit: 60%, crit: 5%, range 6\"/12\".\nDamage: 1d8+3n",
+   "loot": "Nuka-Lurk King Meat (1d6), 1d4 Nuka-Cola Quantum (empty bottles in its den)"
+  }
+ },
+ {
+  "name": "Nuka-Lurk Queen",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "15 CR (1000xp)",
+  "data": {
+   "hit_points": "Head/6/40\nTorso/8/80\nR.Claw/6/45\nL.Claw/6/45\nLegs (front)/6/50\nLegs (rear)/6/50\nEgg Sacs/2/30",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 6,
+     "hp": 40
+    },
+    {
+     "label": "Torso",
+     "soak": 8,
+     "hp": 80
+    },
+    {
+     "label": "R.Claw",
+     "soak": 6,
+     "hp": 45
+    },
+    {
+     "label": "L.Claw",
+     "soak": 6,
+     "hp": 45
+    },
+    {
+     "label": "Legs (front)",
+     "soak": 6,
+     "hp": 50
+    },
+    {
+     "label": "Legs (rear)",
+     "soak": 6,
+     "hp": 50
+    },
+    {
+     "label": "Egg Sacs",
+     "soak": 2,
+     "hp": 30
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n12\" (run)\n10\" (swim)",
+   "defense": "1d8 bonus\n2d8 (Shell)\n1d4 (Agility)\n3d6p (Size)",
+   "size": "Gargantuan\n(3d6p)",
+   "abilities": {
+    "W": 7,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 4,
+    "P": 6,
+    "E": 14,
+    "S": 14
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Throw": 60,
+    "Athleticism": 80,
+    "Intimidation": 80,
+    "Search": 50,
+    "Stealth": 40,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 65%\nThrow: 60%\n-----------------\nAthleticism: 80%\nIntimidation: 80%\nSearch: 50%\nStealth: 40%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nQuantum-Soaked. Immune to the Nuka-Cola Quantum contamination in the Bottling Plant's water.\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nWeak Face. The shell does not protect the face: Called Shots to the Head ignore the Shell defense die.\n\nGargantuan. Takes up a 5x5 hex area. Can't be grappled or knocked down by anything smaller than Huge.\n\nRises from the Blue. She waits fully submerged in the glowing water of the Bottling Plant. Her first attack when she surfaces starts a Surprise Round unless someone beats her Stealth with Search.\n\nQuantum Brood. As a bonus action once per round, 1d4 Mirelurk Hatchlings (glowing blue, +1d4r on their Nip) burst from her Egg Sacs (max 12 per fight). Crippling the Egg Sacs stops this.\n\nQuantum Glow. Lights the whole chamber in dim blue light. Everything within 3\" of her is a Moderate radiation zone (8 RPT).",
+   "attacks": "Claw ×2. Unarmed: 4 AP, hit: 65%, crit: 5%, range 2\". Makes two claw attacks.\nDamage: 3d8+6n each (Grappling, Knockdown (10))\n\nQuantum Bile. Throw: 4 AP, hit: 60%, crit: 5%, range 12\"/24\".\nDamage: 2d6p+3d6r, blast (2\"/4\"). Leaves a glowing puddle that is a Severe radiation zone (12 RPT) for 1d4 rounds.\n\nStomp. Unarmed: 3 AP, hit: 65%, crit: 5%, range 2\". Only against prone or Small targets.\nDamage: 2d10+6n",
+   "loot": "Nuka-Lurk Queen Meat (4d6), Nuka-Lurk Egg (2d6), Queen's Shell (crafting, very valuable)"
+  }
+ },
+ {
+  "name": "mirelurk hunter",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "4 CR (200xp)",
+  "data": {
+   "hit_points": "Head/3/16\nTorso/4/22\nR.Claw/3/16\nL.Claw/3/16\nR.Leg/3/16\nL.Leg/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "Torso",
+     "soak": 4,
+     "hp": 22
+    },
+    {
+     "label": "R.Claw",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Claw",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n16\" (run)\n8\" (swim)",
+   "defense": "1d10 bonus\n1d8 (Shell)\n1d10 (Agility)\n+1d8 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 7,
+    "P": 7,
+    "E": 9,
+    "S": 9
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Athleticism": 70,
+    "Coordination": 55,
+    "Search": 60,
+    "Stealth": 60,
+    "Survival": 55
+   },
+   "skills_text": "Unarmed: 65%\n-----------------\nAthleticism: 70%\nCoordination: 55%\nSearch: 60%\nStealth: 60%\nSurvival: 55%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nMud Burrow. In mud, sand or shallow water it can bury itself for 2 AP. While buried it counts as hidden (Stealth vs Search) and attacking as it rises gives a 3d10 bonus (melee from stealth).\n\nHunter. Leaner and faster than a mirelurk, with a lighter shell. It stalks prey from the water and charges for the kill (1d10 charge bonus).\n\nExposed Head. Its head isn't armoured at all: the Head has no Shell die and Called Shots to it get a 1d6 bonus instead of the usual penalty dice.",
+   "attacks": "Claw ×2. Unarmed: 4 AP, hit: 65%, crit: 10%, range 1\". Makes two claw attacks.\nDamage: 1d10+4n each, Parry: 1d8 (Bleeding)",
+   "loot": "Mirelurk Hunter Meat (1d6)"
+  }
+ },
+ {
+  "name": "mirelurk killclaw",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "6 CR (300xp)",
+  "data": {
+   "hit_points": "Head/3/20\nTorso/5/28\nR.Claw/4/20\nL.Claw/4/20\nR.Leg/4/20\nL.Leg/4/20",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 20
+    },
+    {
+     "label": "Torso",
+     "soak": 5,
+     "hp": 28
+    },
+    {
+     "label": "R.Claw",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "L.Claw",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "R.Leg",
+     "soak": 4,
+     "hp": 20
+    },
+    {
+     "label": "L.Leg",
+     "soak": 4,
+     "hp": 20
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n16\" (run)\n8\" (swim)",
+   "defense": "1d12 bonus\n1d10 (Shell)\n1d12 (Agility)\n+1d10 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 6,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 8,
+    "P": 7,
+    "E": 10,
+    "S": 10
+   },
+   "skills": {
+    "Unarmed": 70,
+    "Athleticism": 75,
+    "Coordination": 60,
+    "Search": 60,
+    "Stealth": 60,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 70%\n-----------------\nAthleticism: 75%\nCoordination: 60%\nSearch: 60%\nStealth: 60%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nMud Burrow. In mud, sand or shallow water it can bury itself for 2 AP. While buried it counts as hidden (Stealth vs Search) and attacking as it rises gives a 3d10 bonus (melee from stealth).\n\nApex Hunter. A hunter that lived long enough to grow huge claws. Charges with a 1d10 bonus and doesn't provoke attacks of opportunity when it moves away after attacking.\n\nExposed Head. The Head has no Shell die and Called Shots to it get a 1d6 bonus.",
+   "attacks": "Killclaw ×2. Unarmed: 4 AP, hit: 70%, crit: 10%, range 1\". Makes two claw attacks.\nDamage: 2d6+5n each, Parry: 1d10 (Bleeding, Knockdown (5))",
+   "loot": "Mirelurk Killclaw Meat (1d6), Killclaw (can be crafted into a melee weapon, Repair 40)"
+  }
+ },
+ {
+  "name": "Mirelurk, Softshell",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "1 CR (50xp)",
+  "data": {
+   "hit_points": "Head/1/10\nTorso/2/16\nR.Claw/2/12\nL.Claw/2/12\nR.Leg/2/12\nL.Leg/2/12",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 1,
+     "hp": 10
+    },
+    {
+     "label": "Torso",
+     "soak": 2,
+     "hp": 16
+    },
+    {
+     "label": "R.Claw",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Claw",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "R.Leg",
+     "soak": 2,
+     "hp": 12
+    },
+    {
+     "label": "L.Leg",
+     "soak": 2,
+     "hp": 12
+    }
+   ],
+   "ap": "6",
+   "movement": "5\" (walk)\n10\" (run)\n6\" (swim)",
+   "defense": "1d8 bonus\n1d8 (Shell)\n1d6 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 5,
+    "P": 6,
+    "E": 7,
+    "S": 7
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Athleticism": 55,
+    "Coordination": 45,
+    "Search": 45,
+    "Stealth": 50,
+    "Survival": 45
+   },
+   "skills_text": "Unarmed: 55%\n-----------------\nAthleticism: 55%\nCoordination: 45%\nSearch: 45%\nStealth: 50%\nSurvival: 45%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nMud Burrow. In mud, sand or shallow water it can bury itself for 2 AP. While buried it counts as hidden (Stealth vs Search) and attacking as it rises gives a 3d10 bonus (melee from stealth).\n\nMolting. Its new shell hasn't hardened yet; ballistic attacks that hit its Torso get +1d4 damage.",
+   "attacks": "Claw ×2. Unarmed: 3 AP, hit: 55%, crit: 5%, range 1\". Makes two claw attacks.\nDamage: 1d6+2n each, Parry: 1d4 (Grappling)",
+   "loot": "Softshell Mirelurk Meat (1d4)"
+  }
+ },
+ {
+  "name": "Mirelurk Hatchling",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "1/4 CR (10xp)",
+  "data": {
+   "hit_points": "6",
+   "hit_locations": [],
+   "ap": "6",
+   "movement": "4\" (walk)\n8\" (run)\n4\" (swim)",
+   "defense": "1d6 bonus\n1d6b (Size)\n1d6 (Agility)",
+   "size": "Small\n(1d6b)",
+   "abilities": {
+    "W": 2,
+    "I": 1,
+    "L": 5,
+    "D": 2,
+    "C": 1,
+    "A": 5,
+    "P": 5,
+    "E": 5,
+    "S": 3
+   },
+   "skills": {
+    "Unarmed": 45,
+    "Athleticism": 35,
+    "Coordination": 40,
+    "Search": 35,
+    "Stealth": 55
+   },
+   "skills_text": "Unarmed: 45%\n-----------------\nAthleticism: 35%\nCoordination: 40%\nSearch: 35%\nStealth: 55%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nSwarm. Hatchlings appear in groups of 4-10 from a nest or a Queen's egg sacs. They hide in egg clutches and burst out when someone comes within 2\".",
+   "attacks": "Nip. Unarmed: 2 AP, hit: 45%, crit: 5%, range 1\".\nDamage: 1d4n",
+   "loot": "-"
+  }
+ },
+ {
+  "name": "Mirelurk King",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "5 CR (250xp)",
+  "data": {
+   "hit_points": "Head/2/16\nTorso/3/22\nR.Arm/3/16\nL.Arm/3/16\nR.Leg/3/16\nL.Leg/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 2,
+     "hp": 16
+    },
+    {
+     "label": "Torso",
+     "soak": 3,
+     "hp": 22
+    },
+    {
+     "label": "R.Arm",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Arm",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n14\" (run)\n12\" (swim)",
+   "defense": "1d10 bonus\n1d6 (Hide)\n1d10 (Agility)\n+1d6 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 6,
+    "I": 4,
+    "L": 5,
+    "D": 5,
+    "C": 3,
+    "A": 7,
+    "P": 7,
+    "E": 8,
+    "S": 8
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Throw": 55,
+    "Athleticism": 70,
+    "Coordination": 60,
+    "Search": 55,
+    "Stealth": 55,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 65%\nThrow: 55%\n-----------------\nAthleticism: 70%\nCoordination: 60%\nSearch: 55%\nStealth: 55%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nBipedal. Walks upright and is smart enough to use cover, flank and retreat into water when hurt.\n\nLord of the Nest. Mirelurks within 12\" that can hear it get a 1d6 bonus die on attacks.",
+   "attacks": "Claw. Unarmed: 3 AP, hit: 65%, crit: 5%, range 1\".\nDamage: 1d10+3n, Parry: 1d6 (Bleeding)\n\nSonic Scream. 4 AP, hit: 60% (Throw), crit: 5%, range 8\"/16\". A wave of sound; cover doesn't block it.\nDamage: 2d6n (Stun (2)); target is Deafened (1d6)",
+   "loot": "Mirelurk King Meat (1d6)"
+  }
+ },
+ {
+  "name": "Mirelurk Queen",
+  "category": "Creature",
+  "type": "Mutated Animal (Crustacean)",
+  "cr": "14 CR (900xp)",
+  "data": {
+   "hit_points": "Head/6/40\nTorso/8/80\nR.Claw/6/45\nL.Claw/6/45\nLegs (front)/6/50\nLegs (rear)/6/50\nEgg Sacs/2/30",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 6,
+     "hp": 40
+    },
+    {
+     "label": "Torso",
+     "soak": 8,
+     "hp": 80
+    },
+    {
+     "label": "R.Claw",
+     "soak": 6,
+     "hp": 45
+    },
+    {
+     "label": "L.Claw",
+     "soak": 6,
+     "hp": 45
+    },
+    {
+     "label": "Legs (front)",
+     "soak": 6,
+     "hp": 50
+    },
+    {
+     "label": "Legs (rear)",
+     "soak": 6,
+     "hp": 50
+    },
+    {
+     "label": "Egg Sacs",
+     "soak": 2,
+     "hp": 30
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n12\" (run)\n8\" (swim)",
+   "defense": "1d8 bonus\n2d8 (Shell)\n1d4 (Agility)\n3d6p (Size)",
+   "size": "Gargantuan\n(3d6p)",
+   "abilities": {
+    "W": 7,
+    "I": 2,
+    "L": 5,
+    "D": 3,
+    "C": 2,
+    "A": 4,
+    "P": 6,
+    "E": 14,
+    "S": 14
+   },
+   "skills": {
+    "Unarmed": 65,
+    "Throw": 60,
+    "Athleticism": 80,
+    "Intimidation": 80,
+    "Search": 50,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 65%\nThrow: 60%\n-----------------\nAthleticism: 80%\nIntimidation: 80%\nSearch: 50%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nAmphibious. Breathes air and water, and can wait submerged to ambush.\n\nWeak Face. The shell does not protect the face: Called Shots to the Head ignore the Shell defense die.\n\nGargantuan. Takes up a 5x5 hex area. Can't be grappled or knocked down by anything smaller than Huge.\n\nBrood Mother. As a bonus action once per round, 1d4 Mirelurk Hatchlings burst from her Egg Sacs into adjacent hexes (max 12 per fight). Crippling the Egg Sacs stops this.\n\nShell Crush. Anything Medium or smaller that ends its turn under or adjacent to her rear legs takes 2d6n.",
+   "attacks": "Claw ×2. Unarmed: 4 AP, hit: 65%, crit: 5%, range 2\". Makes two claw attacks.\nDamage: 3d8+6n each (Grappling, Knockdown (10))\n\nAcid Spit. Throw: 4 AP, hit: 60%, crit: 5%, range 12\"/24\".\nDamage: 3d6p, blast (2\"/4\"). Each armour piece hit loses 1 soak until repaired.\n\nStomp. Unarmed: 3 AP, hit: 65%, crit: 5%, range 2\". Only against prone or Small targets.\nDamage: 2d10+6n",
+   "loot": "Mirelurk Queen Meat (4d6), Mirelurk Egg (2d6), Queen's Shell (crafting, very valuable)"
+  }
+ },
+ {
+  "name": "boarmule",
+  "category": "Creature",
+  "type": "Mutated Animal (FEV)",
+  "cr": "3 CR (150xp)",
+  "data": {
+   "hit_points": "Head/3/16\nTorso/3/24\nR.F.Leg/3/16\nL.F.Leg/3/16\nR.H.Leg/3/16\nL.H.Leg/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "Torso",
+     "soak": 3,
+     "hp": 24
+    },
+    {
+     "label": "R.F.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.F.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "R.H.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.H.Leg",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n16\" (run)",
+   "defense": "1d8 bonus\n1d8 (Hide)\n1d6 (Agility)\n1d6p (Size)",
+   "size": "Large\n(1d6p)",
+   "abilities": {
+    "W": 7,
+    "I": 3,
+    "L": 5,
+    "D": 2,
+    "C": 3,
+    "A": 5,
+    "P": 5,
+    "E": 9,
+    "S": 10
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Athleticism": 70,
+    "Coordination": 40,
+    "Search": 45,
+    "Survival": 60
+   },
+   "skills_text": "Unarmed: 55%\n-----------------\nAthleticism: 70%\nCoordination: 40%\nSearch: 45%\nSurvival: 60%",
+   "traits": "Mutant Animal. Immune to negative effects of radiation\n\nSpliced. Made with Safari Adventure's cloning machine from boar and mule DNA. It has a mule's endurance and a boar's temper.\n\nBeast of Burden. Can be ridden or used as a pack animal (carries double a human's load). Riders use the Ride skill. Taming a wild one takes a Survival or Ride check with a 2d10 penalty.\n\nStubborn. If it is hurt while ridden, the rider must make a Ride check or be bucked off (Knockdown).",
+   "attacks": "Tusk Gore. Charge: hit: 55%+1d10 bonus, crit: 10%, range 1\". Uses its movement AP.\nDamage: 2d6+5n (Bleeding, Knockdown (5))\n\nHind Kick. Unarmed: 3 AP, hit: 55%, crit: 5%, range 1\". Only targets behind it.\nDamage: 1d10+5n (Knockdown (10))\n\nTrample. Unarmed: 3 AP, hit: 55%, crit: 5%, range 1\". Only against prone targets.\nDamage: 2d8n",
+   "loot": "Boarmule Meat (2d4), Boarmule Hide"
+  }
+ },
+ {
+  "name": "Assaultron",
+  "category": "Creature",
+  "type": "Robot",
+  "cr": "6 CR (300xp)",
+  "data": {
+   "hit_points": "Head/3/16\nTorso/3/22\nR.Arm/3/16\nL.Arm/3/16\nR.Leg/3/16\nL.Leg/3/16",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "Torso",
+     "soak": 3,
+     "hp": 22
+    },
+    {
+     "label": "R.Arm",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Arm",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "R.Leg",
+     "soak": 3,
+     "hp": 16
+    },
+    {
+     "label": "L.Leg",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (walk)\n16\" (run)",
+   "defense": "2d6 bonus\n1d6 (Armour)\n2d6 (Agility)\n+1d8 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 6,
+    "I": 5,
+    "L": 5,
+    "D": 8,
+    "C": 3,
+    "A": 9,
+    "P": 8,
+    "E": 6,
+    "S": 9
+   },
+   "skills": {
+    "Unarmed": 70,
+    "Big Guns": 65,
+    "Athleticism": 70,
+    "Coordination": 65,
+    "Intimidation": 50,
+    "Search": 60,
+    "Stealth": 45
+   },
+   "skills_text": "Unarmed: 70%\nBig Guns: 65%\n-----------------\nAthleticism: 70%\nCoordination: 65%\nIntimidation: 50%\nSearch: 60%\nStealth: 45%",
+   "traits": "Robot. Immune to negative effects of radiation\n\nBuilt for Assault. Gains 1d10 bonus to hit on charges. Disengaging from an Assaultron costs 1 extra AP.\n\nCrawler. If both legs are crippled it doesn't stop: it crawls at 2\" per AP and keeps attacking with its claws and Head Laser.\n\nHead Laser Warning. While charging the Head Laser its face plate opens and glows red. Anyone who can see it gets a 1d10 bonus on checks to notice and get behind cover.",
+   "attacks": "Claw ×2. Unarmed: 4 AP, hit: 70%, crit: 10%, range 1\". Makes two claw attacks.\nDamage: 1d8+4n each, Parry: 1d8 (Bleeding)\n\nHead Laser. Integrated Big Gun: 3 AP, hit: 65%, crit: 5%, rof:1, range: 12\"/24\". Must spend at least 3 AP charging first (can be split over turns).\nDamage: 2d10e (Charge 3/1d10/2, Exposing, Integrated)",
+   "loot": "Assaultron Head Laser (requires Repair 50 to salvage), Circuit Board x2, Conductor, Fission Battery, Fiber Optics, Nuts & Bolts x6, Scrap Electronics x4, Scrap Metal x8, Sensor Module, Vacuum Tube x4,"
+  }
+ },
+ {
+  "name": "Mr Gutsy",
+  "category": "Creature",
+  "type": "Robot",
+  "cr": "4 CR (200xp)",
+  "data": {
+   "hit_points": "Eyes/3/14\nTorso/3/20\nClaw Arm/3/14\nFlame Arm/3/14\nPlasma Arm/3/14\nThruster/3/16",
+   "hit_locations": [
+    {
+     "label": "Eyes",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 3,
+     "hp": 20
+    },
+    {
+     "label": "Claw Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "Flame Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "Plasma Arm",
+     "soak": 3,
+     "hp": 14
+    },
+    {
+     "label": "Thruster",
+     "soak": 3,
+     "hp": 16
+    }
+   ],
+   "ap": "6",
+   "movement": "6\" (Hover)\n12\" (Hover Fast)",
+   "defense": "1d10 bonus\n1d6 (Armour)\n1d10 (Agility)\n+1d4 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 6,
+    "I": 5,
+    "L": 5,
+    "D": 6,
+    "C": 4,
+    "A": 7,
+    "P": 8,
+    "E": 7,
+    "S": 6
+   },
+   "skills": {
+    "Unarmed": 55,
+    "Handguns": 60,
+    "Athleticism": 50,
+    "Coordination": 60,
+    "Intimidation": 60,
+    "Search": 60
+   },
+   "skills_text": "Unarmed: 55%\nHandguns: 60%\n-----------------\nAthleticism: 50%\nCoordination: 60%\nIntimidation: 60%\nSearch: 60%",
+   "traits": "Robot. Immune to negative effects of radiation\n\nHover. Robots with this installed cannot jump or ride animals or motorcycles, but ignore difficult terrain.\n\nMilitary Protocol. Never retreats or surrenders. Constantly shouts pre-war propaganda and threats, so it can't use Stealth.\n\nTarget Acquisition. If the Eyes are crippled, all its ranged attacks take a 3d10 penalty.",
+   "attacks": "Claw. Unarmed: 2 AP, hit: 55%, crit: 5%, range 1\".\nDamage: 1d6n Parry: 1d4 (Integrated)\n\nPlasma Gun. Integrated Handgun: 3 AP, hit: 60%, crit: 5%, rof:1, range: 10\"/20\".\nDamage: 1d12e, (Exposing, Integrated)\n\nFlamethrower. Integrated Weapon: 3 AP, hit: 55%+1d6 bonus, crit: 4%, rof:1, range: 6\" Cone.\nDamage: 1d10e, (Exposing, Incendiary, Integrated)",
+   "loot": "Mr. Gutsy Fuel, Plasma Cartridge (2d6), Capacitor, Circuit Board, Conductor, Electrical Fuze, Nuclear Material, Nuts & Bolts x4, Rubber Tubing, Scrap Electronics x3, Scrap Metal x6, Sensor Module, Vacuum Tube x3,"
+  }
+ },
+ {
+  "name": "Mr Handy",
+  "category": "Creature",
+  "type": "Robot",
+  "cr": "1 CR (100xp)",
+  "data": {
+   "hit_points": "Eyes/1/14\nTorso/1/14\nClaw Arm/1/14\nFlame Arm/1/14\nSaw Arm/1/14\nThruster/1/14",
+   "hit_locations": [
+    {
+     "label": "Eyes",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Claw Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Flame Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Saw Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Thruster",
+     "soak": 1,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6 (Hover)\n12 (Hover Fast)",
+   "defense": "1d4+1d6 bonus\n1d4 (Armour)\n1d6 (Agility)\n+2d4 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 5,
+    "I": 6,
+    "L": 5,
+    "D": 4,
+    "C": 6,
+    "A": 5,
+    "P": 8,
+    "E": 7,
+    "S": 6
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 70,
+    "Coordination": 65,
+    "Observance": 55,
+    "Survival": 50
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 70%\nCoordination: 65%\nObservance: 55%\nSurvival: 50%",
+   "traits": "Robot. Immune to negative effects of radiation\n\nHover. Robots with this installed cannot jump or ride animals or motorcycles, but ignore difficult terrain.",
+   "attacks": "Claw. Unarmed: AP 2, hit: 60%, crit: 5%, range 1\".\nDamage: 1d4n Parry: 1d4 (Integrated)\n\nFlamethrower. Integrated Weapon: 3ap, hit: 50%+1d6 bonus, crit: 4%, rof:1, range: 6\" Cone.\nDamage: 1d10e, (Exposing, Incendiary, Integrated)\n\nBuzzsaw. Melee: 3/-/- AP, hit: 50%, crit: 5%, range: 1\"/-/-. \nDamage: 1d6+1n, Parry: 1d4 (Grappling, Integrated)\n\nThruster Burn. Integrated Weapon: 3ap, hit: 40%, crit: 5%, rof:1, range: 1\".\nDamage: 1d6e, (Exposing, Incendiary, Integrated)",
+   "loot": "Mr. Handy Fuel, Capacitor, Circuit Board, Asbestos, Conductor, Electrical Fuze, Lead, Nuclear Material, Nuts & Bolts, Rubber Tubing, Scrap Electronics, Scrap Metal, Scrap Polymer, Sensor Module, Vacuum Tube,"
+  }
+ },
+ {
+  "name": "Protectron",
+  "category": "Creature",
+  "type": "Robot",
+  "cr": "1 CR (100xp)",
+  "data": {
+   "hit_points": "Eyes/1/14\nTorso/1/14\nClaw Arm/1/14\nFlame Arm/1/14\nSaw Arm/1/14\nThruster/1/14",
+   "hit_locations": [
+    {
+     "label": "Eyes",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Claw Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Flame Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Saw Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Thruster",
+     "soak": 1,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6 (Walk)",
+   "defense": "2d4 bonus\n1d4 (Armour)\n1d4 (Agility)\n+2d4 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 4,
+    "L": 5,
+    "D": 3,
+    "C": 3,
+    "A": 4,
+    "P": 5,
+    "E": 7,
+    "S": 7
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 70,
+    "Coordination": 65,
+    "Observance": 55
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 70%\nCoordination: 65%\nObservance: 55%",
+   "traits": "Robot. Immune to negative effects of radiation\n\nRuns Hot. the machinery in the torso is built to be energy and heat resistant due to the unit’s high operating temperatures, reducing incoming energy damage to the robot's Torso by 1d4, this bonus is increased to 1d6 reduction to damage dealt by flame based weapons and cryogenic weapons.",
+   "attacks": "Manipulator. Intergrated Unarmed Weapon: 3 AP, Hit: 55%, crit 5%, range 1\".\nDamage: 1d6n Parry, 1d4x2\n\nProtectron Laser ×3. Integrated Handgun: 3ap, hit: 55%, crit: 5%, rof:1, range: 12\"/24\".\nDamage: 1d6e, (Exposing)",
+   "loot": "Capacitor, Circuit Board, Asbestos x3, Conductor, Electrical Fuze x2, Lead, Fission Battery, Nuts & Bolts x6, Rubber Tubing, Scrap Electronics x4, Scrap Metal x10, Scrap Polymer x4, Sensor Module x2, Vacuum Tube x6,"
+  }
+ },
+ {
+  "name": "Sentry Bot",
+  "category": "Creature",
+  "type": "Robot",
+  "cr": "13 CR (850xp)",
+  "data": {
+   "hit_points": "Head/5/40\nTorso/5/40\nClaw Arm/5/40\nFlame Arm/5/40\nSaw Arm/5/40\nThruster/5/40",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 5,
+     "hp": 40
+    },
+    {
+     "label": "Torso",
+     "soak": 5,
+     "hp": 40
+    },
+    {
+     "label": "Claw Arm",
+     "soak": 5,
+     "hp": 40
+    },
+    {
+     "label": "Flame Arm",
+     "soak": 5,
+     "hp": 40
+    },
+    {
+     "label": "Saw Arm",
+     "soak": 5,
+     "hp": 40
+    },
+    {
+     "label": "Thruster",
+     "soak": 5,
+     "hp": 40
+    }
+   ],
+   "ap": "6",
+   "movement": "6 (Walk)",
+   "defense": "2d4 bonus\n1d4 (Armour)\n1d4 (Agility)\n+2d4 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 4,
+    "L": 5,
+    "D": 3,
+    "C": 3,
+    "A": 4,
+    "P": 5,
+    "E": 7,
+    "S": 7
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 70,
+    "Coordination": 65,
+    "Observance": 55
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 70%\nCoordination: 65%\nObservance: 55%",
+   "traits": "Robot. Immune to negative effects of radiation\n\nRuns Hot. the machinery in the torso is built to be energy and heat resistant due to the unit’s high operating temperatures, reducing incoming energy damage to the robot's Torso by 1d4, this bonus is increased to 1d6 reduction to damage dealt by flame based weapons and cryogenic weapons.",
+   "attacks": "Manipulator. Intergrated Unarmed Weapon: 3 AP, Hit: 55%, crit 5%, range 1\".\nDamage: 1d6n Parry, 1d4x2\n\nMinigun (5mm). Integrated Big Gun: 3ap, hit: 70%, crit: 5%, rof:20, range: 24\"/48\".\nDamage: 1d6b,\n\nMissile Launcher. Integrated Big Gun: 3ap, hit: 70%, crit: 5%, range: 8\"/16\"ft. \nDamage: 3d8e/1d8b, blast (1\"/10\")",
+   "loot": "Capacitor, Circuit Board, Asbestos x3, Conductor, Electrical Fuze x2, Lead, Fission Battery, Nuts & Bolts x6, Rubber Tubing, Scrap Electronics x4, Scrap Metal x10, Scrap Polymer x4, Sensor Module x2, Vacuum Tube x6,"
+  }
+ },
+ {
+  "name": "Robobrain",
+  "category": "Creature",
+  "type": "Robot",
+  "cr": "1 CR (100xp)",
+  "data": {
+   "hit_points": "Eyes/1/14\nTorso/1/14\nClaw Arm/1/14\nFlame Arm/1/14\nSaw Arm/1/14\nThruster/1/14",
+   "hit_locations": [
+    {
+     "label": "Eyes",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Torso",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Claw Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Flame Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Saw Arm",
+     "soak": 1,
+     "hp": 14
+    },
+    {
+     "label": "Thruster",
+     "soak": 1,
+     "hp": 14
+    }
+   ],
+   "ap": "6",
+   "movement": "6 (Walk)",
+   "defense": "2d4 bonus\n1d4 (Armour)\n1d4 (Agility)\n+2d4 (Parry)",
+   "size": "Medium",
+   "abilities": {
+    "W": 4,
+    "I": 4,
+    "L": 5,
+    "D": 3,
+    "C": 3,
+    "A": 4,
+    "P": 5,
+    "E": 7,
+    "S": 7
+   },
+   "skills": {
+    "Unarmed": 60,
+    "Athleticism": 70,
+    "Coordination": 65,
+    "Observance": 55
+   },
+   "skills_text": "Unarmed: 60%\n-----------------\nAthleticism: 70%\nCoordination: 65%\nObservance: 55%",
+   "traits": "Robot. Immune to negative effects of radiation\n\nRuns Hot. the machinery in the torso is built to be energy and heat resistant due to the unit’s high operating temperatures, reducing incoming energy damage to the robot's Torso by 1d4, this bonus is increased to 1d6 reduction to damage dealt by flame based weapons and cryogenic weapons.",
+   "attacks": "Manipulator. Intergrated Unarmed Weapon: 3 AP, Hit: 55%, crit 5%, range 1\".\nDamage: 1d6n Parry, 1d4x2\n\nProtectron Laser ×3. Integrated Handgun: 3ap, hit: 55%, crit: 5%, rof:1, range: 12\"/24\".\nDamage: 1d6e, (Exposing)",
+   "loot": "Capacitor, Circuit Board, Asbestos x3, Conductor, Electrical Fuze x2, Lead, Fission Battery, Nuts & Bolts x6, Rubber Tubing, Scrap Electronics x4, Scrap Metal x10, Scrap Polymer x4, Sensor Module x2, Vacuum Tube x6,"
+  }
+ },
+ {
+  "name": "Synth, Gen 1",
+  "category": "Creature",
+  "type": "Robot (Synth)",
+  "cr": null,
+  "data": {
+   "hit_points": "Head/10\nTorso/10\nR.Arm/10\nL.Arm/10\nR.Leg/10\nL.Leg/10",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "R.Arm",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "L.Arm",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 10
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": null,
+   "size": null,
+   "abilities": {
+    "W": 3,
+    "I": 3,
+    "L": 5,
+    "D": 5,
+    "C": 3,
+    "A": 5,
+    "P": 6,
+    "E": 5,
+    "S": 5
+   },
+   "skills": {
+    "Unarmed": 15,
+    "Athleticism": 10,
+    "Search": 30,
+    "Survival": 25
+   },
+   "skills_text": "Unarmed: 15%\n-----------------\nAthleticism: 10%\nCoordination: %\nSearch: 30%\nSurvival: 25%",
+   "traits": "Mutant: Immune to negative effects of radiation",
+   "attacks": null,
+   "loot": null
+  }
+ },
+ {
+  "name": "Synth, Gen 2",
+  "category": "Creature",
+  "type": "Robot (Synth)",
+  "cr": null,
+  "data": {
+   "hit_points": "Head/10\nTorso/10\nR.Arm/10\nL.Arm/10\nR.Leg/10\nL.Leg/10",
+   "hit_locations": [
+    {
+     "label": "Head",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "Torso",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "R.Arm",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "L.Arm",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "R.Leg",
+     "soak": 0,
+     "hp": 10
+    },
+    {
+     "label": "L.Leg",
+     "soak": 0,
+     "hp": 10
+    }
+   ],
+   "ap": "6",
+   "movement": "6/Run 12",
+   "defense": null,
+   "size": null,
+   "abilities": {},
+   "skills": {},
+   "skills_text": null,
+   "traits": null,
+   "attacks": null,
+   "loot": null
+  }
+ }
+]
