@@ -20,7 +20,7 @@ const props = defineProps({
     others: Array,
     members: Array,
     invitable: Array,
-    myLooseCharacters: Array,
+    looseCharacters: Array,
     encounters: Array,
     conditions: Array,
     kinds: Object,
@@ -77,7 +77,7 @@ const attach = () => router.post(`/parties/${props.party.id}/characters`, { char
 const disband = () => confirm(`Disband ${props.party.name}? Characters are kept.`) && router.delete(`/parties/${props.party.id}`);
 
 // ---------- start turn based mode ----------
-const tbm = useForm({ name: 'Combat', combatants: [] });
+const tbm = useForm({ name: 'Combat', combatants: [], initiative: 'alternating' });
 const picks = ref({});
 const openStart = () => {
     picks.value = Object.fromEntries(
@@ -122,10 +122,10 @@ const start = () =>
             <section>
                 <div class="mb-3 flex flex-wrap items-center gap-2">
                     <h2 class="panel-title mr-auto">{{ isOverseer ? 'Your NPCs & creatures' : 'Your characters' }}</h2>
-                    <template v-if="myLooseCharacters.length">
-                        <select v-model="attachId" class="input max-w-52 py-1 text-xs" aria-label="Add a character to the party">
+                    <template v-if="looseCharacters.length">
+                        <select v-model="attachId" class="input max-w-60 py-1 text-xs" aria-label="Add a character to the party">
                             <option :value="null">Add a character…</option>
-                            <option v-for="c in myLooseCharacters" :key="c.id" :value="c.id">{{ c.name }}</option>
+                            <option v-for="c in looseCharacters" :key="c.id" :value="c.id">{{ c.name }}{{ c.mine ? '' : ` (${c.owner})` }}</option>
                         </select>
                         <button class="btn-ghost px-2 py-1 text-xs" :disabled="!attachId" @click="attach">Add</button>
                     </template>
@@ -240,7 +240,14 @@ const start = () =>
                 <label class="label">Name</label>
                 <input v-model="tbm.name" class="input" />
             </div>
-            <p class="text-xs text-vault-400">Pick who's in it and their team. Team green is always friendly.</p>
+            <div>
+                <label class="label">Initiative</label>
+                <select v-model="tbm.initiative" class="input">
+                    <option value="alternating">Alternating: players pick, then I pick (hostile encounters)</option>
+                    <option value="overseer">I give turns to whoever I like</option>
+                </select>
+            </div>
+            <p class="text-xs text-vault-400">Pick who's in it and their team. Team green is always friendly. For prepared fights, use the encounter builder.</p>
             <div class="max-h-[50vh] divide-y divide-vault-800 overflow-y-auto rounded border border-vault-700">
                 <label v-for="c in everyone" :key="c.id" class="flex items-center gap-3 px-3 py-2 text-sm">
                     <input v-model="picks[c.id].on" type="checkbox" class="accent-pip-500" />

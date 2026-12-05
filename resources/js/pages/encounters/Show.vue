@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, router, usePage, usePoll } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
+import ActionEconomy from '@/components/ActionEconomy.vue';
 import EntityCard from '@/components/EntityCard.vue';
 import InteractModal from '@/components/InteractModal.vue';
 import Modal from '@/components/Modal.vue';
@@ -50,6 +51,16 @@ const react = (p, die) => router.post(`/encounter-actions/${p.id}/react`, { die 
 // ---------- overseer controls ----------
 const control = (data) => router.patch(`/encounters/${props.encounter.id}`, data, opts);
 const giveTurn = (c) => control({ do: 'set_turn', combatant_id: c.id });
+const alternating = computed(() => props.encounter.initiative === 'alternating');
+const pick = (c) => router.post(`/encounters/${props.encounter.id}/pick`, { combatant_id: c.id }, opts);
+const endTurn = () => router.post(`/encounters/${props.encounter.id}/end-turn`, {}, opts);
+const canEndTurn = computed(() => current.value && (props.isOverseer || current.value.controlled));
+const sideLabel = (side) => (side === 'players' ? "Players' pick" : "Overseer's pick");
+const mySidePick = computed(() => alternating.value && !current.value && props.encounter.next_side === 'players' && mine.value.some((c) => c.can_pick));
+const bySide = computed(() => ({
+    players: props.combatants.filter((c) => c.side === 'players'),
+    overseer: props.combatants.filter((c) => c.side === 'overseer'),
+}));
 const end = () => confirm('End turn based mode?') && router.patch(`/encounters/${props.encounter.id}`, { do: 'end' });
 const setTeam = (c, t) => router.patch(`/combatants/${c.id}`, { team: t }, opts);
 const remove = (c) => confirm(`Remove ${c.character.name} from the fight?`) && router.delete(`/combatants/${c.id}`, opts);
@@ -82,12 +93,22 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                     <span :class="team(current.team).text">{{ current.character.name }}</span>'s turn
                     <span v-if="myTurn" class="ml-1 chip border-amber-glow/70 text-amber-glow">YOUR TURN</span>
                 </template>
+                <template v-else-if="alternating && encounter.next_side">
+                    <span :class="encounter.next_side === 'players' ? 'text-pip-300' : 'text-amber-glow'">{{ sideLabel(encounter.next_side) }}</span>
+                    <span v-if="mySidePick" class="ml-1 chip border-amber-glow/70 text-amber-glow">PICK WHO ACTS</span>
+                    <Tip title="Initiative" text="Players pick one of their characters to act, then the Overseer picks an NPC, and so on. When one side runs out, the other side finishes its turns. When everyone has acted, a new round starts and players pick first again." />
+                </template>
                 <template v-else>Waiting for the Overseer</template>
                 <span v-if="encounter.status === 'ended'" class="ml-2 chip text-danger">ENDED</span>
             </p>
         </div>
+        <button v-if="canEndTurn && (!isOverseer || alternating)" class="btn-primary" @click="endTurn">End {{ myTurn && !isOverseer ? 'my' : current.character.name + "'s" }} turn</button>
         <template v-if="isOverseer">
-            <button class="btn-primary" @click="control({ do: 'next' })">Next turn →</button>
+            <select :value="encounter.initiative" class="input w-auto py-1 text-xs" aria-label="Initiative" @change="control({ do: 'initiative', initiative: $event.target.value })">
+                <option value="alternating">Initiative: alternating</option>
+                <option value="overseer">Initiative: I give turns</option>
+            </select>
+            <button v-if="!alternating" class="btn-primary" @click="control({ do: 'next' })">Next turn →</button>
             <button class="btn-ghost" @click="adding = true">+ Add</button>
             <button class="btn-danger" @click="end">End</button>
         </template>
@@ -100,7 +121,8 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
             <p class="text-sm text-vault-200">{{ p.summary }}</p>
             <div class="mt-2 flex flex-wrap items-center gap-2">
                 <span class="text-xs text-vault-400">{{ p.target }} defends with:</span>
-                <button v-for="d in p.defense" :key="d.label" class="btn-primary px-2 py-1 text-xs" @click="react(p, d.die)">{{ d.label }}</button>
+                <button v-for="d in p.defense" :key="d.label" class="btn-primary px-2 py-1 text-xs" :disabled="!p.has_reaction" @click="react(p, d.die)">{{ d.label }}</button>
+                <span v-if="!p.has_reaction" class="text-xs text-danger">No reaction left this round</span>
                 <button class="btn-ghost px-2 py-1 text-xs" @click="react(p, null)">Take the hit</button>
                 <Tip title="Defense" text="Your Defense die is added to the attacker's roll. If the total goes over their skill, the attack misses. Use your Agility die or the die of the armour or shield you're wearing." />
             </div>
@@ -134,11 +156,13 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                         @click="toggleHighlight(c)"
                     >
                         <p v-if="ridingName(c)" class="mt-2 text-xs text-sky-300">Riding {{ ridingName(c) }}</p>
+                        <ActionEconomy :c="c" can-use :is-overseer="isOverseer" />
                         <template #actions>
+                            <button v-if="alternating && c.can_pick" class="btn-primary border-amber-glow! bg-amber-glow! px-2 py-0.5 text-xs" @click.stop="pick(c)">Act now</button>
                             <button class="btn-ghost px-2 py-0.5 text-xs" @click.stop="toggleHighlight(c)">{{ highlightedId === c.id ? 'Highlighted' : 'Highlight' }}</button>
                             <button class="btn-primary px-2 py-0.5 text-xs" @click.stop="openInteract(c)">Interact</button>
                             <template v-if="isOverseer">
-                                <button class="btn-ghost px-2 py-0.5 text-xs" @click.stop="giveTurn(c)">Give turn</button>
+                                <button v-if="!alternating" class="btn-ghost px-2 py-0.5 text-xs" @click.stop="giveTurn(c)">Give turn</button>
                                 <select :value="c.team" class="rounded border border-vault-700 bg-vault-950 px-1 text-xs" :aria-label="`Team for ${c.character.name}`" @click.stop @change="setTeam(c, $event.target.value)">
                                     <option v-for="t in teams" :key="t" :value="t">{{ TEAM_STYLES[t].label }}</option>
                                 </select>
@@ -161,10 +185,12 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                         :can-edit-effects="isOverseer"
                     >
                         <p class="mt-2 text-xs" :class="team(c.team).text">● {{ TEAM_STYLES[c.team]?.label }}<span v-if="ridingName(c)" class="text-sky-300"> · riding {{ ridingName(c) }}</span></p>
+                        <ActionEconomy :c="c" :can-use="isOverseer" :is-overseer="isOverseer" />
                         <template #actions>
+                            <button v-if="isOverseer && alternating && c.can_pick" class="btn-ghost px-2 py-0.5 text-xs" @click="pick(c)">Act now</button>
                             <button class="btn-primary px-2 py-0.5 text-xs" @click="openInteract(c)">Interact</button>
                             <template v-if="isOverseer">
-                                <button class="btn-ghost px-2 py-0.5 text-xs" @click="giveTurn(c)">Give turn</button>
+                                <button v-if="!alternating" class="btn-ghost px-2 py-0.5 text-xs" @click="giveTurn(c)">Give turn</button>
                                 <select :value="c.team" class="rounded border border-vault-700 bg-vault-950 px-1 text-xs" :aria-label="`Team for ${c.character.name}`" @change="setTeam(c, $event.target.value)">
                                     <option v-for="t in teams" :key="t" :value="t">{{ TEAM_STYLES[t].label }}</option>
                                 </select>
@@ -179,8 +205,20 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
         <!-- sidebar -->
         <aside class="space-y-6">
             <section class="panel p-4">
-                <h2 class="panel-title mb-2">Turn order</h2>
-                <ol class="space-y-1 text-sm">
+                <h2 class="panel-title mb-2">{{ alternating ? 'Who has acted' : 'Turn order' }}</h2>
+                <div v-if="alternating" class="space-y-3 text-sm">
+                    <div v-for="side in ['players', 'overseer']" :key="side">
+                        <div class="label" :class="encounter.next_side === side && !current ? 'text-amber-glow!' : ''">{{ side === 'players' ? 'Players' : 'Overseer' }}{{ encounter.next_side === side && !current ? ' · picking' : '' }}</div>
+                        <ul class="space-y-1">
+                            <li v-for="c in bySide[side]" :key="c.id" class="flex items-center gap-2">
+                                <span class="h-2.5 w-2.5 shrink-0 rounded-full" :class="team(c.team).bg"></span>
+                                <span :class="[encounter.current_combatant_id === c.id ? 'font-semibold text-amber-glow' : c.acted ? 'text-vault-500 line-through' : 'text-vault-200']">{{ c.character.name }}</span>
+                                <button v-if="c.can_pick" class="ml-auto text-[11px] text-vault-500 hover:text-pip-300" @click="pick(c)">act now</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <ol v-else class="space-y-1 text-sm">
                     <li v-for="c in combatants" :key="c.id" class="flex items-center gap-2">
                         <span class="h-2.5 w-2.5 shrink-0 rounded-full" :class="team(c.team).bg"></span>
                         <span :class="[encounter.current_combatant_id === c.id ? 'font-semibold text-amber-glow' : c.acted ? 'text-vault-500 line-through' : 'text-vault-200']">{{ c.character.name }}</span>

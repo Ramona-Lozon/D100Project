@@ -17,7 +17,12 @@ const links = computed(() => [
     { href: '/dice', label: 'Dice', match: (u) => u.startsWith('/dice') },
     { href: '/transfers', label: 'Item Mail', match: (u) => u.startsWith('/transfers'), badge: incoming.value },
     { href: '/compendium', label: 'Compendium', match: (u) => u.startsWith('/compendium') },
-    ...(user.value?.is_gm ? [{ href: '/players', label: 'Players', match: (u) => u.startsWith('/players') }] : []),
+    ...(user.value?.is_gm
+        ? [
+              { href: '/encounter-builder', label: 'Encounters', match: (u) => u.startsWith('/encounter-builder') },
+              { href: '/players', label: 'Players', match: (u) => u.startsWith('/players') },
+          ]
+        : []),
 ]);
 
 const logout = () => router.post('/logout');

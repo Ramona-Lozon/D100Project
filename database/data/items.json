@@ -12,8 +12,8 @@
       "accuracy": "-",
       "range": "12\"/24\"",
       "ammo": "-",
-      "properties": "Exposing Recharge",
-      "craft skill": "Repair 15 Archery 15",
+      "properties": "Exposing, Recharge",
+      "craft skill": "Repair 15, Archery 15",
       "craft equipment": "Repair kit",
       "craft time": "1 hour",
       "craft components": "Nuts & Bolts, Scrap Electronics ×2, Scrap Metal ×3, Integrated Laser Schematics"
@@ -32,11 +32,11 @@
       "accuracy": "-",
       "range": "4\" Cone",
       "ammo": "Flamer Fuel or Mr. Handy Fuel",
-      "properties": "Exposing Incendiary",
-      "craft skill": "Repair 15 Archery 15",
+      "properties": "Exposing, Incendiary",
+      "craft skill": "Repair 15, Archery 15",
       "craft equipment": "Repair kit",
       "craft time": "1 hour",
-      "craft components": "Nuts & Bolts Scrap Electronics ×2 Scrap Metal ×3"
+      "craft components": "Nuts & Bolts, Scrap Electronics ×2, Scrap Metal ×3"
     }
   },
   {
@@ -99,10 +99,10 @@
       "range": "12\"/24\"",
       "ammo": "1/arrows",
       "properties": "Loading, Suppressed, Two-Handed, Reliable",
-      "craft skill": "Repair 15 Archery 15",
+      "craft skill": "Repair 15, Archery 15",
       "craft equipment": "Repair kit",
       "craft time": "1 hour",
-      "craft components": "Nuts & Bolts Scrap Electronics ×2 Scrap Metal ×3"
+      "craft components": "Nuts & Bolts, Scrap Electronics ×2, Scrap Metal ×3"
     }
   },
   {
@@ -117,11 +117,11 @@
       "rate of fire": "1/-",
       "range": "14\"/28\"",
       "ammo": "1/arrows",
-      "properties": "Loading Suppressed Two-Handed, Reliable",
-      "craft skill": "Repair 20 Archery 20",
+      "properties": "Loading, Suppressed, Two-Handed, Reliable",
+      "craft skill": "Repair 20, Archery 20",
       "craft equipment": "Repair kit",
       "craft time": "1 hour",
-      "craft components": "Nuts & Bolts Scrap Electronics ×2 Scrap Metal ×4"
+      "craft components": "Nuts & Bolts, Scrap Electronics ×2, Scrap Metal ×4"
     }
   },
   {
@@ -136,11 +136,11 @@
       "rate of fire": "1/-",
       "range": "16\"/32\"",
       "ammo": "1/arrows",
-      "properties": "Loading Suppressed Two-Handed, Reliable",
-      "craft skill": "Repair 30 Archery 25",
+      "properties": "Loading, Suppressed, Two-Handed, Reliable",
+      "craft skill": "Repair 30, Archery 25",
       "craft equipment": "Repair kit",
       "craft time": "1 hour",
-      "craft components": "Nuts & Bolts Scrap Electronics ×3 Scrap Metal ×5"
+      "craft components": "Nuts & Bolts, Scrap Electronics ×3, Scrap Metal ×5"
     }
   },
   {
@@ -155,11 +155,11 @@
       "rate of fire": "1/-",
       "range": "20\"/40\"",
       "ammo": "1/arrows",
-      "properties": "Arcing (long range) Loading Heavy (6) Suppressed Two-Handed, Reliable",
-      "craft skill": "Repair 30 Archery 25",
+      "properties": "Arcing (long range), Loading, Heavy (6), Suppressed, Two-Handed, Reliable",
+      "craft skill": "Repair 30, Archery 25",
       "craft equipment": "Repair kit",
       "craft time": "1 hour",
-      "craft components": "Nuts & Bolts Scrap Electronics ×3 Scrap Metal ×6"
+      "craft components": "Nuts & Bolts, Scrap Electronics ×3, Scrap Metal ×6"
     }
   },
   {
@@ -174,11 +174,11 @@
       "rate of fire": "1/-",
       "range": "24\"/48\"",
       "ammo": "1/rebar arrows",
-      "properties": "Arcing (long range) Loading Heavy (11) Suppressed Two-Handed, Reliable",
-      "craft skill": "Repair 30 Archery 30",
+      "properties": "Arcing (long range), Loading, Heavy (11), Suppressed, Two-Handed, Reliable",
+      "craft skill": "Repair 30, Archery 30",
       "craft equipment": "Repair kit",
       "craft time": "3 hour",
-      "craft components": "Nuts & Boltsx3 Scrap Electronics ×4 Scrap Metal ×8"
+      "craft components": "Nuts & Bolts x3, Scrap Electronics ×4, Scrap Metal ×8"
     }
   },
   {
@@ -197,7 +197,7 @@
       "craft skill": "Repair 15",
       "craft equipment": "Repair kit",
       "craft time": "1 Hour",
-      "craft components": "Nuts & Bolts Scrap Electronics Scrap Metal"
+      "craft components": "Nuts & Bolts, Scrap Electronics, Scrap Metal"
     }
   },
   {
@@ -212,11 +212,11 @@
       "rate of fire": "1/-",
       "range": "10\"/20\"",
       "ammo": "6/Bolts",
-      "properties": "Loading (1) Suppressed",
+      "properties": "Loading (1), Suppressed",
       "craft skill": "Repair 20",
       "craft equipment": "Repair kit",
       "craft time": "1 Hour",
-      "craft components": "Broken Pistol Parts Energy Cell Nuts & Bolts Scrap Electronics x 2 Scrap Metal"
+      "craft components": "Broken Pistol Parts, Energy Cell, Nuts & Bolts, Scrap Electronics x 2, Scrap Metal"
     }
   },
   {
@@ -236,7 +236,7 @@
       "craft skill": "15",
       "craft equipment": "Repair Kit",
       "craft time": "1 Hour",
-      "craft components": "Craft Components: energy cell, nuts & bolts, scrap electronics, scrap metal x2, scrap piping x2"
+      "craft components": "energy cell, nuts & bolts, scrap electronics, scrap metal x2, scrap piping x2"
     }
   },
   {
@@ -256,7 +256,7 @@
       "craft skill": "Repair 15",
       "craft equipment": "Repair kit",
       "craft time": "1 Hour",
-      "craft components": "Nuts & Bolts Scrap Metal Scrap Pipe"
+      "craft components": "Nuts & Bolts, Scrap Metal, Scrap Pipe"
     }
   },
   {
@@ -272,7 +272,7 @@
       "accuracy": "-",
       "range": "7\"/14\"",
       "ammo": "1/Darts",
-      "properties": "Suppressed Poisoning, Reliable"
+      "properties": "Suppressed, Poisoning, Reliable"
     }
   },
   {
@@ -292,7 +292,7 @@
       "craft skill": "Repair 15",
       "craft equipment": "Repair kit",
       "craft time": "1 Hour",
-      "craft components": "Nuts & Bolts x 2 Scrap Metal x 2 Scrap Pipe"
+      "craft components": "Nuts & Bolts x 2, Scrap Metal x 2, Scrap Pipe"
     }
   },
   {
@@ -308,11 +308,11 @@
       "accuracy": "-",
       "range": "6\" Cone or 8\"/24\"",
       "ammo": "1/12 Gauge or 1/ Flare",
-      "properties": "Dual Uses (flare) Spread (1d4/2\")",
+      "properties": "Dual Uses (flare), Spread (1d4/2\")",
       "craft skill": "Repair 15",
       "craft equipment": "Repair kit",
       "craft time": "1 Hour",
-      "craft components": "Nuts & Bolts Scrap Metal Scrap Pipe"
+      "craft components": "Nuts & Bolts, Scrap Metal, Scrap Pipe"
     }
   },
   {
@@ -329,10 +329,10 @@
       "range": "8\"/24\"",
       "ammo": "10/GR",
       "properties": "-",
-      "craft skill": "Repair 20 Science 20",
+      "craft skill": "Repair 20, Science 20",
       "craft equipment": "Repair kit",
       "craft time": "2 Hours",
-      "craft components": "Gamma Gun Schematics Energy Cell Conductor fuse Nuts & Bolts Scrap Electronics x 2 Scrap Metal"
+      "craft components": "Gamma Gun Schematics, Energy Cell, Conductor, fuse, Nuts & Bolts, Scrap Electronics x 2, Scrap Metal"
     }
   },
   {
@@ -352,7 +352,7 @@
       "craft skill": "Repair 15",
       "craft equipment": "Repair kit",
       "craft time": "1 Hour",
-      "craft components": "Energy Cell Nuts & Bolts Scrap Metal Scrap Electronics Scrap Pipe"
+      "craft components": "Energy Cell, Nuts & Bolts, Scrap Metal, Scrap Electronics, Scrap Pipe"
     }
   },
   {
@@ -471,7 +471,7 @@
       "accuracy": "1d4p",
       "range": "6\"/12\"",
       "ammo": "24/nails",
-      "properties": "Spray and Pray Additional Equipment(2)"
+      "properties": "Spray and Pray, Additional Equipment(2)"
     }
   },
   {
@@ -539,7 +539,7 @@
       "accuracy": "-",
       "range": "6\"/20\"",
       "ammo": "6/Dowelpin",
-      "properties": "Charge(1/1d4) Additional Equipment(2)"
+      "properties": "Charge(1/1d4), Additional Equipment(2)"
     }
   },
   {
@@ -635,11 +635,11 @@
       "accuracy": "1d6b",
       "range": "6\" Cone or 6\"/18\"",
       "ammo": "2/12ga",
-      "properties": "Spread(1d4/2\") Versatile(long guns)",
-      "craft skill": "Repair 30 Handguns 20",
+      "properties": "Spread(1d4/2\"), Versatile(long guns)",
+      "craft skill": "Repair 30, Handguns 20",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "Nuts & Bolts x 2 Scrap Metal Scrap Pipe x 2"
+      "craft components": "Nuts & Bolts x 2, Scrap Metal, Scrap Pipe x 2"
     }
   },
   {
@@ -655,10 +655,10 @@
       "accuracy": "-",
       "range": "12\"/24\"",
       "ammo": "8/9mm",
-      "craft skill": "Repair 35 Handguns 25",
+      "craft skill": "Repair 35, Handguns 25",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "\"Gasket\" Schematics Nuts & Bolts x 2 Scrap Metal Scrap Pipe"
+      "craft components": "\"Gasket\" Schematics, Nuts & Bolts x 2, Scrap Metal, Scrap Pipe"
     }
   },
   {
@@ -675,10 +675,10 @@
       "range": "12\"/24\"",
       "ammo": "6/.357 Magnum",
       "properties": "Loading(1)",
-      "craft skill": "Repair 30 Handguns 25",
+      "craft skill": "Repair 30, Handguns 25",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "\"Valve\" Schematics Nuts & Bolts x 2 Scrap Metal Scrap Pipe x 2"
+      "craft components": "\"Valve\" Schematics, Nuts & Bolts x 2, Scrap Metal, Scrap Pipe x 2"
     }
   },
   {
@@ -695,10 +695,10 @@
       "range": "10\"/20\"",
       "ammo": "20/9mm",
       "properties": "Versatile(Long Guns)",
-      "craft skill": "Repair 35 Handguns 25",
+      "craft skill": "Repair 35, Handguns 25",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "\"Oakum\" Schematics Nuts & Bolts x 2 Scrap Metal Scrap Pipe x2"
+      "craft components": "\"Oakum\" Schematics, Nuts & Bolts x 2, Scrap Metal, Scrap Pipe x2"
     }
   },
   {
@@ -714,7 +714,7 @@
       "accuracy": "-",
       "range": "12\"/24\"",
       "ammo": "8 Small Energy Cells",
-      "properties": "Versatile(Long Guns) Double Barreled(2d8) Exposing, reliable"
+      "properties": "Versatile(Long Guns), Double Barreled(2d8), Exposing, reliable"
     }
   },
   {
@@ -730,10 +730,10 @@
       "accuracy": "-",
       "range": "12\"/24\"",
       "ammo": "8/.45 auto",
-      "craft skill": "Repair 35 Handguns 30",
+      "craft skill": "Repair 35, Handguns 30",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "\"Rocker\" Schematics Nuts & Bolts Scrap Metal Scrap Pipe"
+      "craft components": "\"Rocker\" Schematics, Nuts & Bolts, Scrap Metal, Scrap Pipe"
     }
   },
   {
@@ -749,11 +749,11 @@
       "accuracy": "-",
       "range": "14\"/28\"",
       "ammo": "20/EC",
-      "properties": "Charging(1/1d4/4) Exposing, Reliable",
-      "craft skill": "Repair 30 Science 20",
+      "properties": "Charging(1/1d4/4), Exposing, Reliable",
+      "craft skill": "Repair 30, Science 20",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "Broken Energy Weapon Parts x 2 Capacitor Nuts & Bolts x 2 Scrap Electronics x 2 Scrap Metal Scrap Pipe Vacuum Tube x 2 Laser Revolver Schematics"
+      "craft components": "Broken Energy Weapon Parts x 2, Capacitor, Nuts & Bolts x 2, Scrap Electronics x 2, Scrap Metal, Scrap Pipe, Vacuum Tube x 2, Laser Revolver Schematics"
     }
   },
   {
@@ -1249,7 +1249,7 @@
       "accuracy": "1d6 penalty",
       "range": "12\"/30\"",
       "ammo": "7/.45 ACP",
-      "properties": "Loading (1/1) Two-Handed",
+      "properties": "Loading (1/1), Two-Handed",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "8hrs",
@@ -1441,7 +1441,7 @@
       "accuracy": "1d6p",
       "range": "12\"/32\"",
       "ammo": "10/.308",
-      "properties": "Oversized (Large) Heavy (8) Two-Handed",
+      "properties": "Oversized (Large), Heavy (8), Two-Handed",
       "craft skill": "Repair 35",
       "craft equipment": "Workbench",
       "craft time": "1 Day/8hrs",
@@ -1572,8 +1572,8 @@
       "accuracy": "-",
       "range": "16\"/32\"",
       "ammo": "16d6/MFC",
-      "properties": "Charge (1/1d6/4) Exposing, Two-Handed",
-      "craft skill": "Repair 45 Science 30",
+      "properties": "Charge (1/1d6/4), Exposing, Two-Handed",
+      "craft skill": "Repair 45, Science 30",
       "craft equipment": "Workbench",
       "craft time": "1 Day/8hrs",
       "craft components": "broken energy weapon parts ×2, conductor, fuse, circuit board, nuts & bolts ×2, scrap electronics ×2, scrap metal ×2, scrap pipe"
@@ -1676,7 +1676,7 @@
       "accuracy": "1d6p",
       "range": "12\"36\"",
       "ammo": "24/.308",
-      "properties": "Oversized (Large) Heavy (8) Two-Handed",
+      "properties": "Oversized (Large), Heavy (8), Two-Handed",
       "craft skill": "Repair 45",
       "craft equipment": "Workbench",
       "craft time": "1 Day/8hrs",
@@ -1744,7 +1744,7 @@
       "accuracy": "-",
       "range": "12\"/24\"",
       "ammo": "1/25mm",
-      "properties": "Arcing Blast (2\"/10\") Two-Handed Versatile (ex)",
+      "properties": "Arcing Blast (2\"/10\"), Two-Handed, Versatile (ex)",
       "craft skill": "Repair 45",
       "craft equipment": "Workbench",
       "craft time": "1 Day/8hrs",
@@ -2593,7 +2593,7 @@
       "accuracy": "--",
       "range": "12\"/36\"",
       "ammo": "20/.308 Win",
-      "properties": "bipod, heavy (7) , versatile (bg)"
+      "properties": "bipod, heavy (7), versatile (bg)"
     }
   },
   {
@@ -2814,7 +2814,7 @@
       "accuracy": "--",
       "range": "12\"/24\"",
       "ammo": "8/25mm",
-      "properties": "Arcing blast (10/90) versatile (bg)"
+      "properties": "Arcing blast (10/90), versatile (bg)"
     }
   },
   {
@@ -3006,7 +3006,7 @@
       "accuracy": "--",
       "range": "25-50",
       "ammo": "1/66mm Rocket*",
-      "properties": "backblast (10ft), blast (20/100ft), exposing, special*"
+      "properties": "backblast (2\"), blast (4\"/20\"), exposing, special*"
     }
   },
   {
@@ -3069,7 +3069,7 @@
       "accuracy": "1d6p",
       "range": "12\"42\"",
       "ammo": "Chain-fed/.50 BMG",
-      "properties": "Oversized (Large) Heavy (10) Two-Handed Versatile (Long Guns)",
+      "properties": "Oversized (Large), Heavy (10), Two-Handed, Versatile (Long Guns)",
       "craft skill": "Repair 55",
       "craft equipment": "Workbench",
       "craft time": "1 Day/8hrs",
@@ -3089,7 +3089,7 @@
       "accuracy": "--",
       "range": "25-50",
       "ammo": "1/Missiles",
-      "properties": "backblast (10ft), blast (20/100ft), exposing, heavy (6)"
+      "properties": "backblast (2\"), blast (4\"/20\"), exposing, heavy (6)"
     }
   },
   {
@@ -3153,7 +3153,7 @@
       "accuracy": "--",
       "range": "1,300/3,000",
       "ammo": "1/RS",
-      "properties": "backblast (10ft), blast (20/100ft), heavy (6)"
+      "properties": "backblast (2\"), blast (4\"/20\"), heavy (6)"
     }
   },
   {
@@ -3169,7 +3169,7 @@
       "accuracy": "--",
       "range": "50",
       "ammo": "1/Mortars",
-      "properties": "blast (20/120ft), loading, special*"
+      "properties": "blast (4\"/24\"), loading, special*"
     }
   },
   {
@@ -3185,7 +3185,7 @@
       "accuracy": "1d6b",
       "range": "2000/8000",
       "ammo": "belt/12ga",
-      "properties": "heavy (11/m), spread (150ft/d6)"
+      "properties": "heavy (11/m), spread (30\"/d6)"
     }
   },
   {
@@ -3281,7 +3281,7 @@
       "accuracy": "--",
       "range": "1,300/3,000",
       "ammo": "Belt/25mm",
-      "properties": "blast (10/150ft), heavy (8)"
+      "properties": "blast (2\"/30\"), heavy (8)"
     }
   },
   {
@@ -3313,7 +3313,7 @@
       "accuracy": "--*",
       "range": "50",
       "ammo": "1/Hellfire Missile",
-      "properties": "blast (90ft cone/250ft), exposing, heavy (6), special*"
+      "properties": "blast (18\" cone/50\"), exposing, heavy (6), special*"
     }
   },
   {
@@ -3345,7 +3345,7 @@
       "accuracy": "--*",
       "range": "25-40",
       "ammo": "1/Mini Nuke",
-      "properties": "blast (300ft*), heavy (7), special*"
+      "properties": "blast (60\"*), heavy (7), special*"
     }
   },
   {
@@ -3361,11 +3361,11 @@
       "accuracy": "1d6 Bonus",
       "range": "6\" Cone",
       "ammo": "8/Flamer Fuel",
-      "properties": "Heavy 6 Two Handed Exposing",
+      "properties": "Heavy 6, Two Handed, Exposing",
       "craft skill": "Repair 35",
       "craft equipment": "Repair Kit",
       "craft time": "3 Hours",
-      "craft components": "Leaf Blower Motorcycle Gas Tank x 2 Nuts and Bolts x 4 Rubber Tubing x 2 Paint Gun Pilot Light Scrap Electronics x 2 Scrap Metal x 2 Scrap Piping x 3 Wonderglue"
+      "craft components": "Leaf Blower, Motorcycle Gas Tank x 2, Nuts and Bolts x 4, Rubber Tubing x 2, Paint Gun, Pilot Light, Scrap Electronics x 2, Scrap Metal x 2, Scrap Piping x 3, Wonderglue"
     }
   },
   {
@@ -3382,10 +3382,10 @@
       "range": "12\"/24\"",
       "ammo": "Belt/5.56",
       "properties": "Loading(4), Versatile (Long Guns), Two Handed",
-      "craft skill": "Repair 30 Big Guns 30",
+      "craft skill": "Repair 30, Big Guns 30",
       "craft equipment": "Repair Kit",
       "craft time": "3 Hours",
-      "craft components": "Nuts & Bolts x 4 Scrap Metal x 4 Scrap Pipe x 4 Reducer Schematic"
+      "craft components": "Nuts & Bolts x 4, Scrap Metal x 4, Scrap Pipe x 4, Reducer Schematic"
     }
   },
   {
@@ -4729,7 +4729,7 @@
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
       "properties": "Mercantile Aura (1d4 Persuasion)",
-      "craft skill": "Repair 10 Barter 20",
+      "craft skill": "Repair 10, Barter 20",
       "craft equipment": "Repair kit",
       "craft time": "20 min",
       "craft components": "cloth x4, leather x2, caps x10"
@@ -4749,7 +4749,7 @@
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
       "properties": "Ingredient Pouches (1d4 Survival)",
-      "craft skill": "Repair 10 Survival 20",
+      "craft skill": "Repair 10, Survival 20",
       "craft equipment": "Repair kit",
       "craft time": "10 min",
       "craft components": "cloth x4, leather x2"
@@ -4788,7 +4788,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Rad Resistant (2r) Dapper (1d4 Persuasion)",
+      "properties": "Rad Resistant (2r), Dapper (1d4 Persuasion)",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -4808,7 +4808,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Rad Resistant (6r) Full Coverage",
+      "properties": "Rad Resistant (6r), Full Coverage",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -4828,7 +4828,7 @@
       "torso soak/hp": "2-12",
       "arm soak/hp": "2-12",
       "leg soak/hp": "2-12",
-      "properties": "Light Armour Equip Slots(+2) Rad Resistant (3r)",
+      "properties": "Light Armour, Equip Slots(+2), Rad Resistant (3r)",
       "craft skill": "Repair 15",
       "craft equipment": "Repair kit",
       "craft time": "4hrs",
@@ -4848,7 +4848,7 @@
       "torso soak/hp": "2/40",
       "arm soak/hp": "2/40",
       "leg soak/hp": "2/40",
-      "properties": "Light Armour Faction Armour (Church of Atom)",
+      "properties": "Light Armour, Faction Armour (Church of Atom)",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -4868,7 +4868,7 @@
       "torso soak/hp": "2/40",
       "arm soak/hp": "2/40",
       "leg soak/hp": "2/40",
-      "properties": "Light Armour Equip Slots(+2)",
+      "properties": "Light Armour, Equip Slots(+2)",
       "craft skill": "Repair 20",
       "craft equipment": "repair kit",
       "craft time": "4hrs",
@@ -4888,11 +4888,11 @@
       "torso soak/hp": "2/35",
       "arm soak/hp": "2/35",
       "leg soak/hp": "2/35",
-      "properties": "Light Armour Equip Slots(+2)",
+      "properties": "Light Armour, Equip Slots(+2)",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "4 Hrs",
-      "craft components": "Bones x4, Cloth x3, Leather , Nuts & Bolts x 2, Scrap Metal x5"
+      "craft components": "Bones x4, Cloth x3, Leather, Nuts & Bolts x 2, Scrap Metal x5"
     }
   },
   {
@@ -4908,7 +4908,7 @@
       "torso soak/hp": "2/50",
       "arm soak/hp": "2/50",
       "leg soak/hp": "2/50",
-      "properties": "Light Armour Equip Slots(+2)",
+      "properties": "Light Armour, Equip Slots(+2)",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -4928,11 +4928,11 @@
       "torso soak/hp": "3-16",
       "arm soak/hp": "3-16",
       "leg soak/hp": "3-16",
-      "properties": "Light Armour Equip Slots(+2) Rad Resistant (3r) Faction Armour (Red Army)",
+      "properties": "Light Armour, Equip Slots(+2), Rad Resistant (3r), Faction Armour (Red Army)",
       "craft skill": "repair 25",
       "craft equipment": "repair kit",
       "craft time": "4hrs",
-      "craft components": "cloth x10, lead x2, leather x5, nuts & bolts, Scrap Metal x2, scrap polymers x2, sports padsx2"
+      "craft components": "cloth x10, lead x2, leather x5, nuts & bolts, Scrap Metal x2, scrap polymers x2, sports pads x2"
     }
   },
   {
@@ -4948,7 +4948,7 @@
       "torso soak/hp": "4/60",
       "arm soak/hp": "--",
       "leg soak/hp": "--",
-      "properties": "Light Armour Equip Slots(+1)",
+      "properties": "Light Armour, Equip Slots(+1)",
       "craft skill": "repair 30",
       "craft equipment": "Workbench",
       "craft time": "8hrs",
@@ -4968,11 +4968,11 @@
       "torso soak/hp": "4/60",
       "arm soak/hp": "4/60",
       "leg soak/hp": "4/60",
-      "properties": "Light Armour Equip Slots(+2) Rad Resistant (3r)",
+      "properties": "Light Armour, Equip Slots(+2), Rad Resistant (3r)",
       "craft skill": "repair 30",
       "craft equipment": "Repair Kit",
       "craft time": "8hrs",
-      "craft components": "ballistic fiber x2, cloth x10, lead x2, leather x5, nuts & bolts, Scrap Metal x2, scrap polymers x2, sports padsx2"
+      "craft components": "ballistic fiber x2, cloth x10, lead x2, leather x5, nuts & bolts, Scrap Metal x2, scrap polymers x2, sports pads x2"
     }
   },
   {
@@ -4988,7 +4988,7 @@
       "torso soak/hp": "3/70",
       "arm soak/hp": "3/70",
       "leg soak/hp": "3/70",
-      "properties": "Light Armour Equip Slots (+2) Oversized (Large)",
+      "properties": "Light Armour, Equip Slots (+2), Oversized (Large)",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "8hrs",
@@ -5008,7 +5008,7 @@
       "torso soak/hp": "4/90",
       "arm soak/hp": "4/90",
       "leg soak/hp": "4/90",
-      "properties": "Light Armour Equip Slots(+2)",
+      "properties": "Light Armour, Equip Slots(+2)",
       "craft skill": "repair 30",
       "craft equipment": "workbench",
       "craft time": "8hrs",
@@ -5028,7 +5028,7 @@
       "torso soak/hp": "3/60",
       "arm soak/hp": "--",
       "leg soak/hp": "--",
-      "properties": "Light Armour Equip Slots(+1)",
+      "properties": "Light Armour, Equip Slots(+1)",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -5048,7 +5048,7 @@
       "torso soak/hp": "3/90",
       "arm soak/hp": "3/90",
       "leg soak/hp": "3/90",
-      "properties": "Light Armour Equip Slots (+2) Oversized (Large)",
+      "properties": "Light Armour, Equip Slots (+2), Oversized (Large)",
       "craft skill": "Repair 35",
       "craft equipment": "Workbench",
       "craft time": "8hrs",
@@ -5068,8 +5068,8 @@
       "torso soak/hp": "4/80",
       "arm soak/hp": "4/80",
       "leg soak/hp": "4/80",
-      "properties": "Light Armour Equip Slots(+2) Rad Resistant (3r) Energy Resistant (2)",
-      "craft skill": "repair 30 science 30",
+      "properties": "Light Armour, Equip Slots(+2), Rad Resistant (3r), Energy Resistant (2)",
+      "craft skill": "repair 30, science 30",
       "craft equipment": "workbench",
       "craft time": "8hrs",
       "craft components": "conductor x2, cloth, leather, Microfusion Cell x3, nuts & bolts x2, scrap electronics x6, rubber tubing, Light Metal Armour"
@@ -5088,7 +5088,7 @@
       "torso soak/hp": "5/90",
       "arm soak/hp": "--",
       "leg soak/hp": "--",
-      "properties": "Light Armour Equip Slots(+1)",
+      "properties": "Light Armour, Equip Slots(+1)",
       "craft skill": "repair 35",
       "craft equipment": "workbench",
       "craft time": "12hrs",
@@ -5108,7 +5108,7 @@
       "torso soak/hp": "3/50",
       "arm soak/hp": "3/50",
       "leg soak/hp": "3/50",
-      "properties": "Medium Armour (4) Equip Slots(+2)",
+      "properties": "Medium Armour (4), Equip Slots(+2)",
       "craft skill": "repair 35",
       "craft equipment": "workbench",
       "craft time": "4hrs",
@@ -5128,7 +5128,7 @@
       "torso soak/hp": "4/70",
       "arm soak/hp": "4/70",
       "leg soak/hp": "4/70",
-      "properties": "Medium Armour (5) Equip Slots(+2)",
+      "properties": "Medium Armour (5), Equip Slots(+2)",
       "craft skill": "repair 35",
       "craft equipment": "workbench",
       "craft time": "8hrs",
@@ -5148,7 +5148,7 @@
       "torso soak/hp": "4/100",
       "arm soak/hp": "4/100",
       "leg soak/hp": "4/100",
-      "properties": "Medium Armour (8) Equip Slots(+3) Oversized (Large)",
+      "properties": "Medium Armour (8), Equip Slots(+3), Oversized (Large)",
       "craft skill": "Repair 40",
       "craft equipment": "Workbench",
       "craft time": "12hrs",
@@ -5168,7 +5168,7 @@
       "torso soak/hp": "5/120",
       "arm soak/hp": "5/120",
       "leg soak/hp": "5/120",
-      "properties": "Heavy Armour (10) Equip Slots(+3) Oversized (Large)",
+      "properties": "Heavy Armour (10), Equip Slots(+3), Oversized (Large)",
       "craft skill": "Repair 50",
       "craft equipment": "Workbench",
       "craft time": "16hrs",
@@ -5188,7 +5188,7 @@
       "torso soak/hp": "5/100",
       "arm soak/hp": "--",
       "leg soak/hp": "--",
-      "properties": "Light Armour Equip Slots(+2)",
+      "properties": "Light Armour, Equip Slots(+2)",
       "craft skill": "repair 50",
       "craft equipment": "workbench",
       "craft time": "12hrs",
@@ -5208,7 +5208,7 @@
       "torso soak/hp": "5/120",
       "arm soak/hp": "5/120",
       "leg soak/hp": "5/120",
-      "properties": "Medium (5) Equip Slots(+3)",
+      "properties": "Medium (5), Equip Slots(+3)",
       "craft skill": "repair 40",
       "craft equipment": "workbench",
       "craft time": "12hrs",
@@ -5228,8 +5228,8 @@
       "torso soak/hp": "5/130",
       "arm soak/hp": "5/130",
       "leg soak/hp": "5/130",
-      "properties": "Medium (5) Equip Slots(+3) Resistant (5r) Energy Resistant (3)",
-      "craft skill": "repair 50 science 50",
+      "properties": "Medium (5), Equip Slots(+3), Resistant (5r), Energy Resistant (3)",
+      "craft skill": "repair 50, science 50",
       "craft equipment": "workbench",
       "craft time": "12hrs",
       "craft components": "conductor x4, cloth x2, leather x2, Microfusion Cell x4, nuts & bolts x5, scrap electronics x10, rubber tubing x3, Metal Armour"
@@ -5248,7 +5248,7 @@
       "torso soak/hp": "5/150",
       "arm soak/hp": "5/150",
       "leg soak/hp": "5/150",
-      "properties": "Medium Armour (8) Oversized (Large)",
+      "properties": "Medium Armour (8), Oversized (Large)",
       "craft skill": "Repair 55",
       "craft equipment": "Workbench",
       "craft time": "16hrs",
@@ -5268,7 +5268,7 @@
       "torso soak/hp": "5/90",
       "arm soak/hp": "6/90",
       "leg soak/hp": "6/90",
-      "properties": "Heavy (7) Equip Slots(+3)",
+      "properties": "Heavy (7), Equip Slots(+3)",
       "craft components": "ballistic fiber x2, cloth x2, leather, nuts & bolts ×2, Scrap Metal ×3, scrap polymer, sports pads, Reinforced Scrap Armour"
     }
   },
@@ -5284,7 +5284,7 @@
       "torso soak/hp": "5/180",
       "arm soak/hp": "5/180",
       "leg soak/hp": "5/180",
-      "properties": "Heavy (7) Equip Slots(+3)"
+      "properties": "Heavy (7), Equip Slots(+3)"
     }
   },
   {
@@ -5299,7 +5299,7 @@
       "torso soak/hp": "5/200",
       "arm soak/hp": "5/200",
       "leg soak/hp": "5/200",
-      "properties": "Heavy (7) Equip Slots(+3) Rad Resistant (5r) Energy Resistant (3)"
+      "properties": "Heavy (7), Equip Slots(+3), Rad Resistant (5r), Energy Resistant (3)"
     }
   },
   {
@@ -5315,7 +5315,7 @@
       "torso soak/hp": "6/140",
       "arm soak/hp": "6/140",
       "leg soak/hp": "6/140",
-      "properties": "Powered Armour Equip Slots(+3) Rad Resistant (2r)",
+      "properties": "Powered Armour, Equip Slots(+3), Rad Resistant (2r)",
       "craft skill": "repair 40",
       "craft equipment": "workbench",
       "craft time": "72hrs",
@@ -5334,7 +5334,7 @@
       "torso soak/hp": "6/160",
       "arm soak/hp": "6/160",
       "leg soak/hp": "6/160",
-      "properties": "Powered Armour Equip Slots(+3) Rad Resistant (2r)"
+      "properties": "Powered Armour, Equip Slots(+3), Rad Resistant (2r)"
     }
   },
   {
@@ -5349,7 +5349,7 @@
       "torso soak/hp": "6/180",
       "arm soak/hp": "6/180",
       "leg soak/hp": "6/180",
-      "properties": "Powered Armour Equip Slots(+3) Rad Resistant (3r)"
+      "properties": "Powered Armour, Equip Slots(+3), Rad Resistant (3r)"
     }
   },
   {
@@ -5364,7 +5364,7 @@
       "torso soak/hp": "6/180",
       "arm soak/hp": "6/180",
       "leg soak/hp": "6/180",
-      "properties": "Powered Armour Equip Slots(+3) Rad Resistant (5r) Energy Resistant (3)"
+      "properties": "Powered Armour, Equip Slots(+3), Rad Resistant (5r), Energy Resistant (3)"
     }
   },
   {
@@ -5379,7 +5379,7 @@
       "torso soak/hp": "5/220",
       "arm soak/hp": "5/220",
       "leg soak/hp": "5/220",
-      "properties": "Powered Armour Equip Slots(+3) Rad Resistant (3r)"
+      "properties": "Powered Armour, Equip Slots(+3), Rad Resistant (3r)"
     }
   },
   {
@@ -5394,7 +5394,7 @@
       "torso soak/hp": "5/250",
       "arm soak/hp": "5/250",
       "leg soak/hp": "5/250",
-      "properties": "Heavy (8) Equip Slots(+3) Rad Resistant (5r)"
+      "properties": "Heavy (8), Equip Slots(+3), Rad Resistant (5r)"
     }
   },
   {
@@ -5410,7 +5410,7 @@
       "torso soak/hp": "1/60",
       "arm soak/hp": "1/60",
       "leg soak/hp": "1/60",
-      "properties": "Exoskeleton Powered (9)",
+      "properties": "Exoskeleton, Powered (9)",
       "craft skill": "Repair 45, Sceince 35",
       "craft equipment": "workbench",
       "craft time": "120hrs",
@@ -5430,7 +5430,7 @@
       "torso soak/hp": "1/40",
       "arm soak/hp": "1/40",
       "leg soak/hp": "1/40",
-      "properties": "Exoskeleton Powered (8)"
+      "properties": "Exoskeleton, Powered (8)"
     }
   },
   {
@@ -5446,7 +5446,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armor Helmet",
+      "properties": "Light Armor, Helmet",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5466,7 +5466,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask Rad Resistant (5r) Filtered",
+      "properties": "Light Armour, Helmet & Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5486,7 +5486,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Medium Armour (4) Helmet & Mask Rad Resistant (5r) Filtered",
+      "properties": "Medium Armour (4), Helmet & Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 30",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5506,7 +5506,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Heavy Armour (5) Helmet & Mask Rad Resistant (5r) Filtered",
+      "properties": "Heavy Armour (5), Helmet & Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 45",
       "craft equipment": "Workbench",
       "craft time": "4hrs",
@@ -5526,7 +5526,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask Rad Resistant (5r) Filtered Intimidating (1d6)",
+      "properties": "Light Armour, Helmet & Mask, Rad Resistant (5r), Filtered, Intimidating (1d6)",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5546,7 +5546,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Oversized (Large)"
+      "properties": "Light Armour, Oversized (Large)"
     }
   },
   {
@@ -5562,7 +5562,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask",
+      "properties": "Light Armour, Helmet & Mask",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "4 hrs",
@@ -5582,7 +5582,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet Flashlight. (6\"/12\", Small Energy Cells/100hr)",
+      "properties": "Light Armour, Helmet, Flashlight (6\"/12\", Small Energy Cells/100hr)",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -5602,7 +5602,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armor Helmet",
+      "properties": "Light Armor, Helmet",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -5622,7 +5622,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask Rad Resistant (5r) Filtered",
+      "properties": "Light Armour, Helmet & Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "4 hrs",
@@ -5642,7 +5642,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask",
+      "properties": "Light Armour, Helmet & Mask",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -5662,7 +5662,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask",
+      "properties": "Light Armour, Helmet & Mask",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5682,7 +5682,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask"
+      "properties": "Light Armour, Helmet & Mask"
     }
   },
   {
@@ -5698,7 +5698,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Helmet & Mask Rad Resistant (5r) Filtered"
+      "properties": "Light Armour, Helmet & Mask, Rad Resistant (5r), Filtered"
     }
   },
   {
@@ -5714,7 +5714,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armor Helmet"
+      "properties": "Light Armor, Helmet"
     }
   },
   {
@@ -5730,7 +5730,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Medium Armour (5) Helmet & Mask Rad Resistant (5r) Filtered"
+      "properties": "Medium Armour (5), Helmet & Mask, Rad Resistant (5r), Filtered"
     }
   },
   {
@@ -5746,7 +5746,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Heavy Armour (5) Helmet & Mask Rad Resistant (5r) Filtered"
+      "properties": "Heavy Armour (5), Helmet & Mask, Rad Resistant (5r), Filtered"
     }
   },
   {
@@ -5762,7 +5762,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armor Helmet"
+      "properties": "Light Armor, Helmet"
     }
   },
   {
@@ -5778,7 +5778,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Powered Armour Helmet & Mask Rad Resistant (5r) Filtered",
+      "properties": "Powered Armour, Helmet & Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 25",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5798,7 +5798,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Powered Armour Helmet & Mask Rad Resistant (5r) Filtered"
+      "properties": "Powered Armour, Helmet & Mask, Rad Resistant (5r), Filtered"
     }
   },
   {
@@ -5814,7 +5814,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Heavy Armour (8) Helmet & Mask Rad Resistant (5r) Filtered"
+      "properties": "Heavy Armour (8), Helmet & Mask, Rad Resistant (5r), Filtered"
     }
   },
   {
@@ -5850,7 +5850,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Mask Rad Resistant (5r) Filtered",
+      "properties": "Light Armour, Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5870,7 +5870,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Light Armour Mask Rad Resistant (5r) Filtered",
+      "properties": "Light Armour, Mask, Rad Resistant (5r), Filtered",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5900,7 +5900,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "4/45",
       "leg soak/hp": "-/-",
-      "properties": "Medium Armour Equip Slots(+1)",
+      "properties": "Medium Armour, Equip Slots(+1)",
       "craft skill": "Repair 20",
       "craft equipment": "Repair Kit",
       "craft time": "2hrs",
@@ -5920,7 +5920,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "6/60",
       "leg soak/hp": "-/-",
-      "properties": "Medium Armour (5) Equip Slots(+1)",
+      "properties": "Medium Armour (5), Equip Slots(+1)",
       "craft skill": "Repair 30",
       "craft equipment": "Repair Kit",
       "craft time": "4hrs",
@@ -5940,7 +5940,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "6/60",
       "leg soak/hp": "-/-",
-      "properties": "Heavy Armour (7) Equip Slots(+2)",
+      "properties": "Heavy Armour (7), Equip Slots(+2)",
       "craft skill": "Repair 35",
       "craft equipment": "Repair Kit",
       "craft time": "8hrs",
@@ -5960,7 +5960,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "6/60",
       "leg soak/hp": "-/-",
-      "properties": "Heavy Armour (7) Equip Slots(+2)",
+      "properties": "Heavy Armour (7), Equip Slots(+2)",
       "craft skill": "Repair 55",
       "craft equipment": "Workbench",
       "craft time": "8hrs",
@@ -6040,7 +6040,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel Chemistry Kit",
+      "properties": "Satchel, Chemistry Kit",
       "craft skill": "15 Repair",
       "craft equipment": "Repair Kit",
       "craft time": "1 Hour",
@@ -6060,7 +6060,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Survivalist (+1d4 Survival)",
+      "properties": "Backpack, Survivalist (+1d4 Survival)",
       "craft skill": "15 Repair, 20 Survival",
       "craft equipment": "Repair Kit",
       "craft time": "1 Hour",
@@ -6080,7 +6080,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel Prepared (+1d4 Medicine)",
+      "properties": "Satchel, Prepared (+1d4 Medicine)",
       "craft skill": "20 Repair, 20 Medicine",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
@@ -6100,7 +6100,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel Equipped (+1d4 Repair)",
+      "properties": "Satchel, Equipped (+1d4 Repair)",
       "craft skill": "30 Repair",
       "craft equipment": "Workbench",
       "craft time": "2 Hours",
@@ -6120,7 +6120,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel can contain radioactive items, blocking up to 30 rads per turn.",
+      "properties": "Satchel, can contain radioactive items, blocking up to 30 rads per turn.",
       "craft skill": "45 Repair, 25 Science",
       "craft equipment": "Workbench",
       "craft time": "4 Hours",
@@ -6140,7 +6140,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Bladder (6)",
+      "properties": "Backpack, Bladder (6)",
       "craft skill": "20 Repair, 15 Survival",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
@@ -6180,7 +6180,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel Thiefs Tools (+1d4 Lockpicking)",
+      "properties": "Satchel, Thiefs Tools (+1d4 Lockpicking)",
       "craft skill": "20 Repair, 25 Lockpicking",
       "craft equipment": "Repair Kit",
       "craft components": "Abraxo Cleaner, Alchohol, Cloth x5, leather x5, Bobby Pin x5, Stethoscope, Scrap Metal"
@@ -6199,11 +6199,11 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel Outfitted (+1d4 Explosives) Radio Detonator (40\")",
+      "properties": "Satchel, Outfitted (+1d4 Explosives), Radio Detonator (40\")",
       "craft skill": "20 Repair, 25 Explosives",
       "craft equipment": "Repair Kit",
       "craft time": "2 Hours",
-      "craft components": "Abraxo Cleaner, Alcohol, Asbestos, Ballistic Fiber, Burning Fuze, Charcoal, Cloth x5, Conductor, Duct Tape, Electrical Fuze, Gunpowder, Lead, Leather x5, Motorcycle Handbrake, Nuts & Bolts, Pilot Light, Scrap Electronics, Scrap Metal, Sensor Module, Wonderglue,."
+      "craft components": "Abraxo Cleaner, Alcohol, Asbestos, Ballistic Fiber, Burning Fuze, Charcoal, Cloth x5, Conductor, Duct Tape, Electrical Fuze, Gunpowder, Lead, Leather x5, Motorcycle Handbrake, Nuts & Bolts, Pilot Light, Scrap Electronics, Scrap Metal, Sensor Module, Wonderglue"
     }
   },
   {
@@ -6219,7 +6219,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Bladder (4)",
+      "properties": "Backpack, Bladder (4)",
       "craft skill": "40 Repair, 25 Survival",
       "craft equipment": "Workbench",
       "craft time": "4 Hours",
@@ -6259,7 +6259,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Bladder (4) Light (6\"/12\", SEC/100)",
+      "properties": "Backpack, Bladder (4), Light (6\"/12\", SEC/100)",
       "craft skill": "40 Repair",
       "craft equipment": "Workbench",
       "craft time": "6 Hours",
@@ -6279,7 +6279,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Chilled (Spoil rate halved)",
+      "properties": "Backpack, Chilled (Spoil rate halved)",
       "craft skill": "50 Repair, Survival 20",
       "craft equipment": "Workbench",
       "craft time": "6 Hours",
@@ -6299,7 +6299,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Satchel Specialized Storage (Can only Carry Energy Ammunition)",
+      "properties": "Satchel, Specialized Storage (Can only Carry Energy Ammunition)",
       "craft skill": "Science 30, Repair 30",
       "craft equipment": "Workbench",
       "craft time": "6 Hours",
@@ -6319,7 +6319,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Bladder (4)",
+      "properties": "Backpack, Bladder (4)",
       "craft skill": "-",
       "craft equipment": "-",
       "craft time": "-",
@@ -6339,7 +6339,7 @@
       "torso soak/hp": "-/-",
       "arm soak/hp": "-/-",
       "leg soak/hp": "-/-",
-      "properties": "Backpack Radio (5km)",
+      "properties": "Backpack, Radio (5km)",
       "craft skill": "50 Repair, 30 Science",
       "craft equipment": "Workbench",
       "craft time": "8 Hours",
@@ -6543,7 +6543,7 @@
     "value": 20.0,
     "space": 3.0,
     "data": {
-      "properties": "Equip Slot +1 (Handguns) A maximum of 4 Holsters can be worn at one time"
+      "properties": "Equip Slot +1 (Handguns), A maximum of 4 Holsters can be worn at one time"
     }
   },
   {
@@ -6553,7 +6553,7 @@
     "value": 20.0,
     "space": 3.0,
     "data": {
-      "properties": "Equip Slot +1 (Long Guns) A maximum of 4 Holsters can be worn at one time"
+      "properties": "Equip Slot +1 (Long Guns), A maximum of 4 Holsters can be worn at one time"
     }
   },
   {
@@ -6593,7 +6593,7 @@
     "value": 5.0,
     "space": null,
     "data": {
-      "properties": "Lockpicking Required to pick a lock. Consumed on a failed check."
+      "properties": "Lockpicking, Required to pick a lock. Consumed on a failed check."
     }
   },
   {
@@ -6731,7 +6731,7 @@
       "craft skill": "Repair 15",
       "craft time": "10m",
       "craft equipment": "Reloading Kit",
-      "craft components": "Lead, Gunpowder or Black Powder x4 , Cloth",
+      "craft components": "Lead, Gunpowder or Black Powder x4, Cloth",
       "amount crafted/disassembled": "3"
     }
   },
@@ -6776,7 +6776,7 @@
       "craft skill": "Repair 20",
       "craft time": "10m",
       "craft equipment": "Reloading Kit",
-      "craft components": "Lead, Gunpowder or Black Powder x4 , Cloth",
+      "craft components": "Lead, Gunpowder or Black Powder x4, Cloth",
       "amount crafted/disassembled": "2"
     }
   },
@@ -11527,7 +11527,7 @@
     "space": 5.0,
     "data": {
       "core stats": "Strength +1, Endurance +1",
-      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 5ft Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
+      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 1\" Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
       "installation requirements": "Repair 25, Science 25",
       "repair": "Scrap Metal, Scrap Electronics"
     }
@@ -11540,7 +11540,7 @@
     "space": 6.0,
     "data": {
       "core stats": "Strength +1, Endurance +1, Dexterity +1",
-      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d4n | AP: 3 | Range: 5ft Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
+      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d4n | AP: 3 | Range: 1\" Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
       "installation requirements": "Repair 25, Science 30",
       "repair": "Scrap Metal, Scrap Electronics, Nuts & Bolts"
     }
@@ -11553,7 +11553,7 @@
     "space": 6.0,
     "data": {
       "core stats": "Strength +2, Endurance +1",
-      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 5ft Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
+      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 1\" Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
       "installation requirements": "Repair 25, Science 30",
       "repair": "Scrap Metal, Scrap Electronics, Nuts & Bolts"
     }
@@ -11566,7 +11566,7 @@
     "space": 5.0,
     "data": {
       "core stats": "Strength +2, Endurance +1",
-      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 5ft Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
+      "properties": "Attack. Strike; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 1\" Small Hand Coupling. this arm can mount small weapons and basic manipulators.",
       "installation requirements": "Repair 35, Science 30",
       "repair": "Scrap Metal, Scrap Electronics, Scrap Polymer, Electrical Fuze, nuts & Bolts"
     }
@@ -11579,7 +11579,7 @@
     "space": 7.0,
     "data": {
       "core stats": "Strength +2, Endurance +1, Agility +1",
-      "properties": "Attack. Kick/Stomp; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 5ft Speed. 5ft/1ap Clunky. this pair of legs are incapable of running, and can only move at their standard movement speed. Steady. These legs are not slowed when moving through difficult terrain. Sturdy. These legs make the robot they are installed hard to topple over. They grant a 3d10 bonus to any check made to resist being knocked prone.",
+      "properties": "Attack. Kick/Stomp; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 1\" Speed. 1\"/1ap Clunky. this pair of legs are incapable of running, and can only move at their standard movement speed. Steady. These legs are not slowed when moving through difficult terrain. Sturdy. These legs make the robot they are installed hard to topple over. They grant a 3d10 bonus to any check made to resist being knocked prone.",
       "installation requirements": "Repair 25, Science 25",
       "repair": "Scrap Metal, Scrap Electronics"
     }
@@ -11592,7 +11592,7 @@
     "space": 10.0,
     "data": {
       "core stats": "Strength +1, Endurance +1, Agility +3",
-      "properties": "Attack. Burn; Skill: Unarmed | Dmg: 1d6e | AP: 3 | Range: 5ft Speed. 1\"ft/1ap Hover. Robots with this installed cannot jump or ride animals or motorcycles, but ignore difficult terrain.",
+      "properties": "Attack. Burn; Skill: Unarmed | Dmg: 1d6e | AP: 3 | Range: 1\" Speed. 1\"/1ap Hover. Robots with this installed cannot jump or ride animals or motorcycles, but ignore difficult terrain.",
       "installation requirements": "Repair 25, Science 25",
       "repair": "Scrap Metal, Scrap Electronics, Nuts & Bolts, Electrical Fuze"
     }
@@ -11605,7 +11605,7 @@
     "space": 8.0,
     "data": {
       "core stats": "Strength +2, Endurance +2, Agility +1",
-      "properties": "Attack. Run-Over; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 5ft (Can only be performed against prone targets or targets that are of tiny size or smaller, or swarms of creatures that are tiny or smaller.) Speed. 5ft/1ap Steady. These legs are not slowed when moving through difficult terrain. Sturdy. These legs make the robot they are installed hard to topple over. They grant a 3d10 bonus to any check made to resist being knocked prone. Treads. Robots with this installed cannot jump or ride animals or motorcycles.",
+      "properties": "Attack. Run-Over; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 1\" (Can only be performed against prone targets or targets that are of tiny size or smaller, or swarms of creatures that are tiny or smaller.) Speed. 1\"/1ap Steady. These legs are not slowed when moving through difficult terrain. Sturdy. These legs make the robot they are installed hard to topple over. They grant a 3d10 bonus to any check made to resist being knocked prone. Treads. Robots with this installed cannot jump or ride animals or motorcycles.",
       "installation requirements": "Repair 25, Science 30",
       "repair": "Scrap Metal, Scrap Electronics, Nuts & Bolts, Electrical Fuze"
     }
@@ -11618,7 +11618,7 @@
     "space": 6.0,
     "data": {
       "core stats": "Strength +2, Endurance +2, Agility +2",
-      "properties": "Attack. Kick/Stomp; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 5ft Speed. 5ft/1ap Sturdy. These legs make the robot they are installed hard to topple over. They grant a 3d10 bonus to any check made to resist being knocked prone.",
+      "properties": "Attack. Kick/Stomp; Skill: Unarmed | Dmg: 1d6n | AP: 3 | Range: 1\" Speed. 1\"/1ap Sturdy. These legs make the robot they are installed hard to topple over. They grant a 3d10 bonus to any check made to resist being knocked prone.",
       "installation requirements": "Repair 35, Science 30",
       "repair": "Scrap Metal, Scrap Electronics, Scrap Polymer, Electrical Fuze, nuts & Bolts"
     }
@@ -11644,7 +11644,7 @@
     "space": 4.0,
     "data": {
       "core stats": "-",
-      "properties": "Weapon. This hand is just a weapon, and cannot be used to grasp, wield or handle anything. Attack. Eviscerate; Skill: Unarmed | Dmg: 1d8n | AP: 3 | Def: 1d4b | Range: 5ft Powered (1d6). if you hit a character in combat with this weapon, the next attack you make against the same creature gains a 1d6 bonus to hit, as long as you don't use your weapon for anything else in between the attacks, and neither you or your target move in between attacks. This effect stacks.",
+      "properties": "Weapon. This hand is just a weapon, and cannot be used to grasp, wield or handle anything. Attack. Eviscerate; Skill: Unarmed | Dmg: 1d8n | AP: 3 | Def: 1d4b | Range: 1\" Powered (1d6). if you hit a character in combat with this weapon, the next attack you make against the same creature gains a 1d6 bonus to hit, as long as you don't use your weapon for anything else in between the attacks, and neither you or your target move in between attacks. This effect stacks.",
       "installation requirements": "Repair 20, Science 10",
       "repair": "Scrap Metal, Scrap Electronics, nuts & Bolts"
     }

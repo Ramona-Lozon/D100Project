@@ -2,7 +2,7 @@
   {
     "roll": "1-2",
     "name": "Acid Split",
-    "effects": "Acid Spit. can spit as a weapon, it costs 3ap and deals 1 damage with a range of 5ft, and your bites now deal 1d4 damage",
+    "effects": "Acid Spit. can spit as a weapon, it costs 3ap and deals 1 damage with a range of 1\", and your bites now deal 1d4 damage",
     "description": "In the unforgiving radioactive wastelands, there are those afflicted with a rare mutation known as \"Corrosive Saliva.\" These individuals possess an unsettling ability to produce saliva of extraordinary acidity, turning it into a potent weapon. They can project this acidic substance by spitting it at their adversaries, causing severe damage on contact.\n\nDespite the practicality of this mutation in combat, those with Corrosive Saliva often face deep-seated fear and hatred from other survivors. The wasteland is a harsh and unforgiving place, where mutations are both a source of awe and dread. Mutants with such abilities find themselves isolated and shunned by others, forced to navigate the treacherous terrain alone, as they are seen as a threat even to their fellow survivors.",
     "modifiers": null
   },
@@ -82,7 +82,7 @@
   {
     "roll": "19-20",
     "name": "Dog Legged",
-    "effects": "Digitigrade Legs. those with this mutation can run at triple their movement distance, instead of double. They gain +10ft to jump distance and height, but have a 1d10 penalty die when making Endurance Checks to resist Exhaustion from travel.",
+    "effects": "Digitigrade Legs. those with this mutation can run at triple their movement distance, instead of double. They gain +2\" to jump distance and height, but have a 1d10 penalty die when making Endurance Checks to resist Exhaustion from travel.",
     "description": "In the unforgiving world shaped by radiation, there is a peculiar genetic alteration that transforms the legs into digitigrade structures, reminiscent of the legs of a large canine or feline. With these digitigrade legs, they possess enhanced agility and speed, capable of traversing terrain with ease. Their ability to leap, run, and navigate treacherous landscapes is unmatched, making them skilled hunters and agile survivors. However, this mutation alters their posture and gait, requiring them to adapt to their newfound leg structure. Maintaining balance can be challenging, and prolonged standing or walking on two legs can be fatiguing. Yet, those with this mutation have harnessed their unique abilities, becoming formidable scavengers and explorers in the radioactive wilderness, embracing their transformed lower limbs as both a blessing and a curse.",
     "modifiers": null
   },
@@ -103,7 +103,7 @@
   {
     "roll": "25-26",
     "name": "Electrokinetic",
-    "effects": "Bio-Electricity Detection. Electrokinetics can detect and interpret electrical currents in their surroundings, making them excellent trackers and uncovering hidden electrical devices. With a successful Intelligence Check, Electrokinetics can become aware of any electronic devices or live wires within 30ft. Channel Electricity. if there is a source of electricity nearby, such as exposed live wires, lightning, or the discharge of an electricity based weapon, you can make an Intelligence Check as a bonus action to direct the electric current to a target within 30ft of yourself that you can see. Electric Resistance. If you or another character within 30ft that you can see takes Energy Damage from an electrical source, you can make an Intelligence Check as a bonus action to half any damage taken.",
+    "effects": "Bio-Electricity Detection. Electrokinetics can detect and interpret electrical currents in their surroundings, making them excellent trackers and uncovering hidden electrical devices. With a successful Intelligence Check, Electrokinetics can become aware of any electronic devices or live wires within 6\". Channel Electricity. if there is a source of electricity nearby, such as exposed live wires, lightning, or the discharge of an electricity based weapon, you can make an Intelligence Check as a bonus action to direct the electric current to a target within 6\" of yourself that you can see. Electric Resistance. If you or another character within 6\" that you can see takes Energy Damage from an electrical source, you can make an Intelligence Check as a bonus action to half any damage taken.",
     "description": "In the post-apocalyptic wasteland, some individuals exposed to high levels of radiation have undergone a rare and extraordinary mutation, turning them into Electrokinetics. These survivors harness the power of electricity within their bodies, granting them unique abilities.",
     "modifiers": null
   },
@@ -253,7 +253,7 @@
   {
     "roll": "57-58",
     "name": "Pyrokinetic",
-    "effects": "Spread Flame. As long as there is a source of fire and fuel for that fire  available, Pyrokinetics can make it spread at a rate of one 5ft space per turn by spending 6ap and focusing on the flame. Extinguish Flame. with a successful intelligence check, pyrokinetics can snuff out flame that they can see within 30ft, such as a campfire, a room full of candles, and Enflamed character, or an amount of fire that can fit within a 5ft space. Fire Resistance. If you or another character within 30ft that you can see takes Energy Damage from a fire based source, you can make an Intelligence Check as a bonus action to half any damage taken.",
+    "effects": "Spread Flame. As long as there is a source of fire and fuel for that fire  available, Pyrokinetics can make it spread at a rate of one 1\" space per turn by spending 6ap and focusing on the flame. Extinguish Flame. with a successful intelligence check, pyrokinetics can snuff out flame that they can see within 6\", such as a campfire, a room full of candles, and Enflamed character, or an amount of fire that can fit within a 1\" space. Fire Resistance. If you or another character within 6\" that you can see takes Energy Damage from a fire based source, you can make an Intelligence Check as a bonus action to half any damage taken.",
     "description": "In the aftermath of a catastrophic nuclear event, some individuals have developed a rare and perilous mutation known as Pyrokinesis. This extraordinary ability grants them control over fire and heat, allowing them to manipulate flames with their thoughts.",
     "modifiers": null
   },
@@ -274,7 +274,7 @@
   {
     "roll": "63-64",
     "name": "Rad Walker",
-    "effects": "Rad Walker. when you are irradiated you have an aura of radiation. the aura is 10ft in diameter centered on you, for every 100 rads you’ve taken you deal 1 point of radiation damage per turn.",
+    "effects": "Rad Walker. when you are irradiated you have an aura of radiation. the aura is 2\" in diameter centered on you, for every 100 rads you’ve taken you deal 1 point of radiation damage per turn.",
     "description": "Those afflicted with this condition have developed an unusual adaptation to their exposure to radiation. When irradiated, their bodies emit low levels of radiation as a form of self-purification, helping to reduce the harmful effects of radiation poisoning. However, the unfortunate consequence of this unique mutation is the intense fear and prejudice it elicits from other survivors. These individuals, derogatorily labeled \"Rad Walkers,\" often face distrust and hatred from those who fear their radiating presence. Many Rad Walkers are forced to live as outcasts, ostracized from communities that fear their unintentional emissions.",
     "modifiers": null
   },
@@ -295,8 +295,8 @@
   {
     "roll": "69-70",
     "name": "Sensitive Hearing",
-    "effects": "Sensitive Ears. if a loud weapon such as a gun is fired within 10ft of you, you must succeed on an Endurance Check or become deafened for 1d4 rounds Sharp Senses. when blinded or unable to see you only have a 2d10 penalty when attacking, and you have 3d10 bonus on perception checks that rely on hearing",
-    "description": "In the radiation-soaked wasteland, some survivors have undergone a unique Mutation that grants them an extraordinary gift of acute hearing, allowing them to pick up even the faintest of sounds. Their perception in situations where hearing is unparalleled, such as detecting distant footsteps or deciphering whispered conversations. However, this newfound sensitivity comes at a price. When exposed to loud, concussive noises, like gunfire or explosions within a 10-foot radius, their ears become overwhelmed, causing temporary deafness and disorientation.",
+    "effects": "Sensitive Ears. if a loud weapon such as a gun is fired within 2\" of you, you must succeed on an Endurance Check or become deafened for 1d4 rounds Sharp Senses. when blinded or unable to see you only have a 2d10 penalty when attacking, and you have 3d10 bonus on perception checks that rely on hearing",
+    "description": "In the radiation-soaked wasteland, some survivors have undergone a unique Mutation that grants them an extraordinary gift of acute hearing, allowing them to pick up even the faintest of sounds. Their perception in situations where hearing is unparalleled, such as detecting distant footsteps or deciphering whispered conversations. However, this newfound sensitivity comes at a price. When exposed to loud, concussive noises, like gunfire or explosions within a 2\" radius, their ears become overwhelmed, causing temporary deafness and disorientation.",
     "modifiers": null
   },
   {
@@ -337,14 +337,14 @@
   {
     "roll": "77-78",
     "name": "Telekinetic",
-    "effects": "Object Manipulation. Telekinetics can precisely control objects within 60ft, disarming traps, unlocking doors, etc. they must pass an Intelligence Check and spend 6ap. Objects weighing up to 5 pounds can be moved up to 30 feet, if they are being held by another character, that character can make a contested Strength Check to resist this effect. Kinetic Shielding. Telekinetics can slow or deflect incoming physical attacks that they can see. If an attack deals normal damage, Telekinetics can make an Intelligence Check as a reaction to half the damage.",
+    "effects": "Object Manipulation. Telekinetics can precisely control objects within 12\", disarming traps, unlocking doors, etc. they must pass an Intelligence Check and spend 6ap. Objects weighing up to 5 pounds can be moved up to 6\", if they are being held by another character, that character can make a contested Strength Check to resist this effect. Kinetic Shielding. Telekinetics can slow or deflect incoming physical attacks that they can see. If an attack deals normal damage, Telekinetics can make an Intelligence Check as a reaction to half the damage.",
     "description": "Radiation-Induced Telekinesis is a rare and mysterious mutation that has manifested in some individuals exposed to high levels of radiation. Those afflicted with this mutation develop the ability to manipulate objects and exert force using only the power of their minds.",
     "modifiers": null
   },
   {
     "roll": "79-80",
     "name": "Telepathy",
-    "effects": "Telepathic. you can communicate Telepathically with other creatures within 60ft that you can see, and with a successful intelligence check you can attempt to read the thoughts of an individual, but if you fail they become aware of you presence and you draw their attention.",
+    "effects": "Telepathic. you can communicate Telepathically with other creatures within 12\" that you can see, and with a successful intelligence check you can attempt to read the thoughts of an individual, but if you fail they become aware of you presence and you draw their attention.",
     "description": "In the post-apocalyptic world, a rare and enigmatic mutation known as \"Psionic Gift\" grants certain individuals extraordinary telepathic abilities. Some of these gifted individuals possess the power to create illusions, manipulate minds, and even alter or erase memories. While these abilities can be wielded for both good and ill, those who possess them often choose to hide their unique powers, fearing prejudice and persecution from non-mutant survivors. The telepaths of the wasteland live in the shadows, concealing their remarkable talents to avoid drawing unwanted attention. They yearn for acceptance and understanding, longing for a world where their gifts are seen as a valuable asset rather than a source of fear. .",
     "modifiers": null
   },

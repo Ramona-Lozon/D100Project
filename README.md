@@ -40,9 +40,15 @@ only one person (the game master) needs to set up this project on their machine,
 
 - Find your computer's local IP address: run `ipconfig` and look for **IPv4 Address** (e.g. `192.168.1.25`).
 - Set your Wi-Fi network to **Private** in Windows settings.
-- Allow port 8000 through the Windows firewall (run once, in an administrator terminal):
-  `netsh advfirewall firewall add rule name="D100 Terminal" dir=in action=allow protocol=TCP localport=8000 profile=private`
+- Allow ports 8000 (the app) and 5173 (the dev server) through the Windows firewall. Run once, in an
+  administrator terminal:
+  `netsh advfirewall firewall add rule name="D100 Terminal" dir=in action=allow protocol=TCP localport=8000,5173 profile=private`
+- In `.env`, set:
+  - `SERVER_HOST=0.0.0.0` so the app accepts connections from other devices
+  - `VITE_LAN_HOST=192.168.1.25` (your IP) so phones can load the page's scripts in dev mode
+- Start it with `composer run dev`, or with `npm run build` then `php artisan serve` if you don't need live reload.
 - Players open **http://YOUR-IP:8000** on their phone or laptop and register an account.
+- If your IP changes (new network, router restart), update `VITE_LAN_HOST` and restart `composer run dev`.
 
 ## Updating after code changes
 
@@ -54,6 +60,11 @@ only one person (the game master) needs to set up this project on their machine,
 ## Troubleshooting
 
 - **White page:** delete the file `public/hot` (`rm public/hot`), then run `npm run build` again.
+- **Phone shows a blank page with just "D100 Terminal":** the page loaded but its scripts didn't. Either
+  set `VITE_LAN_HOST` and open port 5173 (see above), or stop `composer run dev`, `rm public/hot` and
+  `npm run build`.
+- **"Found another Vite dev process":** an old dev server is still running. Run
+  `taskkill //PID <the PID in the message> //F` in Git Bash, then start again.
 - **"Specified key was too long" when migrating:** make sure `config/database.php` has
   `'engine' => env('DB_ENGINE', 'InnoDB')`, then run `php artisan migrate:fresh --seed`
   (this wipes the database).

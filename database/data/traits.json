@@ -40,7 +40,7 @@
   {
     "name": "Jinxed",
     "requirements": null,
-    "description": "- You cannot critically succeed on attack rolls - creatures targeting you with attacks cannot critically succeed - allies within 30ft of you cannot critically succeed.",
+    "description": "- You cannot critically succeed on attack rolls - creatures targeting you with attacks cannot critically succeed - allies within 6\" of you cannot critically succeed.",
     "modifiers": null
   },
   {
@@ -52,7 +52,7 @@
   {
     "name": "Loose Cannon",
     "requirements": null,
-    "description": "- Throwing a weapon or object costs 1 less Action Points, to a minimum of 1 - the effective range on all throwables is reduced by 10 feet",
+    "description": "- Throwing a weapon or object costs 1 less Action Points, to a minimum of 1 - the effective range on all throwables is reduced by 2\"",
     "modifiers": null
   },
   {

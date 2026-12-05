@@ -29,6 +29,8 @@ class CharacterBuilder
         'long rifle' => 'Long Guns',
         'big gun' => 'Big Guns',
         'lockpicking' => 'Lockpick',
+        'pursuasion' => 'Persuasion',
+        'slight of hand' => 'Sleight of Hand',
     ];
 
     public function __construct(private StartingItems $startingItems, private ItemTransferService $items) {}

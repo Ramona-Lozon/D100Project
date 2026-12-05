@@ -6,6 +6,7 @@ use App\Game\CharacterSheet;
 use App\Game\Conditions;
 use App\Game\Vdsg;
 use App\Models\Character;
+use App\Models\Encounter;
 use App\Models\GameTrait;
 use App\Models\ItemTransfer;
 use App\Models\Mutation;
@@ -23,7 +24,9 @@ class CharacterController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $query = Character::with('user', 'origin')->orderBy('name');
+        // only player-style characters made with "+ New character"; NPCs, pets, mounts and vehicles live
+        // on the party page and in the encounter builder
+        $query = Character::with('user', 'origin')->playerCharacters()->orderBy('name');
         if (! $user->isGm()) {
             $query->where('user_id', $user->id);
         }
@@ -117,6 +120,8 @@ class CharacterController extends Controller
             'base_abilities' => ['sometimes', 'array'],
             'base_abilities.*' => ['integer', 'min:0', 'max:14'],
             'active' => ['sometimes', 'boolean'],
+            'cr' => ['sometimes', 'nullable', 'string', 'max:20'],
+            'xp_value' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:1000000'],
             'hit_locations' => ['sometimes', 'nullable', 'array', 'max:12'],
             'hit_locations.*.key' => ['required', 'string', 'max:40'],
             'hit_locations.*.label' => ['required', 'string', 'max:40'],
@@ -158,8 +163,30 @@ class CharacterController extends Controller
     {
         Gate::authorize('delete', $character);
         $name = $character->name;
+        $back = $this->afterDelete($character);
         $character->delete();
 
-        return redirect()->route('characters.index')->with('success', "{$name} was deleted.");
+        return redirect($back)->with('success', "{$name} was deleted.");
+    }
+
+    /**
+     * Where to go once a character is gone: the encounter an NPC was made for (or a draft it's part of),
+     * the party page for a pet, mount or vehicle, otherwise the characters list.
+     */
+    private function afterDelete(Character $character): string
+    {
+        $encounters = Encounter::whereHas('combatants', fn ($q) => $q->where('character_id', $character->id))->get();
+        $madeFor = $character->npc_data['made_for_encounter'] ?? null;
+        $encounter = $encounters->firstWhere('id', $madeFor)
+            ?? $encounters->firstWhere('status', Encounter::DRAFT)
+            ?? $encounters->first();
+        if ($encounter) {
+            return $encounter->isDraft() ? route('builder.show', $encounter) : route('encounters.show', $encounter);
+        }
+        if ($character->kind !== 'character' && $character->party_id) {
+            return route('parties.show', $character->party_id);
+        }
+
+        return route('characters.index');
     }
 }

@@ -44,6 +44,8 @@ const setHp = (loc, value) => {
     hp[loc.key] = Math.max(0, Math.min(loc.max, value));
     patch({ hp_current: hp });
 };
+const growthCheck = (cause) => router.post(`/characters/${c.value.id}/growth-check`, { cause }, { preserveScroll: true });
+const stressCheck = () => router.post(`/characters/${c.value.id}/stress-check`, {}, { preserveScroll: true });
 const rest = () => router.post(`/characters/${c.value.id}/rest`, {}, { preserveScroll: true });
 const adjusting = ref(false);
 const addingEffect = ref(false);
@@ -66,7 +68,7 @@ const saveAbilities = () => {
 
 // ---------- checks ----------
 const check = ref(null);
-const rollSkill = (s) => (check.value = { label: `${s.name} check`, target: s.total, characterId: c.value.id, skill: s.name });
+const rollSkill = (s) => (check.value = { label: `${s.name} check`, target: s.total, characterId: c.value.id, skill: s.name, always: s.dice });
 const rollAbility = (a) => (check.value = { label: `${a.name} check`, target: a.check, characterId: c.value.id, ability: a.key });
 const rollKnowledge = (k) => (check.value = { label: `${k.name} knowledge`, target: k.total, characterId: c.value.id });
 const setRank = (skill, rank) => patch({ skill_ranks: { ...c.value.skill_ranks, [skill]: Number(rank) } });
@@ -101,6 +103,7 @@ const items = computed(() => {
     const q = itemFilter.value.toLowerCase();
     return c.value.items.filter((i) => !q || i.name.toLowerCase().includes(q) || (i.category || '').toLowerCase().includes(q));
 });
+const removeAttack = (w) => confirm(`Remove the ${w.name} attack?`) && router.delete(`/character-items/${w.id}`, { preserveScroll: true });
 const worn = computed(() => c.value.items.filter((i) => i.equipped && !i.is_weapon && i.equippable));
 const transfer = (t, action) => router.post(`/transfers/${t.id}/${action}`, {}, { preserveScroll: true });
 
@@ -121,12 +124,16 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
     <LastRoll />
 
     <!-- header -->
+    <div v-if="isGm && c.builder?.length" class="mb-3 flex flex-wrap gap-3">
+        <Link v-for="b in c.builder" :key="b.id" :href="`/encounter-builder/${b.id}`" class="font-mono text-[11px] tracking-[0.2em] text-vault-500 uppercase hover:text-pip-300">
+            ← Encounter builder: {{ b.name }}
+        </Link>
+    </div>
     <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="font-mono text-2xl font-semibold text-vault-200">{{ c.name }}</h1>
             <p class="text-sm text-vault-400">
-                {{ [c.subtype, c.phenotype].filter(Boolean).join(' ') }} · {{ c.origin }}
-                <span v-if="c.concept"> · {{ c.concept }}</span>
+                {{ [[c.subtype, c.phenotype].filter(Boolean).join(' '), c.origin, c.concept].filter(Boolean).join(' · ') }}
             </p>
             <p class="text-xs text-vault-500">
                 <span v-if="c.kind !== 'character'" class="chip mr-1 text-[10px]">{{ c.kind_label }}</span>
@@ -158,6 +165,16 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
             <div class="label">Action points</div>
             <div class="py-1.5 font-mono text-lg text-pip-300">{{ c.ap_max }}</div>
         </div>
+        <template v-if="isGm && (c.kind !== 'character' || c.cr || c.xp_value)">
+            <div>
+                <label class="label" for="cr">Challenge rating</label>
+                <input id="cr" :value="c.cr" class="input font-mono" @change="patch({ cr: $event.target.value || null })" />
+            </div>
+            <div>
+                <label class="label" for="xp_value">XP value <Tip title="XP value" text="XP the party earns for defeating this character. Totalled per team in the encounter builder." /></label>
+                <input id="xp_value" :value="c.xp_value" type="number" min="0" class="input font-mono" @change="patch({ xp_value: $event.target.value === '' ? null : Number($event.target.value) })" />
+            </div>
+        </template>
     </div>
 
     <section v-if="c.effects.length || canEdit" class="panel mb-6 flex flex-wrap items-center gap-3 p-3">
@@ -212,6 +229,7 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                             </span>
                         </div>
                         <HpBar :current="loc.current" :max="loc.max" />
+                        <div v-if="loc.soak" class="mt-1 text-[11px] text-vault-400">Natural armour · soak {{ loc.soak }}</div>
                         <div v-if="loc.armour" class="mt-1 flex items-center justify-between text-[11px] text-vault-400">
                             <span>
                                 {{ loc.armour.name }} · soak {{ loc.armour.soak }}
@@ -237,8 +255,16 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                 </div>
                 <ul v-if="c.weapons.length" class="space-y-1">
                     <li v-for="w in c.weapons" :key="w.id" class="flex items-center justify-between gap-2">
-                        <span class="text-vault-200">⚔ {{ w.name }}<ItemTip :item="w" /></span>
-                        <span class="font-mono text-xs text-vault-400">{{ w.skill }} · {{ w.damage_text || w.damage }}</span>
+                        <span class="text-vault-200">
+                            ⚔ {{ w.name }}<span v-if="w.quantity > 1"> ×{{ w.quantity }}</span><ItemTip :item="w" />
+                            <span v-if="w.natural" class="ml-1 text-[10px] tracking-wider text-vault-500 uppercase">natural</span>
+                        </span>
+                        <span class="flex items-center gap-2 font-mono text-xs text-vault-400">
+                            {{ w.skill }} · {{ w.damage_text || w.damage }}
+                            <button v-if="w.natural && canEdit" class="hover:text-danger" :aria-label="`Remove ${w.name}`" title="Remove this attack" @click="removeAttack(w)">
+                                ×
+                            </button>
+                        </span>
                     </li>
                 </ul>
                 <p v-else class="text-xs text-vault-500">No weapons equipped. Tick “Equipped” on a weapon in the inventory.</p>
@@ -254,6 +280,17 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                 </div>
             </section>
 
+            <section v-if="c.npc_data && (c.npc_data.movement || c.npc_data.defense || c.npc_data.size)" class="panel space-y-2 p-4 text-sm">
+                <h2 class="panel-title">Stat block<span v-if="c.npc_data.source" class="normal-case"> · {{ c.npc_data.source }}</span></h2>
+                <div v-for="f in [{ k: 'size', l: 'Size' }, { k: 'movement', l: 'Movement' }, { k: 'defense', l: 'Defense dice' }]" :key="f.k">
+                    <template v-if="c.npc_data[f.k]">
+                        <div class="label">{{ f.l }}</div>
+                        <p class="font-mono text-xs whitespace-pre-line text-vault-300">{{ c.npc_data[f.k] }}</p>
+                    </template>
+                </div>
+                <p class="text-[11px] text-vault-500">Traits, attacks and loot are in the Notes tab.</p>
+            </section>
+
             <section v-if="c.phenotype_detail" class="panel space-y-3 p-4 text-sm">
                 <h2 class="panel-title">Phenotype</h2>
                 <div class="font-mono text-xs text-vault-400">
@@ -266,9 +303,36 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                     <p class="mt-1 text-xs text-vault-400">{{ f.description }}</p>
                 </details>
                 <details v-if="c.subtype_detail" open>
-                    <summary class="cursor-pointer text-vault-200">{{ c.subtype_detail.name }}</summary>
+                    <summary class="cursor-pointer text-vault-200">{{ c.phenotype_detail.key === 'super_mutant' ? 'Feature' : 'Subtype' }}: {{ c.subtype_detail.name }}</summary>
                     <p class="mt-1 text-xs text-vault-400">{{ c.subtype_detail.description }}</p>
                 </details>
+
+                <!-- super mutant: Continued Growth -->
+                <div v-if="c.growth.behemoth" class="border border-danger/60 p-3 text-xs text-danger">Behemoth. This character is now controlled by the Overseer.</div>
+                <div v-else-if="c.growth.active" class="space-y-2 border border-vault-700 p-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-vault-300">
+                            Growth: <b class="font-mono text-pip-300">+{{ c.growth.amount }}</b>
+                            <Tip title="Continued Growth" :text="`Each failed check: +1 Strength and +1 Endurance (maximums too), -1 Intelligence. At Intelligence 1 you become a Behemoth. A check is due for every ${c.growth.per} rads absorbed, and whenever you're exposed to FEV.`" />
+                        </span>
+                        <span v-if="c.growth.due" class="chip border-amber-glow/70 text-amber-glow">{{ c.growth.due }} check{{ c.growth.due > 1 ? 's' : '' }} due</span>
+                    </div>
+                    <div v-if="canEdit" class="flex flex-wrap gap-1.5">
+                        <button class="btn-ghost px-2 py-0.5 text-xs" :class="c.growth.due ? 'border-amber-glow! text-amber-glow!' : ''" :disabled="!c.growth.due" @click="growthCheck('rads')">
+                            Check: {{ c.growth.per }} rads
+                        </button>
+                        <button class="btn-ghost px-2 py-0.5 text-xs" @click="growthCheck('fev')">Check: FEV exposure</button>
+                    </div>
+                </div>
+
+                <!-- super mutant: Nightkin -->
+                <div v-if="c.subtype_detail?.stress_check && canEdit" class="flex items-center justify-between gap-2 border border-vault-700 p-3 text-xs">
+                    <span class="text-vault-300">
+                        Under stress?
+                        <Tip title="Nightkin stress" text="When you take damage, see an ally drop, or something else stressful happens, make a Willpower check. If you fail, the Overseer feeds you a hallucination or a voice that turns on you." />
+                    </span>
+                    <button class="btn-ghost px-2 py-0.5 text-xs" @click="stressCheck">Willpower check</button>
+                </div>
             </section>
         </div>
 
@@ -312,6 +376,12 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                                         {{ s.name }}
                                         <span v-if="s.tag" class="ml-1 font-mono text-[10px] text-pip-500">TAG</span>
                                         <span v-if="s.bonus" class="ml-1 font-mono text-[10px] text-amber-glow">+{{ s.bonus }}</span>
+                                        <span v-if="s.dice" class="ml-1 font-mono text-[10px]" :class="s.dice > 0 ? 'text-pip-400' : 'text-danger'">
+                                            {{ s.dice > 0 ? '+' : '−' }}1d{{ Math.abs(s.dice) }}<Tip
+                                                :title="s.name"
+                                                :text="`${s.dice > 0 ? 'Bonus' : 'Penalty'} die 1d${Math.abs(s.dice)} on every ${s.name} check, from your phenotype or feature. It's added automatically when you roll.`"
+                                            />
+                                        </span>
                                     </td>
                                     <td class="text-center font-mono text-xs text-vault-400">{{ s.base }} <span class="text-vault-600">({{ s.abilities.join('+') }})</span></td>
                                     <td class="text-center">

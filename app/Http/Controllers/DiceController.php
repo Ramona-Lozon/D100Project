@@ -98,7 +98,13 @@ class DiceController extends Controller
         } else {
             [$target, $label] = $this->target($character, $data);
             $luck = $character ? (int) ($character->abilities['L'] ?? 5) : (int) ($data['luck'] ?? 5);
-            $result = $dice->check($target, $luck, $data['bonus'] ?? [], $data['penalty'] ?? []);
+            $bonus = $data['bonus'] ?? [];
+            $penalty = $data['penalty'] ?? [];
+            // dice that always apply to this skill (e.g. Oversized: 1d10 penalty to Stealth; Nightkin: 1d10 bonus)
+            if ($character && ! empty($data['skill']) && ($die = Vdsg::skillDice($character)[$data['skill']] ?? 0)) {
+                $die > 0 ? $bonus[] = $die : $penalty[] = -$die;
+            }
+            $result = $dice->check($target, $luck, $bonus, $penalty);
             $roll = DiceRoll::create([
                 'user_id' => $user->id,
                 'character_id' => $character?->id,

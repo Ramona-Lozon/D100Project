@@ -53,7 +53,7 @@ class Equipment
 
     public static function properties(CharacterItem $ci): string
     {
-        return (string) ($ci->item?->data['properties'] ?? '');
+        return (string) ($ci->stats()['properties'] ?? '');
     }
 
     /**
@@ -106,7 +106,8 @@ class Equipment
         }
 
         $byType = [];
-        foreach ($items->filter(fn ($i) => $i->equipped && self::isWeapon($i)) as $w) {
+        // natural weapons (claws, bites, built-in guns) don't take a slot
+        foreach ($items->filter(fn ($i) => $i->equipped && self::isWeapon($i) && ! $i->isNatural()) as $w) {
             $t = self::weaponType($w) ?? 'Other';
             $byType[$t] = ($byType[$t] ?? 0) + $w->quantity;
         }
@@ -152,7 +153,7 @@ class Equipment
             if (! $ci->equipped || $ci->category !== 'Apparel' || $ci->item?->section === 'Shield') {
                 continue;
             }
-            $parsed = self::parseSoak($ci->item?->data[$column] ?? null);
+            $parsed = self::parseSoak($ci->stats()[$column] ?? null);
             if (! $parsed) {
                 continue;
             }
@@ -177,8 +178,14 @@ class Equipment
         if ($agi) {
             $options[] = ['label' => "Agility ($agi)", 'die' => $agi];
         }
+        // NPC stat blocks give their combined defense dice on the first line, e.g. "1d6+2d4" or "1d12 bonus"
+        $statBlock = strtok((string) ($character->npc_data['defense'] ?? ''), "\n");
+        if ($statBlock && preg_match('/^\s*(\d*d\d+(?:\s*\+\s*\d*d\d+)*)/i', $statBlock, $m)) {
+            $die = strtolower(preg_replace('/\s+/', '', $m[1]));
+            $options[] = ['label' => "Defense dice ({$die})", 'die' => $die];
+        }
         foreach ($character->items()->with('item')->where('equipped', true)->where('category', 'Apparel')->get() as $ci) {
-            $die = $ci->item?->data['armour dice'] ?? null;
+            $die = $ci->stats()['armour dice'] ?? null;
             if ($die && preg_match('/^\d*d\d+$/i', trim($die))) {
                 $options[] = ['label' => "{$ci->name} ({$die})", 'die' => strtolower(trim($die))];
             }
@@ -190,7 +197,14 @@ class Equipment
 
     public static function average(string $dice): float
     {
-        return preg_match('/^(\d*)d(\d+)$/i', $dice, $m) ? (($m[1] === '' ? 1 : (int) $m[1]) * ((int) $m[2] + 1) / 2) : 0;
+        $total = 0;
+        foreach (explode('+', $dice) as $part) {
+            if (preg_match('/^(\d*)d(\d+)$/i', trim($part), $m)) {
+                $total += ($m[1] === '' ? 1 : (int) $m[1]) * ((int) $m[2] + 1) / 2;
+            }
+        }
+
+        return $total;
     }
 
     /** "2d10" → [10, 10] for Dice::check bonus/penalty lists. */

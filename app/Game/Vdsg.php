@@ -153,6 +153,10 @@ class Vdsg
         foreach (Mutation::whereIn('id', $character->mutations ?? [])->get() as $m) {
             $sets[] = $m->modifiers;
         }
+        // Continued Growth: each failed Willpower check gave +1 S, +1 E (maximums too) and -1 I
+        if ($g = (int) ($character->growth ?? 0)) {
+            $sets[] = ['mods' => ['S' => $g, 'E' => $g, 'I' => -$g], 'max' => ['S' => $g, 'E' => $g]];
+        }
 
         return $sets;
     }
@@ -186,9 +190,34 @@ class Vdsg
 
     public static function hpMaxPerLocation(Character $character): int
     {
-        $mult = (int) ($character->phenotypeData()['hp_multiplier'] ?? 2);
+        $phenotype = $character->phenotypeData();
+        $mult = (int) ($phenotype['hp_multiplier'] ?? 2);
+        // e.g. super mutants: double Endurance plus the Endurance ability bonus
+        $abilityBonus = 0;
+        foreach ($phenotype['modifiers']['hp_ability_bonus'] ?? [] as $a) {
+            $abilityBonus += self::abilityBonus((int) ($character->abilities[$a] ?? 1));
+        }
 
-        return max(1, ($character->abilities['E'] ?? 1) * $mult + (int) $character->hp_modifier);
+        return max(1, ($character->abilities['E'] ?? 1) * $mult + $abilityBonus + (int) $character->hp_modifier);
+    }
+
+    /**
+     * Bonus or penalty dice that always apply to a skill, from the phenotype, its feature/subtype,
+     * traits and mutations. Positive = bonus die size, negative = penalty die size.
+     * Later sets replace earlier ones for the same skill (Nightkin replaces the Oversized Stealth penalty).
+     *
+     * @return array<string, int>
+     */
+    public static function skillDice(Character $character): array
+    {
+        $dice = [];
+        foreach (self::modifierSets($character) as $set) {
+            foreach ($set['skill_dice'] ?? [] as $skill => $die) {
+                $dice[$skill] = (int) $die;
+            }
+        }
+
+        return array_filter($dice);
     }
 
     /** @return array<int, array{name:string, category:string, abilities:array, base:int, tag:bool, rank:int, bonus:int, total:int}> */
@@ -198,6 +227,7 @@ class Vdsg
         $tags = $character->allTagSkills();
         $ranks = $character->skill_ranks ?? [];
         $bonuses = array_merge($character->subtypeData()['skill_bonus'] ?? [], $character->skill_bonus ?? []);
+        $skillDice = self::skillDice($character);
         $rows = [];
         foreach (Skill::orderBy('category')->orderBy('name')->get() as $skill) {
             $base = array_sum(array_map(fn ($a) => (int) ($ab[$a] ?? 0), $skill->abilities));
@@ -212,6 +242,7 @@ class Vdsg
                 'tag' => $tag,
                 'rank' => $rank,
                 'bonus' => $bonus,
+                'dice' => $skillDice[$skill->name] ?? 0, // +10 = 1d10 bonus die, -10 = 1d10 penalty die
                 'total' => $base + ($tag ? self::TAG_BONUS : 0) + (self::RANK_BONUS[$rank] ?? 0) + $bonus,
             ];
         }

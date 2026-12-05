@@ -59,6 +59,9 @@ class CharacterItemController extends Controller
             'condition' => ['sometimes', 'nullable', 'array'],
             'condition.*' => ['integer', 'min:0', 'max:9999'],
         ]);
+        if ($characterItem->isNatural() && ($data['equipped'] ?? true) === false) {
+            throw ValidationException::withMessages(['equipped' => "{$characterItem->name} is part of {$characterItem->character->name}; it can't be unequipped. Delete it to remove the attack."]);
+        }
         $characterItem->fill($data);
         if ($characterItem->isDirty(['equipped', 'quantity'])) {
             $this->checkSlots($characterItem);
@@ -75,6 +78,10 @@ class CharacterItemController extends Controller
     private function checkSlots(CharacterItem $changed): void
     {
         $character = $changed->character;
+        // NPCs carry what their stat block says; slot limits are for player characters and their companions
+        if ($character->kind === 'npc') {
+            return;
+        }
         $items = $character->items()->with('item')->get()->map(fn ($i) => $i->id === $changed->id ? $changed->setRelation('item', $changed->item) : $i);
         $holsters = $items->filter(fn ($i) => $i->equipped && Equipment::isHolster($i))->sum('quantity');
         if ($holsters > Equipment::MAX_HOLSTERS) {

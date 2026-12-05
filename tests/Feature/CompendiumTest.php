@@ -25,4 +25,21 @@ class CompendiumTest extends GameTestCase
         $this->actingAs($player)->get('/compendium')->assertOk()
             ->assertInertia(fn ($p) => $p->where('tabs', fn ($t) => ! collect($t)->contains('npcs')));
     }
+
+    public function test_items_can_be_sorted_by_name_value_and_space(): void
+    {
+        $user = $this->player();
+        foreach (['value', 'space'] as $field) {
+            $asc = \App\Models\Item::whereNotNull($field)->min($field);
+            $desc = \App\Models\Item::max($field);
+            $this->actingAs($user)->get("/compendium?tab=items&sort={$field}")->assertOk()
+                ->assertInertia(fn ($p) => $p->where('sort', $field)->where('results.data.0.'.$field, fn ($v) => (float) $v === (float) $asc));
+            $this->actingAs($user)->get("/compendium?tab=items&sort={$field}&dir=desc")
+                ->assertInertia(fn ($p) => $p->where('dir', 'desc')->where('results.data.0.'.$field, fn ($v) => (float) $v === (float) $desc));
+        }
+        $first = \App\Models\Item::orderBy('name')->value('name');
+        $this->actingAs($user)->get('/compendium?tab=items&sort=name')->assertInertia(fn ($p) => $p->where('results.data.0.name', $first));
+        // anything else falls back to the category order
+        $this->actingAs($user)->get('/compendium?tab=items&sort=nonsense')->assertInertia(fn ($p) => $p->where('sort', 'category'));
+    }
 }

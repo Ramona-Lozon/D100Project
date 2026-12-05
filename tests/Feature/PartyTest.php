@@ -110,4 +110,20 @@ class PartyTest extends GameTestCase
         // five holsters is one too many
         $this->actingAs($player)->patch('/character-items/'.$row($holster)->id, ['quantity' => 5])->assertSessionHasErrors('equipped');
     }
+
+    public function test_overseer_can_add_a_members_character_but_players_cannot_add_others(): void
+    {
+        [$gm, $player, $party] = $this->partyWithPlayer();
+        $second = $this->makeCharacter($player, ['name' => 'Second']);
+        $this->actingAs($gm)->get("/parties/{$party->id}")
+            ->assertInertia(fn ($p) => $p->where('looseCharacters', fn ($c) => collect($c)->pluck('name')->contains('Second')));
+        $this->actingAs($gm)->post("/parties/{$party->id}/characters", ['character_id' => $second->id])->assertSessionHasNoErrors();
+        $this->assertSame($party->id, $second->fresh()->party_id);
+
+        // another player can't pull someone else's character in
+        $other = $this->player();
+        $party->users()->attach($other->id, ['status' => 'joined']);
+        $third = $this->makeCharacter($player, ['name' => 'Third']);
+        $this->actingAs($other)->post("/parties/{$party->id}/characters", ['character_id' => $third->id])->assertForbidden();
+    }
 }
