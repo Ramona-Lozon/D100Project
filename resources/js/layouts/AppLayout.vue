@@ -55,7 +55,7 @@ const logout = () => router.post('/logout');
                     </Link>
                 </nav>
                 <div class="ml-auto hidden items-center gap-3 md:flex">
-                    <span class="text-sm text-vault-300">{{ user?.name }}</span>
+                    <Link href="/account/security" class="text-sm text-vault-300 hover:text-pip-300" title="Account security">{{ user?.name }}</Link>
                     <span class="chip" :class="user?.is_gm ? 'border-amber-glow/60 text-amber-glow' : ''">{{ user?.is_gm ? 'Overseer' : 'Player' }}</span>
                     <button class="btn-ghost px-2 font-mono text-xs" :aria-pressed="crtOn" title="CRT screen effect" @click="toggleCrt">CRT {{ crtOn ? 'on' : 'off' }}</button>
                     <button class="btn-ghost" @click="logout">Log out</button>
@@ -67,6 +67,7 @@ const logout = () => router.post('/logout');
                     {{ l.label }} <span v-if="l.badge" class="text-amber-glow">({{ l.badge }})</span>
                 </Link>
                 <button class="btn-ghost mt-2 w-full" :aria-pressed="crtOn" @click="toggleCrt">CRT effect: {{ crtOn ? 'on' : 'off' }}</button>
+                <Link href="/account/security" class="block py-2 text-vault-200" @click="open = false">Account security</Link>
                 <button class="btn-ghost mt-2 w-full" @click="logout">Log out</button>
             </div>
         </header>

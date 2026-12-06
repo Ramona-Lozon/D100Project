@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Game\CharacterSheet;
+use App\Models\Invite;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -19,6 +20,17 @@ class PlayerController extends Controller
                 'email' => $u->email,
                 'role' => $u->role,
                 'characters' => $u->characters->map(fn ($c) => CharacterSheet::summary($c)),
+                'two_factor' => $u->hasTwoFactor(),
+            ]),
+            'invites' => Invite::with('user:id,name', 'creator:id,name')->latest()->limit(50)->get()->map(fn (Invite $i) => [
+                'id' => $i->id,
+                'note' => $i->note,
+                'email' => $i->email,
+                'status' => $i->status(),
+                'created' => $i->created_at->toDateString(),
+                'expires' => $i->expires_at->toDateString(),
+                'used_by' => $i->user?->name,
+                'by' => $i->creator?->name,
             ]),
         ]);
     }

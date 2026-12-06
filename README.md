@@ -33,8 +33,11 @@ only one person (the game master) needs to set up this project on their machine,
 
 - Start the server: `php artisan serve --host=0.0.0.0 --port=8000`
 - On your computer, open **http://127.0.0.1:8000**
-- **Register first.** The first account created becomes the game master (Overseer); everyone after
-  that is a player.
+- **Create the Overseer account first.** Set `D100_SETUP_CODE` in `.env` to a long random phrase,
+  open `/register` and enter it as the setup code (or run `php artisan d100:overseer`). The Overseer then
+  sets up two-factor authentication with an authenticator app (required).
+- **Players need an invite.** On the Players page, make an invite link for each player (single use,
+  expires after a week).
 
 ## Letting players join over Wi-Fi
 
@@ -47,7 +50,7 @@ only one person (the game master) needs to set up this project on their machine,
   - `SERVER_HOST=0.0.0.0` so the app accepts connections from other devices
   - `VITE_LAN_HOST=192.168.1.25` (your IP) so phones can load the page's scripts in dev mode
 - Start it with `composer run dev`, or with `npm run build` then `php artisan serve` if you don't need live reload.
-- Players open **http://YOUR-IP:8000** on their phone or laptop and register an account.
+- Players open the invite link (swap `localhost` for **YOUR-IP:8000**) on their phone or laptop and register.
 - If your IP changes (new network, router restart), update `VITE_LAN_HOST` and restart `composer run dev`.
 
 ## Updating after code changes
@@ -56,6 +59,57 @@ only one person (the game master) needs to set up this project on their machine,
 - `php artisan migrate` (adds new tables only; characters and inventories are kept)
 - `npm install`
 - `npm run build`
+
+## Security
+
+- **Accounts are invite-only.** The first account needs `D100_SETUP_CODE` from `.env`; everyone else needs
+  an invite link from the Players page.
+- **Passwords:** 12+ characters, and passwords found in known data breaches are refused (checked with
+  haveibeenpwned.com using only the first 5 characters of the password's hash).
+- **Two-factor authentication:** required for the Overseer (`D100_REQUIRE_OVERSEER_2FA`), optional for
+  players, under your name → Account security. Save the recovery codes it shows.
+- **Bots:** login, register and forgot-password forms have a hidden honeypot field and a time check. Add
+  Cloudflare Turnstile keys (`TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`) to show the "I am human" check.
+- **Rate limits:** 5 failed logins per email per 5 minutes, 5 registrations per hour per IP, 3 password
+  reset emails per 15 minutes, and 60 game actions a minute per account.
+- **Password reset emails:** in development they're written to `storage/logs/laravel.log`
+  (`MAIL_MAILER=log`). Online, set the `MAIL_*` values to a real email provider.
+- **Before going online:** `APP_ENV=production`, `APP_DEBUG=false`, HTTPS, `SESSION_SECURE_COOKIE=true`,
+  `SESSION_ENCRYPT=true`, and `APP_URL` set to the site's address (reset links use it).
+- **Security headers:** every page tells browsers not to show the site inside another site's frame and
+  not to guess file types. With `APP_ENV=production` it also sends a Content-Security-Policy (scripts
+  only from this site and Cloudflare Turnstile) and, over HTTPS, HSTS. These are off in development so
+  Vite and your Wi-Fi setup keep working. If a page breaks online, set `D100_CSP_REPORT_ONLY=true` and
+  check the browser console.
+
+## Deploying to cPanel
+
+Deploys use cPanel's **Git Version Control** and `.cpanel.yml` (which runs `scripts/cpanel-deploy.sh`), so
+no terminal is needed. Each deploy copies the code to `~/d100`, installs PHP packages, builds the front
+end, migrates the database, loads the rules data and caches everything. `.env` and `storage/` on the
+server are never overwritten.
+
+1. **PHP and Node:** in *MultiPHP Manager* pick PHP 8.3+ for the domain. Node.js 22 must exist on the
+   server (*Setup Node.js App* lists the versions; if there's none, ask your host).
+2. **Repository:** *Git Version Control* → *Create* → turn on *Clone a Repository*, paste the GitHub URL
+   (a private repo needs a deploy key: cPanel → *SSH Access* → generate a key, add the public key to the
+   GitHub repo under *Settings → Deploy keys*, and clone with the `git@github.com:...` URL).
+3. **Document root:** point the domain at `/home/<you>/d100/public` (*Domains* → *Manage*). If it's your
+   main domain and the document root can't be changed, set `LINK_PUBLIC_HTML=true` in `.cpanel.yml`
+   instead (your current `public_html` is kept as a backup folder).
+4. **First deploy:** *Manage* → *Pull or Deploy* → *Deploy HEAD Commit*. This builds the site and creates
+   `~/d100/.env` with production settings, a key and a random `D100_SETUP_CODE`, then stops.
+5. **Database:** *Manage My Databases* → create a database and a user, add the user to the database with
+   *ALL PRIVILEGES*.
+6. **Settings:** *File Manager* → *Settings* → *Show Hidden Files*, open `~/d100/.env` and set `APP_URL`
+   (https), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, the `MAIL_*` values (an email account from
+   cPanel's *Email Accounts* works: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.<your domain>`, `MAIL_PORT=465`,
+   `MAIL_SCHEME=smtps`) and optionally `TURNSTILE_*`.
+7. **Deploy again.** Then open the site, register with the `D100_SETUP_CODE` from `.env`, and set up 2FA.
+
+**Updating:** push to GitHub, then *Update from Remote* and *Deploy HEAD Commit*. The site shows a short
+"back soon" page while it updates. After editing `.env`, deploy again so the new settings are used.
+The log of each deploy is in `~/.cpanel/logs/` (files ending `_git_deploy.log`).
 
 ## Troubleshooting
 

@@ -9,17 +9,26 @@ use App\Models\User;
 use App\Services\CharacterBuilder;
 use Database\Seeders\RulesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 abstract class GameTestCase extends TestCase
 {
     use RefreshDatabase;
 
+    /** What the fake haveibeenpwned answers ("SUFFIX:count" lines); empty = no password is breached. */
+    protected string $breachedHashes = '';
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->seed(RulesSeeder::class);
         $this->withoutVite();
+        // security extras are tested on their own (SecurityTest); everywhere else they stay out of the way
+        config(['d100.bot_guard' => false, 'd100.require_overseer_2fa' => false, 'services.turnstile.site_key' => null, 'services.turnstile.secret_key' => null]);
+        // never call the internet from tests: haveibeenpwned answers "not found" unless a test says otherwise
+        Http::preventStrayRequests();
+        Http::fake(['api.pwnedpasswords.com/*' => fn () => Http::response($this->breachedHashes, 200)]);
     }
 
     protected function gm(): User

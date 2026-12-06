@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Cloudflare Turnstile (bot check on login, register and password reset).
+    // Without keys it is switched off. Cloudflare's test keys always pass: site 1x00000000000000000000AA,
+    // secret 1x0000000000000000000000000000000AA.
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
 ];
