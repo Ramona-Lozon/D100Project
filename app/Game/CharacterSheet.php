@@ -159,7 +159,7 @@ class CharacterSheet
             'xp' => $c->xp,
             'xp_next' => Vdsg::xpForNextLevel($c->level),
             'xp_level' => Vdsg::xpLevel($c->level, $c->xp),
-            'levels_up' => $c->kind === 'character',
+            'levels_up' => $c->isPlayerCharacter(),
             'skill_points' => $c->skill_points,
             'perk_points' => $c->perk_points,
             'starting_perks' => $c->starting_perks ?? [],

@@ -148,7 +148,7 @@ const totalXp = computed(() => Object.values(props.teamXp).reduce((s, t) => s + 
                         <div class="flex flex-wrap items-start gap-2">
                             <div class="mr-auto min-w-0">
                                 <Link :href="`/characters/${c.character.id}`" class="font-semibold text-vault-200 hover:text-pip-300">{{ c.character.name }}</Link>
-                                <span v-if="c.character.kind !== 'character'" class="chip ml-1.5 text-[10px]">{{ c.character.kind_label }}</span>
+                                <span v-if="c.character.kind !== 'pc'" class="chip ml-1.5 text-[10px]">{{ c.character.kind_label }}</span>
                                 <div class="text-xs text-vault-400">
                                     {{ c.character.concept || c.character.phenotype || '' }}
                                     <span v-if="c.character.owner"> · {{ c.character.owner }}</span>

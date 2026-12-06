@@ -14,7 +14,7 @@ class PlayerController extends Controller
     public function index()
     {
         return Inertia::render('gm/Players', [
-            'users' => User::with('characters.origin')->orderBy('name')->get()->map(fn ($u) => [
+            'users' => User::with(['characters' => fn ($q) => $q->playerCharacters()->with('origin')->orderBy('name')])->orderBy('name')->get()->map(fn ($u) => [
                 'id' => $u->id,
                 'name' => $u->name,
                 'email' => $u->email,

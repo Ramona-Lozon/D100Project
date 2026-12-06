@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['encounter_id', 'character_id', 'team', 'sort', 'acted', 'bonus_actions', 'bonus_used', 'reactions', 'reactions_used', 'riding_id', 'start_state'])]
+#[Fillable(['encounter_id', 'character_id', 'team', 'sort', 'acted', 'bonus_actions', 'bonus_used', 'reactions', 'reactions_used', 'riding_id', 'start_state', 'planned'])]
 class Combatant extends Model
 {
     protected function casts(): array
@@ -16,6 +16,7 @@ class Combatant extends Model
             'acted' => 'boolean', 'sort' => 'integer',
             'bonus_actions' => 'integer', 'bonus_used' => 'integer', 'reactions' => 'integer', 'reactions_used' => 'integer',
             'start_state' => 'array',
+            'planned' => 'boolean',
         ];
     }
 
@@ -23,7 +24,9 @@ class Combatant extends Model
     {
         // joining a fight that's already running: remember how they were, for a restart
         static::created(function (Combatant $combatant) {
-            if ($combatant->encounter?->isActive()) {
+            // joined a running fight: remember how they were, and leave them out of a reset
+            if ($combatant->encounter && ! $combatant->encounter->isDraft()) {
+                $combatant->update(['planned' => false]);
                 $combatant->snapshot();
             }
         });

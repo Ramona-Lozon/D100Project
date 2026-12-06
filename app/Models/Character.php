@@ -55,10 +55,16 @@ class Character extends Model
         return $this->belongsTo(Origin::class);
     }
 
+    /** A player character: made with "+ New character" (by a player or the Overseer), levels up. */
+    public const PC = 'pc';
+
+    /** A non-player character: from the compendium / encounter builder, or a quick NPC. */
+    public const NPC = 'npc';
+
     /** Everything a character row can be. Mounts, pets and beasts of burden are characters too. */
     public const KINDS = [
-        'character' => 'Character',
-        'npc' => 'NPC',
+        self::PC => 'Player character',
+        self::NPC => 'NPC',
         'mount' => 'Mount',
         'pet' => 'Pet',
         'beast' => 'Beast of burden',
@@ -96,7 +102,17 @@ class Character extends Model
     #[Scope]
     protected function playerCharacters(Builder $query): void
     {
-        $query->where('kind', 'character');
+        $query->where('kind', self::PC);
+    }
+
+    public function isPlayerCharacter(): bool
+    {
+        return $this->kind === self::PC;
+    }
+
+    public function isNpc(): bool
+    {
+        return $this->kind === self::NPC;
     }
 
     public function isVehicle(): bool

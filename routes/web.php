@@ -133,7 +133,7 @@ Route::middleware(['auth', 'two-factor', 'game-throttle'])->group(function () {
         Route::post('/encounter-builder/{encounter}/start', [EncounterBuilderController::class, 'start'])->name('builder.start');
         Route::post('/encounter-builder/{encounter}/save', [EncounterBuilderController::class, 'save'])->name('builder.save');
         Route::post('/encounter-builder/{encounter}/resume', [EncounterBuilderController::class, 'resume'])->name('builder.resume');
-        Route::post('/encounter-builder/{encounter}/restart', [EncounterBuilderController::class, 'restart'])->name('builder.restart');
+        Route::post('/encounter-builder/{encounter}/reset', [EncounterBuilderController::class, 'reset'])->name('builder.reset');
         Route::patch('/encounter-builder/combatants/{combatant}', [EncounterBuilderController::class, 'updateCombatant'])->name('builder.combatants.update');
         Route::post('/encounter-builder/combatants/{combatant}/duplicate', [EncounterBuilderController::class, 'duplicate'])->name('builder.combatants.duplicate');
         Route::post('/encounter-builder/combatants/{combatant}/loot', [EncounterBuilderController::class, 'loot'])->name('builder.combatants.loot');

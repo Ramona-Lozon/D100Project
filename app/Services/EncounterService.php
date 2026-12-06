@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Game\CharacterState;
 use App\Game\Combat;
 use App\Game\Dice;
 use App\Http\Controllers\AdjustController;
@@ -12,9 +11,7 @@ use App\Models\Combatant;
 use App\Models\Encounter;
 use App\Models\EncounterAction;
 use App\Models\Item;
-use App\Models\ItemTransfer;
 use App\Models\User;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -156,49 +153,6 @@ class EncounterService
             'next_side' => $encounter->initiative === 'alternating' ? ($sides->contains('players') ? 'players' : 'overseer') : null,
         ]);
         $this->log($encounter, $user, null, null, 'round', "Round {$encounter->round} begins.".($encounter->initiative === 'alternating' ? ' Players pick first.' : ''));
-    }
-
-    /**
-     * Start the encounter over: everyone goes back to how they were when it started (or when they joined),
-     * the log is cleared and it's round 1 again. Returns the names of anyone who couldn't be put back
-     * (they joined before snapshots were kept); NPCs made for the encounter are healed and cleared instead.
-     *
-     * @return string[]
-     */
-    public function restart(Encounter $encounter, User $user): array
-    {
-        return DB::transaction(function () use ($encounter, $user) {
-            $missing = [];
-            $combatants = $encounter->combatants()->with('character')->get();
-            foreach ($combatants as $c) {
-                if ($c->start_state) {
-                    // item mail sent during the fight: the restore already gives the items back
-                    ItemTransfer::where('status', ItemTransfer::PENDING)->where('created_at', '>=', Carbon::parse($c->start_state['taken_at'] ?? 'now'))
-                        ->where(fn ($q) => $q->where('from_character_id', $c->character_id)->orWhere('to_character_id', $c->character_id))
-                        ->update(['status' => ItemTransfer::CANCELLED]);
-                    CharacterState::restore($c->character, $c->start_state);
-                } elseif (($c->character->npc_data['made_for_encounter'] ?? null) === $encounter->id) {
-                    $c->character->statusEffects()->delete();
-                    $c->character->normaliseHp(heal: true);
-                    $c->character->save();
-                } else {
-                    $missing[] = $c->character->name;
-                }
-            }
-            $sides = $combatants->map(fn ($c) => $c->setRelation('encounter', $encounter)->side())->unique();
-            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'riding_id' => null]);
-            $encounter->actions()->delete();
-            $encounter->attacks()->delete();
-            $encounter->update([
-                'status' => 'active',
-                'round' => 1,
-                'current_combatant_id' => null,
-                'next_side' => $encounter->initiative === 'alternating' ? ($sides->contains('players') ? 'players' : 'overseer') : null,
-            ]);
-            $this->log($encounter, $user, null, null, 'round', 'Encounter restarted. Round 1 begins.'.($encounter->initiative === 'alternating' ? ' Players pick first.' : ''));
-
-            return $missing;
-        });
     }
 
     /** Spend a bonus action (one per round unless the Overseer gives more). */

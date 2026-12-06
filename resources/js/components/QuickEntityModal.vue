@@ -9,7 +9,7 @@ import Tip from '@/components/Tip.vue';
 const props = defineProps({ partyId: Number, action: String, team: { type: String, default: null }, teams: Array, isOverseer: Boolean, kinds: Object, members: Array });
 const emit = defineEmits(['close']);
 const ABILITIES = { W: 'Willpower', I: 'Intelligence', L: 'Luck', D: 'Dexterity', C: 'Charisma', A: 'Agility', P: 'Perception', E: 'Endurance', S: 'Strength' };
-const kindOptions = computed(() => Object.entries(props.kinds).filter(([k]) => k !== 'character' && (props.isOverseer || k !== 'npc')));
+const kindOptions = computed(() => Object.entries(props.kinds).filter(([k]) => k !== 'pc' && (props.isOverseer || k !== 'npc')));
 const form = useForm({
     name: '',
     kind: props.isOverseer ? 'npc' : 'mount',

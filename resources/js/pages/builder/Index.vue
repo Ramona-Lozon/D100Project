@@ -6,9 +6,10 @@ defineProps({ drafts: Array, running: Array });
 const form = useForm({ name: '' });
 const create = () => form.post('/encounter-builder');
 const resume = (r) => router.post(`/encounter-builder/${r.id}/resume`);
-const restart = (r) =>
-    confirm(`Restart ${r.name} from round 1? Everyone goes back to how they were when it started: HP, armour, effects, ammo and items. The log is cleared.`) &&
-    router.post(`/encounter-builder/${r.id}/restart`);
+const reset = (r) =>
+    confirm(
+        `Reset ${r.name}? It moves back to Ready to run. Its NPCs go back to how they were when it started (HP, armour, effects, ammo and loot). Players' characters aren't changed. The party and log are cleared.`,
+    ) && router.post(`/encounter-builder/${r.id}/reset`);
 </script>
 
 <template>
@@ -45,7 +46,7 @@ const restart = (r) =>
                 <span class="text-xs text-vault-500">{{ r.party }} · round {{ r.round }}</span>
                 <span class="chip ml-auto text-[10px]" :class="r.status === 'active' ? 'border-pip-500/60 text-pip-300' : ''">{{ r.status }}</span>
                 <button class="btn-primary px-2 py-0.5 text-xs" @click="resume(r)">Continue</button>
-                <button class="btn-ghost px-2 py-0.5 text-xs" @click="restart(r)">Restart</button>
+                <button class="btn-ghost px-2 py-0.5 text-xs" @click="reset(r)">Reset</button>
             </li>
         </ul>
     </template>

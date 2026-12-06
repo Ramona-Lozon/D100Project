@@ -177,7 +177,7 @@ class Vdsg
     /** Recompute final abilities, maximums, max HP and AP from the character's choices. */
     public static function recalculate(Character $character): void
     {
-        if (($character->kind ?? 'character') !== 'character') {
+        if (($character->kind ?? Character::PC) !== Character::PC) {
             // Quick NPCs, creatures and vehicles: abilities are typed in directly (creatures can go past 10).
             $abilities = [];
             foreach (array_keys(self::ABILITIES) as $a) {

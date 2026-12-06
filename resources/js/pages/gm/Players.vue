@@ -72,7 +72,7 @@ const setRole = (u, role) => router.patch(`/players/${u.id}`, { role }, { preser
                 <button v-if="u.role === 'player'" class="btn-ghost ml-auto" @click="setRole(u, 'gm')">Make game master</button>
                 <button v-else class="btn-ghost ml-auto" @click="setRole(u, 'player')">Make player</button>
             </div>
-            <p v-if="!u.characters.length" class="text-sm text-vault-500">No characters yet.</p>
+            <p v-if="!u.characters.length" class="text-sm text-vault-500">No player characters yet.</p>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 <CharacterCard v-for="c in u.characters" :key="c.id" :c="c" />
             </div>
