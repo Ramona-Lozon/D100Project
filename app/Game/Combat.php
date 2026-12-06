@@ -133,8 +133,9 @@ class Combat
      * Apply damage to one location (or every location for area damage).
      * Worn armour soaks up to its Soak; the soaked amount comes off the armour's own HP, the rest
      * goes to the hit location. Dropping a location to 0 adds the Crippled condition.
+     * With $preview nothing is saved: it shows what the damage would do (the attack screen's confirm step).
      */
-    public static function applyDamage(Character $target, string $location, int $amount, bool $soak = true, ?int $userId = null): array
+    public static function applyDamage(Character $target, string $location, int $amount, bool $soak = true, ?int $userId = null, bool $preview = false): array
     {
         $locations = $target->locations();
         $keys = $location === 'all' ? array_keys($locations) : [$location];
@@ -154,8 +155,10 @@ class Combat
                     $absorbed = min($piece['soak'], $amount);
                     $condition = $piece['item']->condition ?? [];
                     $condition[$key] = max(0, $piece['hp'] - $absorbed);
-                    $piece['item']->condition = $condition;
-                    $piece['item']->save();
+                    if (! $preview) {
+                        $piece['item']->condition = $condition;
+                        $piece['item']->save();
+                    }
                     $armourName = $piece['item']->name;
                 } elseif ($natural > 0) {
                     // natural armour (hide, chitin, plating) soaks without wearing down
@@ -172,12 +175,14 @@ class Combat
                 'soaked' => $absorbed, 'armour' => $armourName, 'taken' => $taken, 'hp' => $after,
                 'crippled' => $before > 0 && $after === 0,
             ];
-            if ($before > 0 && $after === 0) {
+            if ($before > 0 && $after === 0 && ! $preview) {
                 self::addEffect($target, 'crippled', $userId, $key, $locations[$key]['label']);
             }
         }
-        $target->hp_current = $hp;
-        $target->save();
+        if (! $preview) {
+            $target->hp_current = $hp;
+            $target->save();
+        }
 
         return $report;
     }

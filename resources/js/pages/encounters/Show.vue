@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage, usePoll } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import ActionEconomy from '@/components/ActionEconomy.vue';
+import AttackScreen from '@/components/AttackScreen.vue';
 import EntityCard from '@/components/EntityCard.vue';
 import InteractModal from '@/components/InteractModal.vue';
 import Modal from '@/components/Modal.vue';
@@ -12,13 +13,14 @@ const props = defineProps({
     encounter: Object,
     isOverseer: Boolean,
     combatants: Array,
-    pending: Array,
+    attacks: Array,
+    modifiers: Array,
     log: Array,
     available: Array,
     conditions: Array,
     teams: Array,
 });
-usePoll(2000, { only: ['encounter', 'combatants', 'pending', 'log', 'available'] });
+usePoll(2000, { only: ['encounter', 'combatants', 'attacks', 'log', 'available'] });
 const me = computed(() => usePage().props.auth.user);
 const opts = { preserveScroll: true, preserveState: true };
 
@@ -45,8 +47,29 @@ watch(
 const interacting = ref(null);
 const openInteract = (target) => (interacting.value = target);
 
-// ---------- reactions ----------
-const react = (p, die) => router.post(`/encounter-actions/${p.id}/react`, { die }, opts);
+// ---------- attacks ----------
+const openAttackId = ref(null);
+const openAttack = computed(() => props.attacks.find((x) => x.id === openAttackId.value && x.status === 'setup') || null);
+const waitingToOpen = ref(null); // just started one from Interact: open it as soon as it arrives
+const openWaiting = () => {
+    const w = waitingToOpen.value;
+    const found = w && props.attacks.find((x) => x.status === 'setup' && x.attacker.id === w.attacker && x.target.id === w.target);
+    if (found) {
+        openAttackId.value = found.id;
+        waitingToOpen.value = null;
+    }
+};
+const onAttackStarted = (pair) => {
+    waitingToOpen.value = pair;
+    openWaiting(); // the new attack usually came back with the response already
+};
+watch(() => props.attacks, openWaiting);
+const setups = computed(() => props.attacks.filter((x) => x.status === 'setup'));
+const results = computed(() => props.attacks.filter((x) => x.status !== 'setup'));
+const needsMe = (x) => x.my_side && !x.ready[x.my_side];
+const confirmHit = (x) => router.post(`/attacks/${x.id}/confirm`, {}, opts);
+const denyHit = (x) => confirm(props.isOverseer ? 'Cancel this hit? Nothing will be applied.' : 'Deny this hit? The Overseer will decide.') && router.post(`/attacks/${x.id}/deny`, {}, opts);
+const effectName = (key) => props.conditions.find((c) => c.key === key)?.name ?? key;
 
 // ---------- overseer controls ----------
 const control = (data) => router.patch(`/encounters/${props.encounter.id}`, data, opts);
@@ -114,17 +137,47 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
         </template>
     </div>
 
-    <!-- reactions -->
-    <section v-if="pending.length" class="panel mb-6 border-danger/60 p-4">
-        <h2 class="panel-title mb-2 text-danger!">React!</h2>
-        <div v-for="p in pending" :key="p.id" class="border-t border-vault-800 py-2 first:border-0">
-            <p class="text-sm text-vault-200">{{ p.summary }}</p>
+    <!-- attacks: being set up, and hits waiting to be confirmed -->
+    <section v-if="attacks.length" class="panel mb-6 border-danger/60 p-4">
+        <h2 class="panel-title mb-2 text-danger!">Attacks</h2>
+        <div v-for="x in setups" :key="x.id" class="flex flex-wrap items-center gap-2 border-t border-vault-800 py-2 text-sm first:border-0">
+            <span class="text-vault-200">
+                ⚔ <b :class="team(x.attacker.team).text">{{ x.attacker.name }}</b> → <b :class="team(x.target.team).text">{{ x.target.name }}</b>
+                <span class="text-vault-400"> with {{ x.setup.weapon.label }}</span>
+                <span v-if="x.setup.reaction" class="ml-1 text-xs text-amber-glow">(reaction)</span>
+            </span>
+            <span v-for="s in x.sides" :key="s" class="chip text-[10px]" :class="x.ready[s] ? 'border-pip-500/70 text-pip-300' : ''">
+                {{ x.ready[s] ? '✓' : '…' }} {{ s === 'overseer' ? 'Overseer' : 'Player' }}
+            </span>
+            <button class="ml-auto px-2 py-1 text-xs" :class="needsMe(x) ? 'btn-primary' : 'btn-ghost'" @click="openAttackId = x.id">
+                {{ needsMe(x) ? 'Open attack screen' : 'View' }}
+            </button>
+        </div>
+        <div v-for="x in results" :key="x.id" class="border-t border-vault-800 py-3 text-sm first:border-0">
+            <p class="text-vault-200">
+                <b :class="team(x.attacker.team).text">{{ x.attacker.name }}</b> hit <b :class="team(x.target.team).text">{{ x.target.name }}</b> with {{ x.setup.weapon.label }}:
+                <span v-if="x.result.roll.critical" class="text-amber-glow">critical! </span>
+                <b class="font-mono text-danger">{{ x.result.damage.total }}</b> damage to the <b>{{ x.result.location_label }}</b>
+                <span class="text-xs text-vault-500">
+                    (rolled {{ x.result.roll.result }} vs {{ x.result.roll.target }}%<template v-if="x.result.defense">, defense +{{ x.result.defense.rolled }} → {{ x.result.defense.result }}</template>)
+                </span>
+            </p>
+            <ul class="mt-1 text-xs text-vault-300">
+                <li v-for="h in x.result.preview" :key="h.key">
+                    {{ h.location }}: <template v-if="h.soaked">{{ h.soaked }} soaked by {{ h.armour }}, </template>{{ h.taken }} to HP → <b class="font-mono">{{ h.hp }}</b> left
+                    <span v-if="h.crippled" class="text-danger"> · crippled!</span>
+                </li>
+                <li v-if="x.result.rads">+{{ x.result.rads }} rads</li>
+                <li v-if="x.result.effects.length">Effects: {{ x.result.effects.map(effectName).join(', ') }}</li>
+                <li v-for="n in x.result.notes" :key="n" class="text-vault-500">{{ n }}</li>
+            </ul>
             <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="text-xs text-vault-400">{{ p.target }} defends with:</span>
-                <button v-for="d in p.defense" :key="d.label" class="btn-primary px-2 py-1 text-xs" :disabled="!p.has_reaction" @click="react(p, d.die)">{{ d.label }}</button>
-                <span v-if="!p.has_reaction" class="text-xs text-danger">No reaction left this round</span>
-                <button class="btn-ghost px-2 py-1 text-xs" @click="react(p, null)">Take the hit</button>
-                <Tip title="Defense" text="Your Defense die is added to the attacker's roll. If the total goes over their skill, the attack misses. Use your Agility die or the die of the armour or shield you're wearing." />
+                <template v-if="x.can_confirm">
+                    <button class="btn-primary px-2 py-1 text-xs" @click="confirmHit(x)">{{ x.status === 'disputed' ? 'Apply it anyway' : x.defending ? 'Confirm: take the hit' : 'Confirm & apply' }}</button>
+                    <button class="btn-ghost px-2 py-1 text-xs" @click="denyHit(x)">{{ isOverseer ? 'Cancel the hit' : 'Deny' }}</button>
+                </template>
+                <span v-if="x.status === 'disputed'" class="chip border-amber-glow/70 text-[10px] text-amber-glow">disputed · the Overseer decides</span>
+                <span v-else-if="!x.can_confirm" class="text-xs text-vault-500">Waiting for {{ x.target.name }}'s side to confirm.</span>
             </div>
         </div>
     </section>
@@ -231,7 +284,7 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                 <ul class="max-h-[60vh] space-y-2 overflow-y-auto text-sm">
                     <li v-for="l in log" :key="l.id" class="border-l-2 pl-2" :class="l.status === 'pending' ? 'border-danger' : l.type === 'turn' || l.type === 'round' ? 'border-amber-glow/60' : 'border-vault-700'">
                         <span class="font-mono text-[10px] text-vault-500">{{ time(l.created_at) }}</span>
-                        <span v-if="l.status === 'pending'" class="ml-1 chip border-danger/60 text-[10px] text-danger">awaiting reaction</span>
+                        
                         <p class="text-vault-300">{{ l.summary }}</p>
                     </li>
                 </ul>
@@ -247,8 +300,11 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
         :is-overseer="isOverseer"
         :current-id="encounter.current_combatant_id"
         :conditions="conditions"
+        @attack="onAttackStarted"
         @close="interacting = null"
     />
+
+    <AttackScreen v-if="openAttack" :key="openAttack.id" :attack="openAttack" :modifiers="modifiers" :conditions="conditions" @close="openAttackId = null" />
 
     <Modal v-if="adding" title="Add to the fight" @close="adding = false">
         <p v-if="!available.length" class="text-sm text-vault-400">Everyone in the party is already in. Add NPCs from the party dashboard first.</p>

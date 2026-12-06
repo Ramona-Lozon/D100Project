@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AdjustController;
+use App\Http\Controllers\AttackController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\BuilderController;
 use App\Http\Controllers\CharacterController;
 use App\Http\Controllers\CharacterItemController;
+use App\Http\Controllers\CharacterPerkController;
 use App\Http\Controllers\CompendiumController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiceController;
@@ -35,6 +37,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/builder/random-mutation', [BuilderController::class, 'randomMutation'])->name('builder.random-mutation');
 
     Route::post('/characters/{character}/adjust', AdjustController::class)->name('characters.adjust');
+    Route::post('/characters/{character}/perks', [CharacterPerkController::class, 'store'])->name('characters.perks.store');
+    Route::delete('/characters/{character}/perks/{perk}', [CharacterPerkController::class, 'destroy'])->name('characters.perks.destroy');
+    Route::post('/characters/{character}/perks/{perk}/favourite', [CharacterPerkController::class, 'favourite'])->name('characters.perks.favourite');
+    Route::post('/characters/{character}/level-up', [CharacterController::class, 'levelUp'])->name('characters.level-up');
+    Route::post('/characters/{character}/reset-level', [CharacterController::class, 'resetLevel'])->name('characters.reset-level');
     Route::post('/characters/{character}/growth-check', [PhenotypeFeatureController::class, 'growth'])->name('characters.growth');
     Route::post('/characters/{character}/stress-check', [PhenotypeFeatureController::class, 'stress'])->name('characters.stress');
     Route::post('/characters/{character}/effects', [StatusEffectController::class, 'store'])->name('effects.store');
@@ -53,7 +60,12 @@ Route::middleware('auth')->group(function () {
     // turn based mode
     Route::get('/encounters/{encounter}', [EncounterController::class, 'show'])->name('encounters.show');
     Route::post('/encounters/{encounter}/interact', [EncounterController::class, 'interact'])->name('encounters.interact');
-    Route::post('/encounter-actions/{encounterAction}/react', [EncounterController::class, 'react'])->name('encounters.react');
+    Route::post('/encounters/{encounter}/attacks', [AttackController::class, 'store'])->name('attacks.store');
+    Route::patch('/attacks/{attack}', [AttackController::class, 'update'])->name('attacks.update');
+    Route::post('/attacks/{attack}/roll', [AttackController::class, 'roll'])->name('attacks.roll');
+    Route::post('/attacks/{attack}/cancel', [AttackController::class, 'cancel'])->name('attacks.cancel');
+    Route::post('/attacks/{attack}/confirm', [AttackController::class, 'confirm'])->name('attacks.confirm');
+    Route::post('/attacks/{attack}/deny', [AttackController::class, 'deny'])->name('attacks.deny');
     Route::post('/encounters/{encounter}/pick', [EncounterController::class, 'pick'])->name('encounters.pick');
     Route::post('/encounters/{encounter}/end-turn', [EncounterController::class, 'endTurn'])->name('encounters.end-turn');
     Route::post('/combatants/{combatant}/bonus', [EncounterController::class, 'bonus'])->name('combatants.bonus');

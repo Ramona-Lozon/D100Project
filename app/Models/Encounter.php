@@ -46,6 +46,11 @@ class Encounter extends Model
         return $this->belongsTo(Combatant::class, 'current_combatant_id');
     }
 
+    public function attacks(): HasMany
+    {
+        return $this->hasMany(Attack::class);
+    }
+
     public function actions(): HasMany
     {
         return $this->hasMany(EncounterAction::class);

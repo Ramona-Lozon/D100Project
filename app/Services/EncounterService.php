@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Game\CharacterState;
 use App\Game\Combat;
 use App\Game\Dice;
-use App\Game\Equipment;
 use App\Http\Controllers\AdjustController;
 use App\Models\Character;
 use App\Models\CharacterItem;
@@ -27,11 +26,11 @@ use Illuminate\Validation\ValidationException;
  */
 class EncounterService
 {
-    public const PLAYER_ACTIONS = ['attack', 'give', 'assist', 'ride', 'dismount', 'use_item'];
+    public const PLAYER_ACTIONS = ['give', 'assist', 'ride', 'dismount', 'use_item'];
 
     public const OVERSEER_ACTIONS = ['effect', 'remove_effect', 'damage', 'heal', 'rads', 'new_item', 'note'];
 
-    public function __construct(private Combat $combat, private Dice $dice, private ItemTransferService $items) {}
+    public function __construct(private Dice $dice, private ItemTransferService $items) {}
 
     public function isOverseer(User $user, Encounter $encounter): bool
     {
@@ -189,6 +188,7 @@ class EncounterService
             $sides = $combatants->map(fn ($c) => $c->setRelation('encounter', $encounter)->side())->unique();
             $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'riding_id' => null]);
             $encounter->actions()->delete();
+            $encounter->attacks()->delete();
             $encounter->update([
                 'status' => 'active',
                 'round' => 1,
@@ -238,7 +238,7 @@ class EncounterService
     /**
      * Perform an interaction from the lightbox menu.
      *
-     * @return EncounterAction the log entry (pending for attacks that hit)
+     * @return EncounterAction the log entry
      */
     public function interact(User $user, Encounter $encounter, ?Combatant $actor, ?Combatant $target, string $action, array $input): EncounterAction
     {
@@ -253,33 +253,6 @@ class EncounterService
 
         return DB::transaction(function () use ($user, $encounter, $actor, $target, $action, $input, $actorChar, $targetChar, $actorName) {
             switch ($action) {
-                case 'attack':
-                    if (! $actorChar) {
-                        throw ValidationException::withMessages(['actor_id' => 'Highlight who is attacking.']);
-                    }
-                    $weapon = ! empty($input['weapon_id']) ? $actorChar->items()->with('item')->whereKey($input['weapon_id'])->where('equipped', true)->first() : null;
-                    if (! empty($input['weapon_id']) && ! $weapon) {
-                        throw ValidationException::withMessages(['weapon_id' => 'That weapon is not equipped.']);
-                    }
-                    $called = $input['called'] ?? null;
-                    if ($called && ! isset($targetChar->locations()[$called])) {
-                        throw ValidationException::withMessages(['called' => 'Pick a hit location on the target.']);
-                    }
-                    $attack = $this->combat->attack(
-                        $actorChar, $targetChar, $input['skill'] ?? 'Unarmed', $input['damage'] ?? '1d4', $called,
-                        Equipment::diceList($input['bonus'] ?? ''), Equipment::diceList($input['penalty'] ?? ''), $weapon?->name,
-                    );
-                    $with = $weapon ? " with {$weapon->name}" : '';
-                    $r = $attack['roll'];
-                    if (! $r['success']) {
-                        return $this->log($encounter, $user, $actor, $target, 'attack',
-                            "{$actorName} attacked {$targetChar->name}{$with} and missed ({$r['result']} vs {$r['target']}%, {$r['outcome']}).", $attack);
-                    }
-
-                    return $this->log($encounter, $user, $actor, $target, 'attack',
-                        "{$actorName} attacks {$targetChar->name}{$with}: {$r['result']} vs {$r['target']}% ({$r['outcome']}).",
-                        $attack, EncounterAction::PENDING);
-
                 case 'give':
                     if (! $actorChar) {
                         throw ValidationException::withMessages(['actor_id' => 'Highlight who is giving the item.']);
@@ -383,57 +356,6 @@ class EncounterService
     }
 
     /** The target's reaction to a pending attack: defend with a die, or take the hit. */
-    public function react(User $user, EncounterAction $action, ?string $die): EncounterAction
-    {
-        $encounter = $action->encounter;
-        $target = $action->target;
-        if (! $this->isOverseer($user, $encounter) && ! ($target && $this->controls($user, $target))) {
-            abort(403);
-        }
-
-        return DB::transaction(function () use ($user, $action, $die, $target) {
-            $locked = EncounterAction::whereKey($action->id)->lockForUpdate()->first();
-            if ($locked->status !== EncounterAction::PENDING) {
-                throw ValidationException::withMessages(['action' => 'Already resolved.']);
-            }
-            $attack = $locked->data;
-            $targetChar = $target->character;
-            if ($die && ! collect(Equipment::defenseOptions($targetChar))->pluck('die')->contains($die)) {
-                throw ValidationException::withMessages(['die' => 'Pick one of your defense dice.']);
-            }
-            // defending is a reaction: one per round unless the Overseer gives more
-            if ($die) {
-                if (! $target->hasReaction()) {
-                    throw ValidationException::withMessages(['die' => "{$targetChar->name} has no reactions left this round, so they have to take the hit."]);
-                }
-                $target->increment('reactions_used');
-            }
-            $defense = $this->combat->defend($attack, $die);
-            $attack['defense'] = $defense;
-            $name = $targetChar->name;
-            $defText = $defense['die'] ? "{$name} defends with {$defense['die']} (+{$defense['rolled']} → {$defense['result']})" : "{$name} takes it";
-            if (! $defense['hit']) {
-                $locked->update(['status' => EncounterAction::DONE, 'data' => $attack, 'summary' => $locked->summary." {$defText}: the attack misses!"]);
-
-                return $locked;
-            }
-            $location = $attack['called'] ?: Combat::locationFromRoll($attack['roll']['d100'], $targetChar);
-            $damage = $this->combat->rollDamage($attack['damage'], (bool) $attack['roll']['critical']);
-            $report = Combat::applyDamage($targetChar, $location, max(0, $damage['total']), true, $user->id);
-            $attack['damage_roll'] = $damage;
-            $attack['location'] = $location;
-            $attack['report'] = $report;
-            $hit = $report[0] ?? null;
-            $crit = $attack['roll']['critical'] ? 'Critical hit! ' : '';
-            $text = "{$defText}: {$crit}hit to the {$hit['location']} for {$damage['total']}"
-                .($hit['soaked'] ? " ({$hit['soaked']} soaked by {$hit['armour']}, {$hit['taken']} to HP)" : '')
-                .($hit['crippled'] ? " — {$hit['location']} crippled!" : '').'.';
-            $locked->update(['status' => EncounterAction::DONE, 'data' => $attack, 'summary' => $locked->summary.' '.$text]);
-
-            return $locked;
-        });
-    }
-
     public function log(Encounter $encounter, User $user, ?Combatant $actor, ?Combatant $target, string $type, string $summary, ?array $data = null, string $status = EncounterAction::DONE): EncounterAction
     {
         return $encounter->actions()->create([

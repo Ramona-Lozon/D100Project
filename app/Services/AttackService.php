@@ -1,0 +1,618 @@
+<?php
+
+namespace App\Services;
+
+use App\Game\AttackModifiers;
+use App\Game\CharacterSheet;
+use App\Game\Combat;
+use App\Game\Conditions;
+use App\Game\Dice;
+use App\Game\Equipment;
+use App\Game\Vdsg;
+use App\Models\Attack;
+use App\Models\Character;
+use App\Models\Combatant;
+use App\Models\Encounter;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
+
+/**
+ * The attack screen (VDSG Rules tab: Determining an Attack).
+ *
+ * 1. The attacker's player (or the Overseer) starts an attack from Interact → Attack. It's set up with
+ *    their first equipped weapon and tags for everything the app can see: ability die, the target's
+ *    defense die, size, status effects on either side.
+ * 2. The player and the Overseer both see it and can change the weapon, damage, called shot and tags
+ *    (checklist from the Rules tab, or misc dice). Any change clears both "ready" presses.
+ * 3. Both press Roll (only the Overseer when she runs the attacker). The d100 and the bonus/penalty dice
+ *    are rolled; if it would hit, the target's defense die is rolled (using their reaction).
+ * 4. On a hit, whoever runs the target sees the incoming damage and effects and confirms it, which applies
+ *    it. If they deny it, the Overseer decides: apply it anyway or cancel it.
+ */
+class AttackService
+{
+    /** Status words in weapon text → the status effect they inflict on a hit. */
+    private const ON_HIT = [
+        '/bleed/i' => 'bleeding',
+        '/incendiar|burn|flam/i' => 'burning',
+        '/knock\s*down/i' => 'prone',
+        '/grappl/i' => 'grappled',
+        '/\bstun/i' => 'stunned',
+        '/poison|venom|toxi/i' => 'poisoned',
+        '/blind/i' => 'blinded',
+        '/deafen/i' => 'deafened',
+        '/paraly/i' => 'paralyzed',
+    ];
+
+    public function __construct(private Dice $dice, private Combat $combat, private EncounterService $encounters) {}
+
+    // ------------------------------------------------------------------ who can do what
+
+    public function isOverseer(User $user, Encounter $encounter): bool
+    {
+        return $encounter->isOverseer($user);
+    }
+
+    /** Players set up and roll attacks for characters they run; the Overseer for everyone else. */
+    public function runsAttacker(User $user, Attack $attack): bool
+    {
+        return ! $attack->overseer_only && $attack->attacker->character->user_id === $user->id;
+    }
+
+    public function runsTarget(User $user, Attack $attack): bool
+    {
+        return $attack->target->character->user_id === $user->id && ! $this->isOverseer($user, $attack->encounter);
+    }
+
+    public function canSee(User $user, Attack $attack): bool
+    {
+        if ($this->isOverseer($user, $attack->encounter) || $this->runsAttacker($user, $attack)) {
+            return true;
+        }
+
+        // the defender only hears about it once it's rolled
+        return $attack->status !== Attack::SETUP && $attack->target->character->user_id === $user->id;
+    }
+
+    // ------------------------------------------------------------------ 1. start
+
+    public function start(User $user, Encounter $encounter, Combatant $attacker, Combatant $target): Attack
+    {
+        if (! $encounter->isActive()) {
+            throw ValidationException::withMessages(['action' => 'Turn based mode has ended.']);
+        }
+        if ($attacker->id === $target->id) {
+            throw ValidationException::withMessages(['target_id' => "{$attacker->character->name} can't attack themselves."]);
+        }
+        $overseer = $this->isOverseer($user, $encounter);
+        if (! $overseer && $attacker->character->user_id !== $user->id) {
+            throw ValidationException::withMessages(['actor_id' => 'Highlight one of your characters first.']);
+        }
+        // only on your turn, unless it's a reaction (attack of opportunity)
+        $outOfTurn = $encounter->current_combatant_id !== $attacker->id;
+        if ($outOfTurn && ! $overseer && ! $attacker->hasReaction()) {
+            throw ValidationException::withMessages(['actor_id' => "It's not {$attacker->character->name}'s turn, and they have no reaction left for an attack of opportunity."]);
+        }
+
+        $open = $encounter->attacks()->where('status', Attack::SETUP)->where('attacker_id', $attacker->id)->where('target_id', $target->id)->first();
+        if ($open) {
+            return $open;
+        }
+
+        $attack = new Attack([
+            'encounter_id' => $encounter->id,
+            'attacker_id' => $attacker->id,
+            'target_id' => $target->id,
+            'user_id' => $user->id,
+            'status' => Attack::SETUP,
+            // the Overseer's own characters and NPCs: only she sees the attack screen and rolls
+            'overseer_only' => $attacker->side() === 'overseer' || ($overseer && $attacker->character->user_id === $user->id),
+            'tags' => [],
+            'setup' => ['reaction' => $outOfTurn, 'called' => null, 'effects' => []],
+        ]);
+        $attack->setRelation('attacker', $attacker)->setRelation('target', $target)->setRelation('encounter', $encounter);
+        $options = $this->weapons($attacker);
+        $this->useWeapon($attack, $options[0]);
+        $attack->save();
+        $this->encounters->log($encounter, $user, $attacker, $target, 'attack',
+            "{$attacker->character->name} lines up an attack on {$target->character->name}".($outOfTurn ? ' (reaction)' : '').'.');
+
+        return $attack;
+    }
+
+    // ------------------------------------------------------------------ 2. set up
+
+    /**
+     * One change from the attack screen.
+     *
+     * @param  array{op:string}  $input
+     */
+    public function change(User $user, Attack $attack, array $input): Attack
+    {
+        $this->mustEdit($user, $attack);
+
+        return DB::transaction(function () use ($attack, $input) {
+            $attack = Attack::whereKey($attack->id)->lockForUpdate()->with('attacker.character', 'target.character', 'encounter')->first();
+            if ($attack->status !== Attack::SETUP) {
+                throw ValidationException::withMessages(['attack' => 'This attack has already been rolled.']);
+            }
+            $tags = collect($attack->tags);
+            $setup = $attack->setup;
+            switch ($input['op'] ?? null) {
+                case 'weapon':
+                    $option = collect($this->weapons($attack->attacker))->firstWhere('key', $input['key'] ?? null)
+                        ?? throw ValidationException::withMessages(['weapon' => 'Pick one of the listed weapons.']);
+                    $this->useWeapon($attack, $option);
+                    break;
+                case 'toggle': // tag field: switch a tag on or off; it stays in the field either way
+                    $tags = $tags->map(fn ($t) => $t['id'] === ($input['id'] ?? null) ? [...$t, 'on' => ! $t['on']] : $t);
+                    $attack->tags = $tags->values()->all();
+                    break;
+                case 'check': // checklist: tick adds the tag, untick removes it
+                    $key = $input['key'] ?? null;
+                    if (! isset(AttackModifiers::LIST[$key])) {
+                        throw ValidationException::withMessages(['tag' => 'Unknown modifier.']);
+                    }
+                    $attack->tags = $tags->contains('id', $key)
+                        ? $tags->reject(fn ($t) => $t['id'] === $key)->values()->all()
+                        : [...$tags, AttackModifiers::tag($key)];
+                    break;
+                case 'misc': // dice added by hand, with no reason: a "misc" tag
+                    $side = in_array($input['side'] ?? null, ['bonus', 'penalty'], true) ? $input['side'] : throw ValidationException::withMessages(['dice' => 'Bonus or penalty?']);
+                    $dice = $this->diceList((string) ($input['dice'] ?? ''), 'dice');
+                    $attack->tags = [...$tags, ['id' => 'misc_'.uniqid(), 'key' => 'misc', 'label' => 'Misc', 'dice' => $dice, 'side' => $side, 'source' => 'misc', 'on' => true]];
+                    break;
+                case 'remove': // only hand-added tags can be removed; others are toggled
+                    $attack->tags = $tags->reject(fn ($t) => $t['id'] === ($input['id'] ?? null) && $t['source'] === 'misc')->values()->all();
+                    break;
+                case 'defense': // which of the target's defense dice
+                    $option = collect(Equipment::defenseOptions($attack->target->character))->firstWhere('die', $input['die'] ?? null)
+                        ?? throw ValidationException::withMessages(['defense' => 'Pick one of the target\'s defense dice.']);
+                    $attack->tags = $tags->map(fn ($t) => $t['id'] === 'defense' ? [...$t, 'dice' => $option['die'], 'label' => "Defense: {$option['label']}"] : $t)->values()->all();
+                    break;
+                case 'called':
+                    $loc = $input['location'] ?? null;
+                    if ($loc && ! isset($attack->target->character->locations()[$loc])) {
+                        throw ValidationException::withMessages(['called' => 'Pick a hit location on the target.']);
+                    }
+                    $setup['called'] = $loc ?: null;
+                    $attack->setup = $setup;
+                    $tags = $tags->reject(fn ($t) => $t['id'] === 'called');
+                    $attack->tags = $loc ? [...$tags->values(), AttackModifiers::tag('called', 'auto')] : $tags->values()->all();
+                    break;
+                case 'damage':
+                    $setup['damage'] = $this->checkDice((string) ($input['damage'] ?? ''), 'damage');
+                    $attack->setup = $setup;
+                    break;
+                case 'effects':
+                    $setup['effects'] = array_values(array_intersect(array_keys(Conditions::CATALOGUE), (array) ($input['effects'] ?? [])));
+                    $attack->setup = $setup;
+                    break;
+                default:
+                    throw ValidationException::withMessages(['op' => 'Unknown change.']);
+            }
+            // agreeing means agreeing to this version: any change needs both to press Roll again
+            $attack->version++;
+            $attack->attacker_ready = false;
+            $attack->overseer_ready = false;
+            $attack->save();
+
+            return $attack;
+        });
+    }
+
+    public function cancel(User $user, Attack $attack): void
+    {
+        $this->mustEdit($user, $attack);
+        if ($attack->status !== Attack::SETUP) {
+            throw ValidationException::withMessages(['attack' => 'This attack has already been rolled.']);
+        }
+        $attack->update(['status' => Attack::CANCELLED]);
+        $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack',
+            "{$attack->attacker->character->name} called off the attack on {$attack->target->character->name}.");
+    }
+
+    // ------------------------------------------------------------------ 3. roll
+
+    /** Press Roll for your side. When everyone needed has pressed it, the attack is rolled. */
+    public function ready(User $user, Attack $attack, int $version): Attack
+    {
+        $overseer = $this->isOverseer($user, $attack->encounter);
+        if (! $overseer && ! $this->runsAttacker($user, $attack)) {
+            abort(403);
+        }
+
+        return DB::transaction(function () use ($user, $attack, $version, $overseer) {
+            $attack = Attack::whereKey($attack->id)->lockForUpdate()->with('attacker.character', 'target.character', 'encounter')->first();
+            if ($attack->status !== Attack::SETUP) {
+                throw ValidationException::withMessages(['attack' => 'This attack has already been rolled.']);
+            }
+            if ($attack->version !== $version) {
+                throw ValidationException::withMessages(['attack' => 'The attack just changed. Check the tags and press Roll again.']);
+            }
+            $overseer ? $attack->overseer_ready = true : $attack->attacker_ready = true;
+            if ($attack->overseer_ready && ($attack->overseer_only || $attack->attacker_ready)) {
+                $this->roll($user, $attack);
+            }
+            $attack->save();
+
+            return $attack;
+        });
+    }
+
+    private function roll(User $user, Attack $attack): void
+    {
+        $setup = $attack->setup;
+        $attackerChar = $attack->attacker->character;
+        $targetChar = $attack->target->character;
+        $on = collect($attack->tags)->where('on', true);
+        $sizes = fn (string $side) => $on->where('side', $side)->flatMap(fn ($t) => Equipment::diceList($t['dice']))->values()->all();
+
+        $roll = $this->dice->check((int) $setup['target'], (int) ($attackerChar->abilities['L'] ?? 5), $sizes('bonus'), $sizes('penalty'));
+        $paralyzed = $this->combat->hasEffect($targetChar, 'paralyzed');
+        $hit = $roll['success'];
+        $defense = null;
+        $notes = [];
+        // the defender's defense die only matters if the attack would hit; criticals and paralysis can't be defended
+        $defTag = $on->firstWhere('side', 'defense');
+        if ($hit && $defTag && ! $roll['critical'] && ! $paralyzed) {
+            if ($attack->target->hasReaction()) {
+                $attack->target->increment('reactions_used');
+                $rolled = $this->dice->expression($defTag['dice'])['total'];
+                $defense = ['die' => $defTag['dice'], 'label' => $defTag['label'], 'rolled' => $rolled, 'result' => $roll['result'] + $rolled];
+                $hit = $defense['result'] <= $roll['target'];
+            } else {
+                $notes[] = "{$targetChar->name} had no reaction left to defend.";
+            }
+        }
+        if ($paralyzed) {
+            $notes[] = "{$targetChar->name} is paralyzed: the attack can't be defended.";
+        }
+        if ($setup['reaction'] ?? false) {
+            $attack->attacker->increment('reactions_used');
+        }
+
+        $result = ['roll' => $roll, 'defense' => $defense, 'hit' => $hit, 'notes' => $notes, 'rolled_by' => $user->name];
+        $who = "{$attackerChar->name} attacks {$targetChar->name} with {$setup['weapon']['label']}";
+        $rollText = "{$roll['result']} vs {$roll['target']}%".($defense ? ", +{$defense['rolled']} defense → {$defense['result']}" : '');
+        if (! $hit) {
+            $attack->status = Attack::MISSED;
+            $attack->result = $result;
+            $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack', "{$who} and misses ({$rollText}).", $result);
+
+            return;
+        }
+
+        $location = $setup['called'] ?: Combat::locationFromRoll($roll['d100'], $targetChar);
+        $damage = $this->combat->rollDamage($setup['damage'] ?: '0', (bool) $roll['critical']);
+        $rads = ! empty($setup['rads']) ? $this->dice->expression($setup['rads'])['total'] : 0;
+        $preview = Combat::applyDamage($targetChar, $location, max(0, $damage['total']), true, null, preview: true);
+        $result += [
+            'location' => $location,
+            'location_label' => $targetChar->locations()[$location]['label'] ?? $location,
+            'damage' => $damage,
+            'rads' => $rads,
+            'preview' => $preview,
+            'effects' => $setup['effects'] ?? [],
+        ];
+        $attack->status = Attack::CONFIRM;
+        $attack->result = $result;
+        $crit = $roll['critical'] ? 'Critical hit! ' : '';
+        $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack',
+            "{$who}: {$crit}hit to the {$result['location_label']} for {$damage['total']} ({$rollText}). Waiting for {$targetChar->name}'s side to confirm.", $result);
+    }
+
+    // ------------------------------------------------------------------ 4. confirm
+
+    /** Whoever runs the target accepts the hit (or the Overseer applies it, including a disputed one). */
+    public function confirm(User $user, Attack $attack): Attack
+    {
+        $overseer = $this->isOverseer($user, $attack->encounter);
+        if (! $overseer && ! $this->runsTarget($user, $attack)) {
+            abort(403);
+        }
+        if (! in_array($attack->status, [Attack::CONFIRM, Attack::DISPUTED], true) || ($attack->status === Attack::DISPUTED && ! $overseer)) {
+            throw ValidationException::withMessages(['attack' => 'This attack has already been dealt with.']);
+        }
+
+        return DB::transaction(function () use ($user, $attack) {
+            $attack = Attack::whereKey($attack->id)->lockForUpdate()->with('attacker.character', 'target.character', 'encounter')->first();
+            $r = $attack->result;
+            $target = $attack->target->character;
+            $report = Combat::applyDamage($target, $r['location'], max(0, (int) $r['damage']['total']), true, $user->id);
+            if ($r['rads'] ?? 0) {
+                $target->increment('rads', $r['rads']);
+            }
+            $effects = [];
+            foreach ($r['effects'] ?? [] as $key) {
+                $effects[] = Combat::addEffect($target, $key, $user->id)->name;
+            }
+            $attack->status = Attack::APPLIED;
+            $attack->result = [...$r, 'report' => $report, 'applied_by' => $user->name];
+            $attack->save();
+            $hit = $report[0] ?? null;
+            $text = "{$target->name} takes the hit: {$r['damage']['total']} to the {$r['location_label']}"
+                .($hit && $hit['soaked'] ? " ({$hit['soaked']} soaked by {$hit['armour']}, {$hit['taken']} to HP)" : '')
+                .($hit && $hit['crippled'] ? " — {$hit['location']} crippled!" : '')
+                .(($r['rads'] ?? 0) ? ", +{$r['rads']} rads" : '')
+                .($effects ? ', '.implode(', ', $effects) : '').'.';
+            $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack', $text, $attack->result);
+
+            return $attack;
+        });
+    }
+
+    /** The defender's side denies the hit: the Overseer decides. The Overseer denying it cancels it. */
+    public function deny(User $user, Attack $attack): Attack
+    {
+        $overseer = $this->isOverseer($user, $attack->encounter);
+        if (! $overseer && ! $this->runsTarget($user, $attack)) {
+            abort(403);
+        }
+        if (! in_array($attack->status, $overseer ? [Attack::CONFIRM, Attack::DISPUTED] : [Attack::CONFIRM], true)) {
+            throw ValidationException::withMessages(['attack' => 'This attack has already been dealt with.']);
+        }
+        $target = $attack->target->character->name;
+        if ($overseer) {
+            $attack->update(['status' => Attack::CANCELLED]);
+            $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack', "The Overseer cancelled {$attack->attacker->character->name}'s hit on {$target}.");
+        } else {
+            $attack->update(['status' => Attack::DISPUTED]);
+            $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack', "{$user->name} disputes the hit on {$target}. The Overseer decides.");
+        }
+
+        return $attack;
+    }
+
+    // ------------------------------------------------------------------ weapons
+
+    /**
+     * What the attacker can attack with: equipped weapons (natural ones included), the weapons and ram
+     * of a vehicle they're driving, and a hand-to-hand attack.
+     *
+     * @return array<int, array{key:string, label:string, group:string, skill:string, damage:string, item_id:?int, stat_block:?string}>
+     */
+    public function weapons(Combatant $attacker): array
+    {
+        $char = $attacker->character;
+        $options = [];
+        foreach ($char->items()->with('item')->where('equipped', true)->where('category', 'Weapons')->get() as $item) {
+            $options[] = $this->weaponOption($item, 'item:'.$item->id, $item->name, 'Equipped');
+        }
+        $ridden = $attacker->riding_id ? Combatant::with('character')->find($attacker->riding_id) : null;
+        if ($ridden && $ridden->character->kind === 'vehicle') {
+            $vehicle = $ridden->character;
+            foreach ($vehicle->items()->with('item')->where('equipped', true)->where('category', 'Weapons')->get() as $item) {
+                $options[] = $this->weaponOption($item, 'vehicle:'.$item->id, "{$vehicle->name}: {$item->name}", 'Vehicle');
+            }
+            $pilot = preg_match('/vertibird|aircraft|heli|plane|boat|ship/i', $vehicle->name.' '.($vehicle->concept ?? '')) ? 'Pilot' : 'Drive';
+            $options[] = [
+                'key' => 'ram:'.$vehicle->id, 'label' => "Ram with {$vehicle->name}", 'group' => 'Vehicle', 'skill' => $pilot,
+                'damage' => (string) ($vehicle->npc_data['ram'] ?? ''), 'item_id' => null, 'stat_block' => null, 'damage_text' => 'Ram damage (Rules tab: Ramming)',
+            ];
+        }
+        $unarmed = $char->phenotypeData()['unarmed'] ?? null;
+        $options[] = [
+            'key' => 'unarmed', 'label' => 'Hand-to-hand', 'group' => 'Unarmed', 'skill' => 'Unarmed',
+            'damage' => $unarmed && preg_match('/(\d*d\d+(?:\s*\+\s*\d+)?)/i', $unarmed, $m) ? strtolower(str_replace(' ', '', $m[1])) : '1d4',
+            'item_id' => null, 'stat_block' => null, 'damage_text' => $unarmed,
+        ];
+
+        return $options;
+    }
+
+    private function weaponOption($item, string $key, string $label, string $group): array
+    {
+        $w = CharacterSheet::weapon($item);
+        $stats = $item->stats();
+        [$damage, $rads] = self::splitDamage((string) ($stats['damage'] ?? ''));
+
+        return [
+            'key' => $key, 'label' => $label.($item->isNatural() ? ' (natural)' : ''), 'group' => $group, 'skill' => $w['skill'],
+            'damage' => $damage ?: $w['damage'], 'rads' => $rads, 'item_id' => $item->id,
+            'stat_block' => $stats['hit'] ?? null, // "70%+2d10 Bonus+1d4 Penalty": the stat block's own to-hit
+            'damage_text' => $stats['damage'] ?? null,
+            'properties' => trim(($stats['properties'] ?? '').' '.($stats['damage'] ?? '').' '.($item->name)),
+        ];
+    }
+
+    /**
+     * Put a weapon on the attack: skill and target %, damage, ability die, the stat block's own dice,
+     * on-hit effects, and the automatic tags (which keep their on/off state).
+     */
+    private function useWeapon(Attack $attack, array $option): void
+    {
+        $attacker = $attack->attacker->character;
+        $target = $attack->target->character;
+        $setup = $attack->setup ?? [];
+        $skill = $option['skill'];
+        $kind = AttackModifiers::kind($skill);
+        $tags = [];
+
+        // to hit: the stat block's percentage, or the skill total
+        $percent = $option['stat_block'] && preg_match('/^(\d+)\s*%/', $option['stat_block'], $m) ? (int) $m[1] : null;
+        $setup['skill'] = $skill;
+        $setup['target'] = $percent ?? Combat::skillTotal($attacker, $skill);
+        $setup['target_from'] = $percent !== null ? 'stat block' : "{$skill} skill";
+
+        $damage = $option['damage'];
+        if ($option['stat_block']) {
+            // the stat block already counts the attacker's ability; its listed bonus/penalty dice become tags
+            preg_match_all('/(\d*d\d+(?:\s*\+\s*\d*d\d+)*)\s*(bonus|penalty)/i', $option['stat_block'], $mm, PREG_SET_ORDER);
+            foreach ($mm as $i => $x) {
+                $side = strtolower($x[2]);
+                $tags[] = ['id' => "weapon_{$i}", 'key' => 'weapon', 'label' => "Stat block {$side}", 'dice' => strtolower(str_replace(' ', '', $x[1])), 'side' => $side, 'source' => 'auto', 'on' => true];
+            }
+        } else {
+            [$ability, $mode] = Combat::ATTACK_ABILITY[$skill] ?? [null, null];
+            $die = $ability ? Vdsg::abilityDie((int) ($attacker->abilities[$ability] ?? 1)) : null;
+            $name = Vdsg::ABILITIES[$ability] ?? $ability;
+            if ($die && $mode === 'hit') {
+                $tags[] = ['id' => 'ability', 'key' => 'ability', 'label' => "{$name} die", 'dice' => $die, 'side' => 'bonus', 'source' => 'auto', 'on' => true];
+            }
+            if ($die && $mode === 'damage' && $damage !== '') {
+                $damage .= "+{$die}"; // melee & unarmed: the ability die adds damage instead
+                $setup['damage_note'] = "includes {$name} die ({$die})";
+            } else {
+                unset($setup['damage_note']);
+            }
+        }
+        $setup['weapon'] = array_intersect_key($option, array_flip(['key', 'label', 'group', 'skill', 'item_id', 'damage_text']));
+        $setup['damage'] = $damage;
+        $setup['rads'] = $option['rads'] ?? null;
+        $setup['kind'] = $kind;
+        $setup['effects'] = $this->onHitEffects($option['properties'] ?? '');
+
+        // what the app can see about the two of them
+        $effects = fn (Character $c) => $c->statusEffects()->pluck('key')->filter()->all();
+        $theirs = $effects($target);
+        $mine = $effects($attacker);
+        $auto = [];
+        if (in_array('restrained', $theirs, true)) {
+            $auto[] = 'restrained';
+        }
+        if (in_array('defensive_stance', $theirs, true)) {
+            $auto[] = 'defensive_stance';
+        }
+        if (in_array('prone', $theirs, true)) {
+            $auto[] = $kind === 'melee' ? 'prone_target_melee' : 'half_cover'; // prone counts as ½ cover against ranged
+        }
+        if (in_array('blinded', $theirs, true) && $kind === 'melee') {
+            $auto[] = 'blind_target';
+        }
+        if (in_array('blinded', $mine, true)) {
+            $auto[] = 'blind_attacker';
+        }
+        if (in_array('prone', $mine, true)) {
+            $auto[] = $kind === 'melee' ? 'prone_attacker_melee' : ($skill !== 'Throw' ? 'prone_shooter' : null);
+        }
+        if ($size = AttackModifiers::sizeKey($target->npc_data['size'] ?? $target->phenotype()?->size)) {
+            $auto[] = $size;
+        }
+        if ($setup['called'] ?? null) {
+            $auto[] = 'called';
+        }
+        foreach (array_unique(array_filter($auto)) as $key) {
+            $tags[] = AttackModifiers::tag($key, 'auto');
+        }
+
+        // the target's defense die (their best one); it's rolled after the d100, using their reaction
+        $defense = Equipment::defenseOptions($target)[0] ?? null;
+        if ($defense) {
+            $tags[] = ['id' => 'defense', 'key' => 'defense', 'label' => "Defense: {$defense['label']}", 'dice' => $defense['die'], 'side' => 'defense', 'source' => 'auto',
+                'on' => $attack->target->hasReaction()];
+        }
+
+        // keep what the players already decided: rule & misc tags, and on/off of tags that are still there
+        $old = collect($attack->tags ?? []);
+        $tags = collect($tags)->map(function ($t) use ($old) {
+            $was = $old->firstWhere('id', $t['id']);
+
+            return $was ? [...$t, 'on' => $was['on']] : $t;
+        });
+        $kept = $old->filter(fn ($t) => in_array($t['source'], ['rule', 'misc'], true) && ! $tags->contains('id', $t['id']));
+        $attack->tags = $tags->concat($kept)->values()->all();
+        $attack->setup = $setup;
+    }
+
+    /** "1d6n+1d4p+5d10r" → ["1d6+1d4", "5d10"]: radiation (r) goes to rads, the rest is damage. First mode only ("1d8/1d10"). */
+    public static function splitDamage(string $text): array
+    {
+        // first damage mode, before any parry, "each", blast or properties
+        $first = preg_split('/,|\beach\b|parry|blast/i', preg_replace('/\(.*?\)/', '', $text))[0];
+        $first = trim(explode('/', $first)[0]);
+        $damage = [];
+        $rads = [];
+        preg_match_all('/([+-]?)\s*(\d*d\d+|\d+)\s*([a-z]*)/i', $first, $m, PREG_SET_ORDER);
+        foreach ($m as $part) {
+            $term = strtolower($part[2]);
+            if (strtolower($part[3]) === 'r') {
+                $rads[] = $term;
+            } else {
+                $damage[] = ($part[1] === '-' ? '-' : '+').$term;
+            }
+        }
+
+        return [ltrim(implode('', $damage), '+'), $rads ? implode('+', $rads) : null];
+    }
+
+    private function onHitEffects(string $text): array
+    {
+        $keys = [];
+        foreach (self::ON_HIT as $pattern => $key) {
+            if (preg_match($pattern, $text)) {
+                $keys[] = $key;
+            }
+        }
+
+        return array_values(array_unique($keys));
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private function mustEdit(User $user, Attack $attack): void
+    {
+        if (! $this->isOverseer($user, $attack->encounter) && ! $this->runsAttacker($user, $attack)) {
+            abort(403);
+        }
+    }
+
+    /** "2d10", "1d6+1d4" → normalised; throws on anything else. */
+    private function diceList(string $dice, string $field): string
+    {
+        $dice = strtolower(preg_replace('/\s+/', '', $dice));
+        if (! preg_match('/^\d*d\d+(\+\d*d\d+)*$/', $dice) || ! Equipment::diceList($dice)) {
+            throw ValidationException::withMessages([$field => 'Use dice like 1d10 or 2d6+1d4.']);
+        }
+
+        return $dice;
+    }
+
+    private function checkDice(string $dice, string $field): string
+    {
+        $dice = strtolower(preg_replace('/\s+/', '', $dice));
+        try {
+            $this->dice->expression($dice ?: 'x');
+        } catch (InvalidArgumentException) {
+            throw ValidationException::withMessages([$field => 'Use dice like 1d8+3.']);
+        }
+
+        return $dice;
+    }
+
+    // ------------------------------------------------------------------ for the page
+
+    /** One attack as the attack screen / notifications need it, for this user. */
+    public function present(Attack $attack, User $user): array
+    {
+        $overseer = $this->isOverseer($user, $attack->encounter);
+        $runsAttacker = $this->runsAttacker($user, $attack);
+        $editable = $attack->status === Attack::SETUP && ($overseer || $runsAttacker);
+        $target = $attack->target->character;
+        $sides = $attack->overseer_only ? ['overseer'] : ['attacker', 'overseer'];
+
+        return [
+            'id' => $attack->id,
+            'status' => $attack->status,
+            'version' => $attack->version,
+            'attacker' => ['id' => $attack->attacker_id, 'name' => $attack->attacker->character->name, 'team' => $attack->attacker->team],
+            'target' => ['id' => $attack->target_id, 'name' => $target->name, 'team' => $attack->target->team, 'has_reaction' => $attack->target->hasReaction()],
+            'setup' => $attack->setup,
+            'tags' => $attack->tags,
+            'overseer_only' => $attack->overseer_only,
+            'ready' => ['attacker' => $attack->attacker_ready, 'overseer' => $attack->overseer_ready],
+            'sides' => $sides,
+            'my_side' => $overseer ? 'overseer' : ($runsAttacker ? 'attacker' : null),
+            'editable' => $editable,
+            'weapons' => $editable ? $this->weapons($attack->attacker) : [],
+            'defense_options' => $editable ? Equipment::defenseOptions($target) : [],
+            'locations' => $editable ? collect($target->locations())->map(fn ($l, $k) => ['key' => $k, 'label' => $l['label']])->values() : [],
+            'result' => $attack->result,
+            'can_confirm' => ($attack->status === Attack::CONFIRM && ($overseer || $this->runsTarget($user, $attack))) || ($attack->status === Attack::DISPUTED && $overseer),
+            'can_deny' => ($attack->status === Attack::CONFIRM && ($overseer || $this->runsTarget($user, $attack))) || ($attack->status === Attack::DISPUTED && $overseer),
+            'defending' => $attack->target->character->user_id === $user->id && ! $overseer,
+        ];
+    }
+}

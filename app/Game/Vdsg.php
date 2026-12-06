@@ -45,8 +45,21 @@ class Vdsg
     /** Skill rank => % bonus (ranks don't stack; the highest rank applies). */
     public const RANK_BONUS = [0 => 0, 1 => 15, 2 => 20, 3 => 30, 4 => 40, 5 => 50];
 
-    /** Level => XP needed (from the levelling table). */
-    public const LEVEL_XP = [1 => 0, 2 => 200, 3 => 500, 4 => 1000, 5 => 1500, 6 => 2150, 7 => 2950, 8 => 3900];
+    /**
+     * Level => XP it costs to reach it (Rules tab: Levelling up). XP resets to 0 on each level up, keeping
+     * whatever is left over, so these are spent one level at a time.
+     */
+    public const LEVEL_XP = [
+        1 => 0, 2 => 200, 3 => 500, 4 => 1000, 5 => 1500, 6 => 2150, 7 => 2950, 8 => 3900, 9 => 4000, 10 => 5250,
+        11 => 6600, 12 => 8150, 13 => 9900, 14 => 11850, 15 => 14000, 16 => 16450, 17 => 19200, 18 => 22250,
+        19 => 25650, 20 => 29250, 21 => 33400,
+    ];
+
+    /** Skill points gained every level up. */
+    public const SKILL_POINTS_PER_LEVEL = 8;
+
+    /** Skill points each rank costs; ranks are bought in order (rank 3 needs ranks 1 and 2 first). */
+    public const RANK_COST = [1 => 5, 2 => 8, 3 => 10, 4 => 14, 5 => 20];
 
     public const HIT_LOCATIONS = [
         'head' => 'Head',
@@ -254,5 +267,36 @@ class Vdsg
     public static function xpForNextLevel(int $level): ?int
     {
         return self::LEVEL_XP[$level + 1] ?? null;
+    }
+
+    /** The level this much XP would take a character to, spending it one level at a time ("XP level"). */
+    public static function xpLevel(int $level, int $xp): int
+    {
+        while (($cost = self::xpForNextLevel($level)) !== null && $xp >= $cost) {
+            $xp -= $cost;
+            $level++;
+        }
+
+        return $level;
+    }
+
+    /** All the XP spent getting from level 1 to $level. */
+    public static function xpSpent(int $level): int
+    {
+        return array_sum(array_filter(self::LEVEL_XP, fn ($l) => $l <= $level, ARRAY_FILTER_USE_KEY));
+    }
+
+    /** Skill points for buying a skill from $from ranks up to $to (negative when selling ranks back). */
+    public static function rankCost(int $from, int $to): int
+    {
+        $total = fn (int $r) => array_sum(array_slice(self::RANK_COST, 0, max(0, $r)));
+
+        return $total($to) - $total($from);
+    }
+
+    /** Levels that grant a perk: every even level. */
+    public static function grantsPerk(int $level): bool
+    {
+        return $level % 2 === 0;
     }
 }

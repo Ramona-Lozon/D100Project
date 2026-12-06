@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Game\AttackModifiers;
 use App\Game\CharacterSheet;
 use App\Game\Conditions;
-use App\Game\Equipment;
+use App\Models\Attack;
 use App\Models\Character;
 use App\Models\Combatant;
 use App\Models\Encounter;
-use App\Models\EncounterAction;
 use App\Models\Party;
+use App\Services\AttackService;
 use App\Services\EncounterService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -18,7 +19,7 @@ use Inertia\Inertia;
 /** Turn based mode. */
 class EncounterController extends Controller
 {
-    public function __construct(private EncounterService $service) {}
+    public function __construct(private EncounterService $service, private AttackService $attacks) {}
 
     public function store(Request $request, Party $party)
     {
@@ -58,8 +59,11 @@ class EncounterController extends Controller
         $busy = (bool) $encounter->current_combatant_id;
         $canPick = fn (Combatant $c) => ! $c->acted && $encounter->isActive() && $c->id !== $encounter->current_combatant_id && ($overseer
             || (! $busy && $encounter->initiative === 'alternating' && $encounter->next_side === 'players' && $c->side() === 'players' && $c->character->user_id === $user->id));
-        $pending = $encounter->actions()->with('target.character', 'actor.character')->where('status', EncounterAction::PENDING)->oldest()->get()
-            ->filter(fn ($a) => $overseer || ($a->target && $a->target->character->user_id === $user->id));
+        // attacks being set up, and hits waiting to be confirmed, that this user takes part in
+        $attacks = $encounter->attacks()->whereIn('status', Attack::OPEN)->oldest()
+            ->with('attacker.character', 'attacker.encounter', 'target.character', 'target.encounter', 'encounter.party')->get()
+            ->filter(fn (Attack $a) => $this->attacks->canSee($user, $a))
+            ->map(fn (Attack $a) => $this->attacks->present($a, $user))->values();
 
         return Inertia::render('encounters/Show', [
             'encounter' => [
@@ -81,12 +85,8 @@ class EncounterController extends Controller
                 'skills' => collect(\App\Game\Vdsg::skillTable($c->character))->filter(fn ($s) => $s['category'] === 'combat')
                     ->map(fn ($s) => ['name' => $s['name'], 'total' => $s['total']])->values(),
             ])->values(),
-            'pending' => $pending->map(fn ($a) => [
-                'id' => $a->id, 'summary' => $a->summary, 'data' => $a->data,
-                'target' => $a->target?->character?->name, 'target_id' => $a->target_id,
-                'defense' => $a->target ? Equipment::defenseOptions($a->target->character) : [],
-                'has_reaction' => $a->target?->hasReaction() ?? false,
-            ])->values(),
+            'attacks' => $attacks,
+            'modifiers' => AttackModifiers::list(),
             'log' => $encounter->actions()->latest('id')->limit(60)->get(['id', 'type', 'status', 'summary', 'data', 'created_at']),
             'available' => $overseer ? $party->characters()->whereNotIn('id', $combatants->pluck('character_id'))->orderBy('name')->get(['id', 'name', 'kind']) : [],
             'conditions' => Conditions::list(),
@@ -220,14 +220,6 @@ class EncounterController extends Controller
         $target = isset($data['target_id']) ? $encounter->combatants()->with('character')->find($data['target_id']) : null;
         $input = $request->except(['action', 'actor_id', 'target_id']);
         $entry = $this->service->interact($request->user(), $encounter, $actor, $target, $data['action'], $input);
-
-        return back()->with('success', $entry->status === EncounterAction::PENDING ? 'Hit! Waiting for the target to react.' : $entry->summary);
-    }
-
-    public function react(Request $request, EncounterAction $encounterAction)
-    {
-        $data = $request->validate(['die' => ['nullable', 'string', 'max:20']]);
-        $entry = $this->service->react($request->user(), $encounterAction, $data['die'] ?? null);
 
         return back()->with('success', $entry->summary);
     }

@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'kind', 'party_id', 'active', 'hit_locations', 'cr', 'xp_value', 'npc_data',
     'name', 'concept', 'backstory', 'phenotype_key', 'subtype_key', 'origin_id', 'origin_tag_skill',
     'base_abilities', 'ability_bonus_choice', 'tag_skills', 'traits', 'perks', 'mutations',
-    'level', 'xp', 'caps', 'rads', 'fatigue', 'special_dice', 'hp_current', 'skill_ranks', 'skill_bonus', 'notes',
+    'level', 'xp', 'skill_points', 'perk_points', 'starting_perks', 'favourite_perks', 'caps', 'rads', 'fatigue', 'special_dice', 'hp_current', 'skill_ranks', 'skill_bonus', 'notes',
 ])]
 class Character extends Model
 {
@@ -27,6 +27,10 @@ class Character extends Model
             'tag_skills' => 'array',
             'traits' => 'array',
             'perks' => 'array',
+            'starting_perks' => 'array',
+            'favourite_perks' => 'array',
+            'skill_points' => 'integer',
+            'perk_points' => 'integer',
             'mutations' => 'array',
             'hp_current' => 'array',
             'skill_ranks' => 'array',

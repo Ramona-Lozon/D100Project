@@ -12,6 +12,8 @@ import CheckDialog from '@/components/CheckDialog.vue';
 import HpBar from '@/components/HpBar.vue';
 import LastRoll from '@/components/LastRoll.vue';
 import Modal from '@/components/Modal.vue';
+import PerkItem from '@/components/PerkItem.vue';
+import PerkPicker from '@/components/PerkPicker.vue';
 import SendItemModal from '@/components/SendItemModal.vue';
 
 const props = defineProps({
@@ -72,12 +74,39 @@ const rollSkill = (s) => (check.value = { label: `${s.name} check`, target: s.to
 const rollAbility = (a) => (check.value = { label: `${a.name} check`, target: a.check, characterId: c.value.id, ability: a.key });
 const rollKnowledge = (k) => (check.value = { label: `${k.name} knowledge`, target: k.total, characterId: c.value.id });
 const setRank = (skill, rank) => patch({ skill_ranks: { ...c.value.skill_ranks, [skill]: Number(rank) } });
+// player characters buy ranks one at a time with skill points
+const nextRankCost = (s) => c.value.rank_cost?.[s.rank + 1] ?? null;
+const rankBonus = (r) => (c.value.rank_bonus ?? RANK_BONUS)[r] ?? 0;
+// rank bonuses replace each other (rank 2 is +20% in total, not +15 +20), so a rank adds the difference
+const rankGain = (r) => rankBonus(r) - rankBonus(r - 1);
+const rankChart = computed(() => [1, 2, 3, 4, 5].map((r) => ({ rank: r, cost: c.value.rank_cost?.[r], bonus: rankBonus(r), gain: rankGain(r) })));
+const canRaise = (s) => nextRankCost(s) !== null && c.value.skill_points >= nextRankCost(s);
+// the skill lightbox: looked up by name so it updates after buying a rank
+const viewSkill = ref(null);
+const skill = computed(() => c.value.skills.find((x) => x.name === viewSkill.value) || null);
+const tagBonus = (s) => (s.tag ? s.total - s.base - rankBonus(s.rank) - s.bonus : 0);
+const ABILITY_NAMES = computed(() => Object.fromEntries(c.value.abilities.map((a) => [a.key, a.name])));
+
+// ---------- levelling ----------
+const levellingUp = ref(false);
+const resetting = ref(false);
+const resetName = ref('');
+const levelUp = () => router.post(`/characters/${c.value.id}/level-up`, {}, { preserveScroll: true, onSuccess: () => (levellingUp.value = false) });
+const resetLevel = () =>
+    router.post(`/characters/${c.value.id}/reset-level`, { name: resetName.value }, {
+        preserveScroll: true,
+        onSuccess: () => {
+            resetting.value = false;
+            resetName.value = '';
+        },
+    });
+const levelTip = 'Level up spends the next level\'s XP (whatever is left over carries on) for 8 skill points, plus a perk point on even levels. XP level is how high your current XP could take you.';
 
 // ---------- perks / traits / mutations ----------
-const editing = ref(null); // 'perks' | 'traits' | 'mutations'
+const editing = ref(null); // 'traits' | 'mutations' (perks have their own picker)
 const picked = ref([]);
 const filter = ref('');
-const optionKey = { perks: 'perkOptions', traits: 'traitOptions', mutations: 'mutationOptions' };
+const optionKey = { traits: 'traitOptions', mutations: 'mutationOptions' };
 const openEditor = (kind) => {
     editing.value = kind;
     picked.value = c.value[kind].map((x) => x.id);
@@ -90,6 +119,20 @@ const options = computed(() => {
     return list.filter((o) => !q || o.name.toLowerCase().includes(q) || (o.tree || '').toLowerCase().includes(q));
 });
 const togglePick = (id) => (picked.value.includes(id) ? (picked.value = picked.value.filter((x) => x !== id)) : picked.value.push(id));
+// ---------- perks ----------
+const addingPerk = ref(false);
+const openPerkPicker = () => {
+    addingPerk.value = true;
+    if (!props.perkOptions) router.reload({ only: ['perkOptions'] });
+};
+const isFavourite = (p) => (c.value.favourite_perks || []).includes(p.id);
+const isStarting = (p) => c.value.levels_up && (c.value.starting_perks || []).includes(p.id);
+const myPerks = computed(() => [...c.value.perks].sort((a, b) => isFavourite(b) - isFavourite(a)));
+const favouritePerk = (p) => router.post(`/characters/${c.value.id}/perks/${p.id}/favourite`, {}, { preserveScroll: true, preserveState: true });
+const removePerk = (p) =>
+    confirm(c.value.levels_up ? `Remove ${p.name}? Its perk point comes back.` : `Remove ${p.name}?`) &&
+    router.delete(`/characters/${c.value.id}/perks/${p.id}`, { preserveScroll: true, preserveState: true });
+const perkButtonHot = computed(() => c.value.levels_up && c.value.perk_points > 0);
 const saveEditor = () => {
     patch({ [editing.value]: picked.value });
     editing.value = null;
@@ -150,9 +193,27 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
 
     <!-- vitals strip -->
     <div class="panel mb-6 grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 lg:grid-cols-7">
+        <template v-if="c.levels_up">
+            <div>
+                <div class="label">Level <Tip title="Levelling up" :text="levelTip" /></div>
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-lg text-pip-300">{{ c.level }}</span>
+                    <button v-if="canEdit" class="btn-primary px-2 py-0.5 text-xs" :disabled="c.xp_level <= c.level" :title="c.xp_level <= c.level ? `Needs ${c.xp_next ?? '—'} XP` : ''" @click="levellingUp = true">
+                        Level up
+                    </button>
+                </div>
+            </div>
+            <div>
+                <label class="label" for="xp">{{ c.xp_next ? `XP / ${c.xp_next}` : 'XP' }}</label>
+                <input id="xp" v-model.number="vitals.xp" type="number" min="0" class="input font-mono" :disabled="!canEdit" @change="saveVital('xp')" />
+            </div>
+            <div>
+                <div class="label">XP level <Tip title="XP level" text="The level your XP is worth, spending it one level at a time. Press Level up to get there." /></div>
+                <div class="py-1.5 font-mono text-lg" :class="c.xp_level > c.level ? 'text-amber-glow' : 'text-vault-300'">{{ c.xp_level }}</div>
+            </div>
+        </template>
         <div v-for="v in [
-            { key: 'level', label: 'Level' },
-            { key: 'xp', label: c.xp_next ? `XP / ${c.xp_next}` : 'XP' },
+            ...(c.levels_up ? [] : [{ key: 'level', label: 'Level' }, { key: 'xp', label: c.xp_next ? `XP / ${c.xp_next}` : 'XP' }]),
             { key: 'caps', label: 'Caps' },
             { key: 'rads', label: 'Rads' },
             { key: 'fatigue', label: 'Fatigue' },
@@ -165,6 +226,16 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
             <div class="label">Action points</div>
             <div class="py-1.5 font-mono text-lg text-pip-300">{{ c.ap_max }}</div>
         </div>
+        <template v-if="c.levels_up">
+            <div v-for="p in [{ key: 'skill_points', label: 'Skill points' }, { key: 'perk_points', label: 'Perk points' }]" :key="p.key">
+                <label class="label" :for="p.key">{{ p.label }}</label>
+                <input v-if="isGm" :id="p.key" :value="c[p.key]" type="number" min="0" class="input font-mono" title="The Overseer can hand out extra points" @change="patch({ [p.key]: Number($event.target.value) || 0 })" />
+                <div v-else class="py-1.5 font-mono text-lg" :class="c[p.key] ? 'text-amber-glow' : 'text-vault-300'">{{ c[p.key] }}</div>
+            </div>
+            <div v-if="canEdit" class="flex items-end">
+                <button class="btn-ghost px-2 py-1 text-xs" :disabled="c.level <= 1" @click="resetting = true">Reset to level 1</button>
+            </div>
+        </template>
         <template v-if="isGm && (c.kind !== 'character' || c.cr || c.xp_value)">
             <div>
                 <label class="label" for="cr">Challenge rating</label>
@@ -355,53 +426,34 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                 </button>
             </div>
 
-            <!-- skills -->
+            <!-- skills: name, ranks and total; tap one for everything else -->
             <section v-if="tab === 'skills'" class="space-y-6">
-                <div class="grid gap-6 xl:grid-cols-2">
+                <div v-if="c.levels_up" class="panel flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+                    <span class="label m-0">Skill points available</span>
+                    <span class="font-mono text-2xl" :class="c.skill_points ? 'text-amber-glow' : 'text-vault-400'">{{ c.skill_points }}</span>
+                    <span class="text-xs text-vault-500 sm:ml-auto">Tap a skill to see its breakdown and buy ranks.</span>
+                </div>
+                <div class="grid gap-6 lg:grid-cols-2">
                     <div v-for="group in [{ title: 'Combat skills', rows: combat }, { title: 'Vocational skills', rows: vocational }]" :key="group.title" class="panel p-4">
-                        <h2 class="panel-title mb-2">{{ group.title }}</h2>
-                        <table class="w-full text-sm">
-                            <thead class="font-mono text-[10px] tracking-wider text-vault-500 uppercase">
-                                <tr>
-                                    <th class="py-1 text-left">Skill</th>
-                                    <th>Base <Tip title="Base" text="The two governing ability scores added together." /></th>
-                                    <th>Rank</th>
-                                    <th>Total</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-for="s in group.rows" :key="s.name" class="border-t border-vault-800">
-                                    <td class="py-1.5" :class="s.tag ? 'text-pip-300' : 'text-vault-200'">
+                        <div class="mb-1 flex items-center justify-between font-mono text-[10px] tracking-wider text-vault-500 uppercase">
+                            <h2 class="panel-title">{{ group.title }}</h2>
+                            <span class="flex gap-6 pr-1"><span>Ranks</span><span class="w-10 text-right">Total</span></span>
+                        </div>
+                        <ul>
+                            <li v-for="s in group.rows" :key="s.name" class="border-t border-vault-800">
+                                <button class="flex w-full items-center gap-3 py-2 text-left text-sm hover:bg-vault-900/60" :aria-label="`${s.name}: ${s.total}%, ${s.rank} of 5 ranks. Show details`" @click="viewSkill = s.name">
+                                    <span class="min-w-0 flex-1 truncate" :class="s.tag ? 'text-pip-300' : 'text-vault-200'">
                                         {{ s.name }}
                                         <span v-if="s.tag" class="ml-1 font-mono text-[10px] text-pip-500">TAG</span>
-                                        <span v-if="s.bonus" class="ml-1 font-mono text-[10px] text-amber-glow">+{{ s.bonus }}</span>
-                                        <span v-if="s.dice" class="ml-1 font-mono text-[10px]" :class="s.dice > 0 ? 'text-pip-400' : 'text-danger'">
-                                            {{ s.dice > 0 ? '+' : '−' }}1d{{ Math.abs(s.dice) }}<Tip
-                                                :title="s.name"
-                                                :text="`${s.dice > 0 ? 'Bonus' : 'Penalty'} die 1d${Math.abs(s.dice)} on every ${s.name} check, from your phenotype or feature. It's added automatically when you roll.`"
-                                            />
-                                        </span>
-                                    </td>
-                                    <td class="text-center font-mono text-xs text-vault-400">{{ s.base }} <span class="text-vault-600">({{ s.abilities.join('+') }})</span></td>
-                                    <td class="text-center">
-                                        <select
-                                            v-if="canEdit"
-                                            :value="s.rank"
-                                            class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5 font-mono text-xs"
-                                            @change="setRank(s.name, $event.target.value)"
-                                        >
-                                            <option v-for="r in RANKS" :key="r" :value="r">{{ r }}{{ r ? ` (+${RANK_BONUS[r]})` : '' }}</option>
-                                        </select>
-                                        <span v-else class="font-mono text-xs">{{ s.rank }}</span>
-                                    </td>
-                                    <td class="text-center font-mono font-bold text-pip-300">{{ s.total }}%</td>
-                                    <td class="text-right">
-                                        <button v-if="canEdit" class="btn-ghost px-2 py-0.5 text-xs" @click="rollSkill(s)">Roll</button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                        <span v-if="s.dice" class="ml-1 font-mono text-[10px]" :class="s.dice > 0 ? 'text-pip-400' : 'text-danger'">{{ s.dice > 0 ? '+' : '−' }}1d{{ Math.abs(s.dice) }}</span>
+                                    </span>
+                                    <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+                                        <span v-for="r in 5" :key="r" class="h-2 w-2 rounded-full border" :class="r <= s.rank ? 'border-pip-400 bg-pip-400' : 'border-vault-600'"></span>
+                                    </span>
+                                    <span class="w-10 text-right font-mono font-bold text-pip-300">{{ s.total }}%</span>
+                                </button>
+                            </li>
+                        </ul>
                     </div>
                 </div>
                 <div v-if="c.knowledge.length" class="panel p-4">
@@ -426,8 +478,31 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                     <p class="text-vault-300">{{ c.origin_detail?.feature }}</p>
                     <p class="mt-2 text-xs text-vault-500">Origin tag skill: {{ c.origin_detail?.tag || '—' }}</p>
                 </div>
+                <div class="panel p-4 text-sm">
+                    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="panel-title">Perks</h2>
+                        <button
+                            v-if="canEdit"
+                            class="px-3 py-1 text-xs"
+                            :class="perkButtonHot ? 'btn-primary shadow-[0_0_12px] shadow-amber-glow/60 ring-1 ring-amber-glow' : 'btn-ghost'"
+                            @click="openPerkPicker"
+                        >
+                            + Add perk<template v-if="perkButtonHot"> ({{ c.perk_points }} point{{ c.perk_points === 1 ? '' : 's' }} to spend)</template>
+                        </button>
+                    </div>
+                    <p v-if="!myPerks.length" class="text-vault-500">None yet.</p>
+                    <ul>
+                        <PerkItem v-for="p in myPerks" :key="p.id" :perk="p" :favourite="isFavourite(p)" :can-favourite="canEdit" @favourite="favouritePerk">
+                            <span v-if="isStarting(p)" class="chip text-[10px]">starting</span>
+                            <template #details>
+                                <button v-if="canEdit" class="btn-ghost mt-2 px-2 py-0.5 text-xs" @click="removePerk(p)">
+                                    Remove{{ c.levels_up && !isStarting(p) ? ' (refund the point)' : '' }}
+                                </button>
+                            </template>
+                        </PerkItem>
+                    </ul>
+                </div>
                 <div v-for="kind in [
-                    { key: 'perks', title: 'Perks', canChange: canEdit, text: (p) => p.description, sub: (p) => `${p.tree} · level ${p.level}` },
                     { key: 'traits', title: 'Traits', canChange: canEdit, text: (t) => t.description },
                     { key: 'mutations', title: 'Mutations', canChange: canEdit, text: (m) => m.effects },
                 ]" :key="kind.key" class="panel p-4 text-sm">
@@ -523,5 +598,124 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
             </button>
         </div>
         <div class="mt-4 flex justify-end"><button class="btn-primary" @click="saveEditor">Save</button></div>
+    </Modal>
+
+    <Modal v-if="skill" :title="skill.name" @close="viewSkill = null">
+        <div class="space-y-4 text-sm">
+            <p class="text-xs text-vault-400">
+                {{ skill.category === 'combat' ? 'Combat' : 'Vocational' }} skill ·
+                {{ skill.abilities.map((k) => ABILITY_NAMES[k] || k).join(' + ') }}<span v-if="skill.tag" class="text-pip-400"> · tag skill</span>
+            </p>
+
+            <table class="w-full font-mono text-sm">
+                <tbody>
+                    <tr>
+                        <td class="py-1 text-vault-400">Base ({{ skill.abilities.join(' + ') }})</td>
+                        <td class="text-right">{{ skill.base }}</td>
+                    </tr>
+                    <tr v-if="skill.tag">
+                        <td class="py-1 text-vault-400">Tag skill</td>
+                        <td class="text-right text-pip-300">+{{ tagBonus(skill) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="py-1 text-vault-400">Rank {{ skill.rank }}/5</td>
+                        <td class="text-right" :class="skill.rank ? 'text-pip-300' : 'text-vault-600'">+{{ rankBonus(skill.rank) }}</td>
+                    </tr>
+                    <tr v-if="skill.bonus">
+                        <td class="py-1 text-vault-400">Other bonuses <Tip title="Other bonuses" text="From your phenotype subtype, features or the Overseer." /></td>
+                        <td class="text-right text-amber-glow">{{ skill.bonus > 0 ? '+' : '' }}{{ skill.bonus }}</td>
+                    </tr>
+                    <tr class="border-t border-vault-700">
+                        <td class="py-1.5 font-sans font-semibold text-vault-200">Total</td>
+                        <td class="text-right text-lg font-bold text-pip-300">{{ skill.total }}%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p v-if="skill.dice" class="text-xs" :class="skill.dice > 0 ? 'text-pip-400' : 'text-danger'">
+                {{ skill.dice > 0 ? 'Bonus' : 'Penalty' }} die 1d{{ Math.abs(skill.dice) }} on every {{ skill.name }} check (phenotype or feature), added automatically when you roll.
+            </p>
+
+            <!-- ranks -->
+            <div class="border-t border-vault-800 pt-3">
+                <div class="flex items-center justify-between">
+                    <span class="label m-0">Ranks</span>
+                    <span v-if="c.levels_up" class="text-xs text-vault-400">Skill points: <b class="font-mono" :class="c.skill_points ? 'text-amber-glow' : ''">{{ c.skill_points }}</b></span>
+                </div>
+                <div class="mt-2 flex items-center gap-3">
+                    <template v-if="c.levels_up && canEdit">
+                        <button class="btn-ghost px-2 py-0.5" :disabled="!skill.rank" :aria-label="`Lower ${skill.name} rank`" @click="setRank(skill.name, skill.rank - 1)">−</button>
+                    </template>
+                    <span class="inline-flex items-center gap-1" :aria-label="`${skill.rank} of 5 ranks`">
+                        <span v-for="r in 5" :key="r" class="h-3 w-3 rounded-full border" :class="r <= skill.rank ? 'border-pip-400 bg-pip-400' : 'border-vault-600'"></span>
+                        <span class="ml-1 font-mono text-xs text-vault-400">{{ skill.rank }}/5</span>
+                    </span>
+                    <template v-if="c.levels_up && canEdit">
+                        <button class="btn-primary px-2 py-0.5" :disabled="!canRaise(skill)" :aria-label="`Raise ${skill.name} rank`" @click="setRank(skill.name, skill.rank + 1)">+</button>
+                    </template>
+                    <select v-else-if="canEdit" :value="skill.rank" class="input w-auto py-0.5 font-mono text-xs" aria-label="Rank" @change="setRank(skill.name, $event.target.value)">
+                        <option v-for="r in RANKS" :key="r" :value="r">{{ r }}{{ r ? ` (+${RANK_BONUS[r]})` : '' }}</option>
+                    </select>
+                </div>
+                <p v-if="c.levels_up" class="mt-2 text-xs text-vault-400">
+                    <template v-if="nextRankCost(skill) !== null">
+                        Next rank: <b class="font-mono" :class="canRaise(skill) ? 'text-amber-glow' : ''">{{ nextRankCost(skill) }} skill points</b>
+                        for <b class="font-mono text-pip-300">+{{ rankGain(skill.rank + 1) }}%</b> ({{ skill.total + rankGain(skill.rank + 1) }}% total).
+                        <span v-if="!canRaise(skill)" class="text-vault-500">Not enough skill points.</span>
+                    </template>
+                    <template v-else>All 5 ranks bought.</template>
+                    <span v-if="skill.rank"> Selling rank {{ skill.rank }} back returns {{ c.rank_cost[skill.rank] }} points.</span>
+                </p>
+                <details class="mt-2 text-xs">
+                    <summary class="cursor-pointer text-vault-500">Rank costs</summary>
+                    <ul class="mt-1 space-y-0.5 font-mono text-vault-400">
+                        <li v-for="r in rankChart" :key="r.rank" :class="r.rank <= skill.rank ? 'text-pip-300' : ''">
+                            Rank {{ r.rank }}: {{ r.cost }} pts → +{{ r.bonus }}% <span v-if="r.rank > 1" class="text-vault-500">(+{{ r.gain }} over rank {{ r.rank - 1 }})</span>
+                        </li>
+                    </ul>
+                    <p class="mt-1 text-vault-500">Ranks are bought in order. A rank's bonus replaces the one before it.</p>
+                </details>
+            </div>
+
+            <div v-if="canEdit" class="flex justify-end border-t border-vault-800 pt-3">
+                <button class="btn-primary" @click="rollSkill(skill); viewSkill = null">Roll {{ skill.name }} ({{ skill.total }}%)</button>
+            </div>
+        </div>
+    </Modal>
+
+    <PerkPicker v-if="addingPerk" :character="c" :options="perkOptions" @close="addingPerk = false" />
+
+    <Modal v-if="levellingUp" :title="`Level up ${c.name}?`" @close="levellingUp = false">
+        <div class="space-y-2 text-sm text-vault-300">
+            <p>
+                {{ c.name }} goes to <b class="text-pip-300">level {{ c.level + 1 }}</b>, spending <b class="font-mono">{{ c.xp_next }}</b> XP
+                (<span class="font-mono">{{ c.xp - c.xp_next }}</span> left over).
+            </p>
+            <p>
+                Gains <b class="text-pip-300">8 skill points</b><template v-if="c.level_perk"> and <b class="text-pip-300">a perk point</b></template>.
+            </p>
+            <p v-if="c.xp_level > c.level + 1" class="text-xs text-vault-500">There's enough XP to go up to level {{ c.xp_level }}; each level is a separate press.</p>
+        </div>
+        <div class="mt-4 flex justify-end gap-2">
+            <button class="btn-ghost" @click="levellingUp = false">Not yet</button>
+            <button class="btn-primary" @click="levelUp">Level up</button>
+        </div>
+    </Modal>
+
+    <Modal v-if="resetting" :title="`Reset ${c.name} to level 1?`" @close="resetting = false">
+        <div class="space-y-2 text-sm text-vault-300">
+            <p>This takes {{ c.name }} back to level 1 so they can level up again:</p>
+            <ul class="list-inside list-disc text-xs text-vault-400">
+                <li>the XP spent on levels is given back</li>
+                <li>all skill ranks and unspent skill and perk points are cleared</li>
+                <li>perks taken while levelling are removed; the starting perk stays</li>
+            </ul>
+            <label class="label mt-3" for="reset-name">Type <b class="text-vault-200 normal-case">{{ c.name }}</b> to confirm</label>
+            <input id="reset-name" v-model="resetName" class="input" autocomplete="off" @keyup.enter="resetName.trim() === c.name.trim() && resetLevel()" />
+            <p v-if="$page.props.errors?.name" class="error">{{ $page.props.errors.name }}</p>
+        </div>
+        <div class="mt-4 flex justify-end gap-2">
+            <button class="btn-ghost" @click="resetting = false">Cancel</button>
+            <button class="btn-danger" :disabled="resetName.trim() !== c.name.trim()" @click="resetLevel">Reset to level 1</button>
+        </div>
     </Modal>
 </template>

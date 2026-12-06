@@ -7,7 +7,6 @@ use App\Game\Equipment;
 use App\Models\Character;
 use App\Models\Combatant;
 use App\Models\Encounter;
-use App\Models\EncounterAction;
 use App\Models\StatBlock;
 use App\Services\EncounterBuilder;
 
@@ -176,20 +175,24 @@ class EncounterBuilderTest extends GameTestCase
         $this->app->instance(Dice::class, new Dice(fn ($min, $max) => $min)); // every roll is a 1: attacks always hit
         $raider = $c('Raider A');
         $attack = function () use ($gm, $e, $raider, $sola) {
-            $this->actingAs($gm)->post("/encounters/{$e->id}/interact", ['action' => 'attack', 'actor_id' => $raider->id, 'target_id' => $sola->id, 'skill' => 'Unarmed', 'damage' => '1']);
+            $this->actingAs($gm)->post("/encounters/{$e->id}/attacks", ['actor_id' => $raider->id, 'target_id' => $sola->id])->assertSessionHasNoErrors();
+            $a = \App\Models\Attack::where('status', 'setup')->latest('id')->firstOrFail();
+            $this->actingAs($gm)->post("/attacks/{$a->id}/roll", ['version' => $a->version])->assertSessionHasNoErrors();
 
-            return EncounterAction::where('status', 'pending')->latest('id')->firstOrFail();
+            return $a->fresh();
         };
-        $die = Equipment::defenseOptions($sola->character)[0]['die'];
-        $this->actingAs($player)->post('/encounter-actions/'.$attack()->id.'/react', ['die' => $die])->assertSessionHasNoErrors();
-        $this->assertSame(1, $sola->fresh()->reactions_used);
-        $second = $attack();
-        $this->actingAs($player)->post("/encounter-actions/{$second->id}/react", ['die' => $die])->assertSessionHasErrors('die');
-        $this->actingAs($player)->post("/encounter-actions/{$second->id}/react", [])->assertSessionHasNoErrors();
+        // a natural 1 is a critical: it can't be defended, so no reaction is used
+        $this->assertNull($attack()->result['defense']);
+        $this->assertSame(0, $sola->fresh()->reactions_used);
 
-        // the Overseer can give extra reactions
+        // the Overseer can give extra reactions, and they show on the defense tag
         $this->actingAs($gm)->patch("/combatants/{$sola->id}", ['reactions' => 2])->assertSessionHasNoErrors();
-        $this->actingAs($player)->post('/encounter-actions/'.$attack()->id.'/react', ['die' => $die])->assertSessionHasNoErrors();
+        $sola->update(['reactions_used' => 2]);
+        $this->actingAs($gm)->post("/encounters/{$e->id}/attacks", ['actor_id' => $raider->id, 'target_id' => $sola->id]);
+        $this->assertFalse(collect(\App\Models\Attack::latest('id')->first()->tags)->firstWhere('id', 'defense')['on']);
+        $sola->update(['reactions_used' => 1]);
+        $this->actingAs($gm)->post('/encounters/'.$e->id.'/attacks', ['actor_id' => $c('Raider B')->id, 'target_id' => $sola->id]);
+        $this->assertTrue(collect(\App\Models\Attack::latest('id')->first()->tags)->firstWhere('id', 'defense')['on']);
     }
 
     public function test_stat_block_loot_becomes_inventory(): void
