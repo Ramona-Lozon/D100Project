@@ -93,7 +93,9 @@ const final = computed(() =>
         props.rules.defaultMax,
     ),
 );
-const hpPerLocation = computed(() => Math.max(1, final.value.abilities.E * (phenotype.value?.hp_multiplier || 2) + final.value.hp));
+// e.g. super mutants add their Endurance ability bonus to every location
+const hpAbilityBonus = computed(() => (phenotype.value?.modifiers?.hp_ability_bonus || []).reduce((sum, a) => sum + abilityBonus(final.value.abilities[a]), 0));
+const hpPerLocation = computed(() => Math.max(1, final.value.abilities.E * (phenotype.value?.hp_multiplier || 2) + hpAbilityBonus.value + final.value.hp));
 
 // ---------- traits ----------
 const toggleTrait = (id) => {
@@ -216,7 +218,7 @@ const filteredPerks = computed(() => {
                         @click="form.phenotype_key = p.key"
                     >
                         <div class="font-semibold text-vault-200">{{ p.name }}</div>
-                        <div class="text-xs text-vault-400">{{ p.size }} · HP {{ p.hp_multiplier }}× END</div>
+                        <div class="text-xs text-vault-400">{{ p.size }} · HP {{ p.hp_multiplier }}× END{{ p.modifiers?.hp_ability_bonus?.length ? ' + END bonus' : '' }}</div>
                     </button>
                 </div>
                 <div v-if="phenotype" class="space-y-3">

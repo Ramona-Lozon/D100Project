@@ -1,17 +1,21 @@
 <?php
 
 use App\Http\Controllers\AdjustController;
+use App\Http\Controllers\AttackController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\BuilderController;
 use App\Http\Controllers\CharacterController;
 use App\Http\Controllers\CharacterItemController;
+use App\Http\Controllers\CharacterPerkController;
 use App\Http\Controllers\CompendiumController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiceController;
+use App\Http\Controllers\EncounterBuilderController;
 use App\Http\Controllers\EncounterController;
 use App\Http\Controllers\ItemTransferController;
 use App\Http\Controllers\PartyCharacterController;
 use App\Http\Controllers\PartyController;
+use App\Http\Controllers\PhenotypeFeatureController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\StatusEffectController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +37,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/builder/random-mutation', [BuilderController::class, 'randomMutation'])->name('builder.random-mutation');
 
     Route::post('/characters/{character}/adjust', AdjustController::class)->name('characters.adjust');
+    Route::post('/characters/{character}/perks', [CharacterPerkController::class, 'store'])->name('characters.perks.store');
+    Route::delete('/characters/{character}/perks/{perk}', [CharacterPerkController::class, 'destroy'])->name('characters.perks.destroy');
+    Route::post('/characters/{character}/perks/{perk}/favourite', [CharacterPerkController::class, 'favourite'])->name('characters.perks.favourite');
+    Route::post('/characters/{character}/level-up', [CharacterController::class, 'levelUp'])->name('characters.level-up');
+    Route::post('/characters/{character}/reset-level', [CharacterController::class, 'resetLevel'])->name('characters.reset-level');
+    Route::post('/characters/{character}/growth-check', [PhenotypeFeatureController::class, 'growth'])->name('characters.growth');
+    Route::post('/characters/{character}/stress-check', [PhenotypeFeatureController::class, 'stress'])->name('characters.stress');
     Route::post('/characters/{character}/effects', [StatusEffectController::class, 'store'])->name('effects.store');
     Route::patch('/effects/{statusEffect}', [StatusEffectController::class, 'update'])->name('effects.update');
     Route::delete('/effects/{statusEffect}', [StatusEffectController::class, 'destroy'])->name('effects.destroy');
@@ -49,7 +60,15 @@ Route::middleware('auth')->group(function () {
     // turn based mode
     Route::get('/encounters/{encounter}', [EncounterController::class, 'show'])->name('encounters.show');
     Route::post('/encounters/{encounter}/interact', [EncounterController::class, 'interact'])->name('encounters.interact');
-    Route::post('/encounter-actions/{encounterAction}/react', [EncounterController::class, 'react'])->name('encounters.react');
+    Route::post('/encounters/{encounter}/attacks', [AttackController::class, 'store'])->name('attacks.store');
+    Route::patch('/attacks/{attack}', [AttackController::class, 'update'])->name('attacks.update');
+    Route::post('/attacks/{attack}/roll', [AttackController::class, 'roll'])->name('attacks.roll');
+    Route::post('/attacks/{attack}/cancel', [AttackController::class, 'cancel'])->name('attacks.cancel');
+    Route::post('/attacks/{attack}/confirm', [AttackController::class, 'confirm'])->name('attacks.confirm');
+    Route::post('/attacks/{attack}/deny', [AttackController::class, 'deny'])->name('attacks.deny');
+    Route::post('/encounters/{encounter}/pick', [EncounterController::class, 'pick'])->name('encounters.pick');
+    Route::post('/encounters/{encounter}/end-turn', [EncounterController::class, 'endTurn'])->name('encounters.end-turn');
+    Route::post('/combatants/{combatant}/bonus', [EncounterController::class, 'bonus'])->name('combatants.bonus');
 
     // inventory
     Route::get('/items/search', [CharacterItemController::class, 'search'])->name('items.search');
@@ -82,6 +101,24 @@ Route::middleware('auth')->group(function () {
         Route::delete('/parties/{party}', [PartyController::class, 'destroy'])->name('parties.destroy');
         Route::post('/parties/{party}/invite', [PartyController::class, 'invite'])->name('parties.invite');
         Route::post('/parties/{party}/encounters', [EncounterController::class, 'store'])->name('encounters.store');
+
+        // encounter builder
+        Route::get('/encounter-builder', [EncounterBuilderController::class, 'index'])->name('builder.index');
+        Route::post('/encounter-builder', [EncounterBuilderController::class, 'store'])->name('builder.store');
+        Route::get('/encounter-builder/{encounter}', [EncounterBuilderController::class, 'show'])->name('builder.show');
+        Route::patch('/encounter-builder/{encounter}', [EncounterBuilderController::class, 'update'])->name('builder.update');
+        Route::delete('/encounter-builder/{encounter}', [EncounterBuilderController::class, 'destroy'])->name('builder.destroy');
+        Route::post('/encounter-builder/{encounter}/stat-blocks', [EncounterBuilderController::class, 'addStatBlock'])->name('builder.stat-blocks');
+        Route::post('/encounter-builder/{encounter}/quick', [EncounterBuilderController::class, 'addQuick'])->name('builder.quick');
+        Route::post('/encounter-builder/{encounter}/characters', [EncounterBuilderController::class, 'addCharacter'])->name('builder.characters');
+        Route::post('/encounter-builder/{encounter}/start', [EncounterBuilderController::class, 'start'])->name('builder.start');
+        Route::post('/encounter-builder/{encounter}/save', [EncounterBuilderController::class, 'save'])->name('builder.save');
+        Route::post('/encounter-builder/{encounter}/resume', [EncounterBuilderController::class, 'resume'])->name('builder.resume');
+        Route::post('/encounter-builder/{encounter}/restart', [EncounterBuilderController::class, 'restart'])->name('builder.restart');
+        Route::patch('/encounter-builder/combatants/{combatant}', [EncounterBuilderController::class, 'updateCombatant'])->name('builder.combatants.update');
+        Route::post('/encounter-builder/combatants/{combatant}/duplicate', [EncounterBuilderController::class, 'duplicate'])->name('builder.combatants.duplicate');
+        Route::post('/encounter-builder/combatants/{combatant}/loot', [EncounterBuilderController::class, 'loot'])->name('builder.combatants.loot');
+        Route::delete('/encounter-builder/combatants/{combatant}', [EncounterBuilderController::class, 'removeCombatant'])->name('builder.combatants.destroy');
         Route::patch('/encounters/{encounter}', [EncounterController::class, 'update'])->name('encounters.update');
         Route::post('/encounters/{encounter}/combatants', [EncounterController::class, 'addCombatants'])->name('encounters.combatants.store');
         Route::patch('/combatants/{combatant}', [EncounterController::class, 'updateCombatant'])->name('combatants.update');

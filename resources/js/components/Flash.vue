@@ -30,11 +30,11 @@ watch(
 
 <template>
     <div v-if="success || error" class="mb-4 space-y-2">
-        <div v-if="success" class="flex items-start justify-between rounded-md border border-pip-500/40 bg-pip-500/10 px-4 py-2 text-sm text-pip-300">
+        <div v-if="success" class="flex items-start justify-between border border-pip-500/40 bg-pip-500/10 px-4 py-2 text-sm text-pip-300">
             <span>{{ success }}</span>
             <button class="ml-4 text-pip-400" @click="success = null" aria-label="Dismiss">×</button>
         </div>
-        <div v-if="error" class="flex items-start justify-between rounded-md border border-danger/50 bg-danger/10 px-4 py-2 text-sm text-danger">
+        <div v-if="error" class="flex items-start justify-between border border-danger/50 bg-danger/10 px-4 py-2 text-sm text-danger">
             <span>{{ error }}</span>
             <button class="ml-4" @click="error = null" aria-label="Dismiss">×</button>
         </div>

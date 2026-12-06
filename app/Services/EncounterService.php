@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
+use App\Game\CharacterState;
 use App\Game\Combat;
 use App\Game\Dice;
-use App\Game\Equipment;
 use App\Http\Controllers\AdjustController;
 use App\Models\Character;
 use App\Models\CharacterItem;
@@ -12,7 +12,9 @@ use App\Models\Combatant;
 use App\Models\Encounter;
 use App\Models\EncounterAction;
 use App\Models\Item;
+use App\Models\ItemTransfer;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -24,15 +26,15 @@ use Illuminate\Validation\ValidationException;
  */
 class EncounterService
 {
-    public const PLAYER_ACTIONS = ['attack', 'give', 'assist', 'ride', 'dismount', 'use_item'];
+    public const PLAYER_ACTIONS = ['give', 'assist', 'ride', 'dismount', 'use_item'];
 
     public const OVERSEER_ACTIONS = ['effect', 'remove_effect', 'damage', 'heal', 'rads', 'new_item', 'note'];
 
-    public function __construct(private Combat $combat, private Dice $dice, private ItemTransferService $items) {}
+    public function __construct(private Dice $dice, private ItemTransferService $items) {}
 
     public function isOverseer(User $user, Encounter $encounter): bool
     {
-        return $encounter->party->isOverseer($user);
+        return $encounter->isOverseer($user);
     }
 
     public function controls(User $user, Combatant $combatant): bool
@@ -81,6 +83,137 @@ class EncounterService
         });
     }
 
+    /**
+     * Alternating initiative: whoever's side it is picks one of their combatants who hasn't acted.
+     * The players pick theirs, the Overseer picks an NPC. She can also pick for anyone.
+     */
+    public function pick(User $user, Encounter $encounter, Combatant $combatant): void
+    {
+        $overseer = $this->isOverseer($user, $encounter);
+        if (! $encounter->isActive()) {
+            throw ValidationException::withMessages(['pick' => 'Turn based mode has ended.']);
+        }
+        if ($combatant->acted) {
+            throw ValidationException::withMessages(['pick' => "{$combatant->character->name} has already acted this round."]);
+        }
+        if ($encounter->current_combatant_id && ! $overseer) {
+            throw ValidationException::withMessages(['pick' => "Wait for {$encounter->current->character->name} to finish their turn."]);
+        }
+        if (! $overseer) {
+            if (! $this->controls($user, $combatant)) {
+                throw ValidationException::withMessages(['pick' => "{$combatant->character->name} isn't yours."]);
+            }
+            if ($encounter->initiative !== 'alternating' || $encounter->next_side !== 'players') {
+                throw ValidationException::withMessages(['pick' => "It's the Overseer's pick."]);
+            }
+        }
+        $this->setTurn($encounter->load('current.character'), $combatant, $user);
+    }
+
+    /** End the current turn. In alternating initiative the other side picks next, if it has anyone left. */
+    public function endTurn(User $user, Encounter $encounter): void
+    {
+        $current = $encounter->current;
+        if (! $current) {
+            throw ValidationException::withMessages(['turn' => 'Nobody is taking a turn.']);
+        }
+        if (! $this->isOverseer($user, $encounter) && ! $this->controls($user, $current)) {
+            abort(403);
+        }
+        DB::transaction(function () use ($user, $encounter, $current) {
+            $current->update(['acted' => true]);
+            $lines = Combat::tick($current->character, 'end');
+            $encounter->update(['current_combatant_id' => null]);
+            $this->log($encounter, $user, $current, null, 'turn', trim("{$current->character->name} ends their turn. ".implode(' ', $lines)));
+            $this->advanceSide($encounter->fresh(), $user, $current->side());
+        });
+    }
+
+    /** Who picks next: the other side if it still has someone to act, else the same side, else a new round. */
+    private function advanceSide(Encounter $encounter, User $user, string $justActed): void
+    {
+        $waiting = $encounter->combatants()->with('character', 'encounter')->where('acted', false)->get()->groupBy(fn ($c) => $c->side());
+        $other = $justActed === 'players' ? 'overseer' : 'players';
+        if ($waiting->isEmpty()) {
+            $this->newRound($encounter, $user);
+
+            return;
+        }
+        $next = $waiting->has($other) ? $other : $justActed;
+        if ($encounter->initiative === 'alternating') {
+            $encounter->update(['next_side' => $next]);
+        }
+    }
+
+    /** Everyone has acted: next round. Acted flags, bonus actions and reactions reset. */
+    private function newRound(Encounter $encounter, User $user): void
+    {
+        $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0]);
+        $encounter->increment('round');
+        $sides = $encounter->combatants()->with('character', 'encounter')->get()->map(fn ($c) => $c->side())->unique();
+        $encounter->update([
+            'current_combatant_id' => null,
+            'next_side' => $encounter->initiative === 'alternating' ? ($sides->contains('players') ? 'players' : 'overseer') : null,
+        ]);
+        $this->log($encounter, $user, null, null, 'round', "Round {$encounter->round} begins.".($encounter->initiative === 'alternating' ? ' Players pick first.' : ''));
+    }
+
+    /**
+     * Start the encounter over: everyone goes back to how they were when it started (or when they joined),
+     * the log is cleared and it's round 1 again. Returns the names of anyone who couldn't be put back
+     * (they joined before snapshots were kept); NPCs made for the encounter are healed and cleared instead.
+     *
+     * @return string[]
+     */
+    public function restart(Encounter $encounter, User $user): array
+    {
+        return DB::transaction(function () use ($encounter, $user) {
+            $missing = [];
+            $combatants = $encounter->combatants()->with('character')->get();
+            foreach ($combatants as $c) {
+                if ($c->start_state) {
+                    // item mail sent during the fight: the restore already gives the items back
+                    ItemTransfer::where('status', ItemTransfer::PENDING)->where('created_at', '>=', Carbon::parse($c->start_state['taken_at'] ?? 'now'))
+                        ->where(fn ($q) => $q->where('from_character_id', $c->character_id)->orWhere('to_character_id', $c->character_id))
+                        ->update(['status' => ItemTransfer::CANCELLED]);
+                    CharacterState::restore($c->character, $c->start_state);
+                } elseif (($c->character->npc_data['made_for_encounter'] ?? null) === $encounter->id) {
+                    $c->character->statusEffects()->delete();
+                    $c->character->normaliseHp(heal: true);
+                    $c->character->save();
+                } else {
+                    $missing[] = $c->character->name;
+                }
+            }
+            $sides = $combatants->map(fn ($c) => $c->setRelation('encounter', $encounter)->side())->unique();
+            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'riding_id' => null]);
+            $encounter->actions()->delete();
+            $encounter->attacks()->delete();
+            $encounter->update([
+                'status' => 'active',
+                'round' => 1,
+                'current_combatant_id' => null,
+                'next_side' => $encounter->initiative === 'alternating' ? ($sides->contains('players') ? 'players' : 'overseer') : null,
+            ]);
+            $this->log($encounter, $user, null, null, 'round', 'Encounter restarted. Round 1 begins.'.($encounter->initiative === 'alternating' ? ' Players pick first.' : ''));
+
+            return $missing;
+        });
+    }
+
+    /** Spend a bonus action (one per round unless the Overseer gives more). */
+    public function useBonus(User $user, Combatant $combatant): void
+    {
+        if (! $this->isOverseer($user, $combatant->encounter) && ! $this->controls($user, $combatant)) {
+            abort(403);
+        }
+        if ($combatant->bonus_used >= $combatant->bonus_actions) {
+            throw ValidationException::withMessages(['bonus' => "{$combatant->character->name} has no bonus actions left this round."]);
+        }
+        $combatant->increment('bonus_used');
+        $this->log($combatant->encounter, $user, $combatant, null, 'bonus', "{$combatant->character->name} uses a bonus action.");
+    }
+
     /** Next combatant who hasn't acted this round; starts a new round when everyone has. */
     public function nextTurn(Encounter $encounter, User $user): void
     {
@@ -92,7 +225,7 @@ class EncounterService
                 $encounter->current->update(['acted' => true]);
                 Combat::tick($encounter->current->character, 'end');
             }
-            $encounter->combatants()->update(['acted' => false]);
+            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0]);
             $encounter->increment('round');
             $encounter->update(['current_combatant_id' => null]);
             $encounter->refresh()->load('combatants.character');
@@ -105,7 +238,7 @@ class EncounterService
     /**
      * Perform an interaction from the lightbox menu.
      *
-     * @return EncounterAction the log entry (pending for attacks that hit)
+     * @return EncounterAction the log entry
      */
     public function interact(User $user, Encounter $encounter, ?Combatant $actor, ?Combatant $target, string $action, array $input): EncounterAction
     {
@@ -120,33 +253,6 @@ class EncounterService
 
         return DB::transaction(function () use ($user, $encounter, $actor, $target, $action, $input, $actorChar, $targetChar, $actorName) {
             switch ($action) {
-                case 'attack':
-                    if (! $actorChar) {
-                        throw ValidationException::withMessages(['actor_id' => 'Highlight who is attacking.']);
-                    }
-                    $weapon = ! empty($input['weapon_id']) ? $actorChar->items()->with('item')->whereKey($input['weapon_id'])->where('equipped', true)->first() : null;
-                    if (! empty($input['weapon_id']) && ! $weapon) {
-                        throw ValidationException::withMessages(['weapon_id' => 'That weapon is not equipped.']);
-                    }
-                    $called = $input['called'] ?? null;
-                    if ($called && ! isset($targetChar->locations()[$called])) {
-                        throw ValidationException::withMessages(['called' => 'Pick a hit location on the target.']);
-                    }
-                    $attack = $this->combat->attack(
-                        $actorChar, $targetChar, $input['skill'] ?? 'Unarmed', $input['damage'] ?? '1d4', $called,
-                        Equipment::diceList($input['bonus'] ?? ''), Equipment::diceList($input['penalty'] ?? ''), $weapon?->name,
-                    );
-                    $with = $weapon ? " with {$weapon->name}" : '';
-                    $r = $attack['roll'];
-                    if (! $r['success']) {
-                        return $this->log($encounter, $user, $actor, $target, 'attack',
-                            "{$actorName} attacked {$targetChar->name}{$with} and missed ({$r['result']} vs {$r['target']}%, {$r['outcome']}).", $attack);
-                    }
-
-                    return $this->log($encounter, $user, $actor, $target, 'attack',
-                        "{$actorName} attacks {$targetChar->name}{$with}: {$r['result']} vs {$r['target']}% ({$r['outcome']}).",
-                        $attack, EncounterAction::PENDING);
-
                 case 'give':
                     if (! $actorChar) {
                         throw ValidationException::withMessages(['actor_id' => 'Highlight who is giving the item.']);
@@ -250,50 +356,6 @@ class EncounterService
     }
 
     /** The target's reaction to a pending attack: defend with a die, or take the hit. */
-    public function react(User $user, EncounterAction $action, ?string $die): EncounterAction
-    {
-        $encounter = $action->encounter;
-        $target = $action->target;
-        if (! $this->isOverseer($user, $encounter) && ! ($target && $this->controls($user, $target))) {
-            abort(403);
-        }
-
-        return DB::transaction(function () use ($user, $action, $die, $target) {
-            $locked = EncounterAction::whereKey($action->id)->lockForUpdate()->first();
-            if ($locked->status !== EncounterAction::PENDING) {
-                throw ValidationException::withMessages(['action' => 'Already resolved.']);
-            }
-            $attack = $locked->data;
-            $targetChar = $target->character;
-            if ($die && ! collect(Equipment::defenseOptions($targetChar))->pluck('die')->contains($die)) {
-                throw ValidationException::withMessages(['die' => 'Pick one of your defense dice.']);
-            }
-            $defense = $this->combat->defend($attack, $die);
-            $attack['defense'] = $defense;
-            $name = $targetChar->name;
-            $defText = $defense['die'] ? "{$name} defends with {$defense['die']} (+{$defense['rolled']} → {$defense['result']})" : "{$name} takes it";
-            if (! $defense['hit']) {
-                $locked->update(['status' => EncounterAction::DONE, 'data' => $attack, 'summary' => $locked->summary." {$defText}: the attack misses!"]);
-
-                return $locked;
-            }
-            $location = $attack['called'] ?: Combat::locationFromRoll($attack['roll']['d100'], $targetChar);
-            $damage = $this->combat->rollDamage($attack['damage'], (bool) $attack['roll']['critical']);
-            $report = Combat::applyDamage($targetChar, $location, max(0, $damage['total']), true, $user->id);
-            $attack['damage_roll'] = $damage;
-            $attack['location'] = $location;
-            $attack['report'] = $report;
-            $hit = $report[0] ?? null;
-            $crit = $attack['roll']['critical'] ? 'Critical hit! ' : '';
-            $text = "{$defText}: {$crit}hit to the {$hit['location']} for {$damage['total']}"
-                .($hit['soaked'] ? " ({$hit['soaked']} soaked by {$hit['armour']}, {$hit['taken']} to HP)" : '')
-                .($hit['crippled'] ? " — {$hit['location']} crippled!" : '').'.';
-            $locked->update(['status' => EncounterAction::DONE, 'data' => $attack, 'summary' => $locked->summary.' '.$text]);
-
-            return $locked;
-        });
-    }
-
     public function log(Encounter $encounter, User $user, ?Combatant $actor, ?Combatant $target, string $type, string $summary, ?array $data = null, string $status = EncounterAction::DONE): EncounterAction
     {
         return $encounter->actions()->create([

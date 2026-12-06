@@ -2,6 +2,7 @@
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import Flash from '@/components/Flash.vue';
+import { crtOn, toggleCrt } from '@/lib/crt';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
@@ -16,7 +17,12 @@ const links = computed(() => [
     { href: '/dice', label: 'Dice', match: (u) => u.startsWith('/dice') },
     { href: '/transfers', label: 'Item Mail', match: (u) => u.startsWith('/transfers'), badge: incoming.value },
     { href: '/compendium', label: 'Compendium', match: (u) => u.startsWith('/compendium') },
-    ...(user.value?.is_gm ? [{ href: '/players', label: 'Players', match: (u) => u.startsWith('/players') }] : []),
+    ...(user.value?.is_gm
+        ? [
+              { href: '/encounter-builder', label: 'Encounters', match: (u) => u.startsWith('/encounter-builder') },
+              { href: '/players', label: 'Players', match: (u) => u.startsWith('/players') },
+          ]
+        : []),
 ]);
 
 const logout = () => router.post('/logout');
@@ -27,7 +33,7 @@ const logout = () => router.post('/logout');
         <header class="sticky top-0 z-30 border-b border-vault-700 bg-vault-950/90 backdrop-blur">
             <div class="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
                 <Link href="/" class="flex items-center gap-2">
-                    <span class="grid h-8 w-8 place-items-center rounded border border-pip-500/60 font-mono text-sm font-bold text-pip-400">
+                    <span class="grid h-8 w-8 place-items-center border border-pip-500/60 font-mono text-sm font-bold text-pip-400">
                         D%
                     </span>
                     <span class="font-mono text-sm font-semibold tracking-[0.2em] text-vault-200 uppercase">D100 Terminal</span>
@@ -37,13 +43,13 @@ const logout = () => router.post('/logout');
                         v-for="l in links"
                         :key="l.href"
                         :href="l.href"
-                        class="relative rounded px-3 py-1.5 text-sm transition"
+                        class="relative px-3 py-1.5 text-sm transition"
                         :class="l.match(page.url.split('?')[0]) ? 'bg-vault-800 text-pip-300' : 'text-vault-300 hover:text-pip-300'"
                     >
                         {{ l.label }}
                         <span
                             v-if="l.badge"
-                            class="ml-1 rounded-full bg-amber-glow px-1.5 py-0.5 font-mono text-[10px] font-bold text-vault-950"
+                            class="ml-1 bg-amber-glow px-1.5 py-0.5 font-mono text-[10px] font-bold text-vault-950"
                             >{{ l.badge }}</span
                         >
                     </Link>
@@ -51,6 +57,7 @@ const logout = () => router.post('/logout');
                 <div class="ml-auto hidden items-center gap-3 md:flex">
                     <span class="text-sm text-vault-300">{{ user?.name }}</span>
                     <span class="chip" :class="user?.is_gm ? 'border-amber-glow/60 text-amber-glow' : ''">{{ user?.is_gm ? 'Overseer' : 'Player' }}</span>
+                    <button class="btn-ghost px-2 font-mono text-xs" :aria-pressed="crtOn" title="CRT screen effect" @click="toggleCrt">CRT {{ crtOn ? 'on' : 'off' }}</button>
                     <button class="btn-ghost" @click="logout">Log out</button>
                 </div>
                 <button class="btn-ghost ml-auto md:hidden" @click="open = !open" aria-label="Menu">☰</button>
@@ -59,6 +66,7 @@ const logout = () => router.post('/logout');
                 <Link v-for="l in links" :key="l.href" :href="l.href" class="block py-2 text-vault-200" @click="open = false">
                     {{ l.label }} <span v-if="l.badge" class="text-amber-glow">({{ l.badge }})</span>
                 </Link>
+                <button class="btn-ghost mt-2 w-full" :aria-pressed="crtOn" @click="toggleCrt">CRT effect: {{ crtOn ? 'on' : 'off' }}</button>
                 <button class="btn-ghost mt-2 w-full" @click="logout">Log out</button>
             </div>
         </header>

@@ -2,19 +2,33 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
 
-const props = defineProps({ tab: String, tabs: Array, q: String, category: String, categories: Array, results: Object });
+const props = defineProps({ tab: String, tabs: Array, q: String, category: String, sort: String, dir: String, categories: Array, results: Object });
 const LABELS = { npcs: 'NPCs & creatures' };
 const ABILITY_ORDER = ['W', 'I', 'L', 'D', 'C', 'A', 'P', 'E', 'S'];
 const search = ref(props.q || '');
 const cat = ref(props.category || '');
+const sort = ref(props.sort || 'category');
+const dir = ref(props.dir || 'asc');
+const SORTS = { category: 'Category', name: 'Name', value: 'Value', space: 'Space' };
 let t;
 const go = (extra = {}) =>
-    router.get('/compendium', { tab: props.tab, q: search.value || undefined, category: cat.value || undefined, ...extra }, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(
+        '/compendium',
+        {
+            tab: props.tab,
+            q: search.value || undefined,
+            category: cat.value || undefined,
+            sort: props.tab === 'items' && sort.value !== 'category' ? sort.value : undefined,
+            dir: props.tab === 'items' && dir.value === 'desc' ? 'desc' : undefined,
+            ...extra,
+        },
+        { preserveState: true, preserveScroll: true, replace: true },
+    );
 watch(search, () => {
     clearTimeout(t);
     t = setTimeout(() => go(), 250);
 });
-watch(cat, () => go());
+watch([cat, sort, dir], () => go());
 const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
 </script>
 
@@ -43,6 +57,18 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
             <option value="">{{ tab === 'npcs' ? 'NPCs, humanoids & creatures' : 'All categories' }}</option>
             <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
         </select>
+        <template v-if="tab === 'items'">
+            <select v-model="sort" class="input max-w-40" aria-label="Sort by">
+                <option v-for="(label, key) in SORTS" :key="key" :value="key">Sort: {{ label }}</option>
+            </select>
+            <button
+                class="btn-ghost px-2 font-mono text-xs"
+                :aria-label="dir === 'asc' ? 'Sorted low to high, switch to high to low' : 'Sorted high to low, switch to low to high'"
+                @click="dir = dir === 'asc' ? 'desc' : 'asc'"
+            >
+                {{ dir === 'asc' ? (sort === 'value' || sort === 'space' ? 'Low → high' : 'A → Z') : sort === 'value' || sort === 'space' ? 'High → low' : 'Z → A' }}
+            </button>
+        </template>
     </div>
 
     <div class="panel divide-y divide-vault-800">
@@ -55,7 +81,10 @@ const fmtKey = (k) => k.replace(/\b\w/g, (c) => c.toUpperCase());
                 <span v-if="tab === 'mutations'" class="font-mono text-xs text-vault-500">{{ r.roll }}</span>
                 <span v-if="tab === 'npcs'" class="font-mono text-xs text-vault-500">{{ r.category }}<span v-if="r.type"> · {{ r.type }}</span></span>
                 <span v-if="tab === 'npcs' && r.cr" class="ml-auto font-mono text-xs text-vault-400">{{ r.cr }}</span>
-                <span v-if="tab === 'items' && r.value" class="ml-auto font-mono text-xs text-vault-400">{{ r.value }}c · {{ r.space ?? '–' }} space</span>
+                <span v-if="tab === 'items'" class="ml-auto shrink-0 font-mono text-xs text-vault-400">
+                    <span :class="sort === 'value' ? 'text-pip-300' : ''">{{ r.value ?? '–' }}c</span> ·
+                    <span :class="sort === 'space' ? 'text-pip-300' : ''">{{ r.space ?? '–' }} space</span>
+                </span>
             </summary>
             <div class="mt-2 space-y-2 pl-1 text-sm text-vault-400">
                 <template v-if="tab === 'items'">

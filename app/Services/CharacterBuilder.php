@@ -29,6 +29,8 @@ class CharacterBuilder
         'long rifle' => 'Long Guns',
         'big gun' => 'Big Guns',
         'lockpicking' => 'Lockpick',
+        'pursuasion' => 'Persuasion',
+        'slight of hand' => 'Sleight of Hand',
     ];
 
     public function __construct(private StartingItems $startingItems, private ItemTransferService $items) {}
@@ -186,6 +188,7 @@ class CharacterBuilder
                 'tag_skills' => $tags,
                 'traits' => $traitIds,
                 'perks' => array_values(array_unique($perkIds)),
+                'starting_perks' => array_values(array_unique($perkIds)), // kept when reset to level 1
                 'mutations' => $mutationIds,
                 'skill_ranks' => [],
                 'skill_bonus' => $skillBonus,

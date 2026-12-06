@@ -6,7 +6,6 @@ use App\Game\Dice;
 use App\Models\Character;
 use App\Models\Combatant;
 use App\Models\Encounter;
-use App\Models\EncounterAction;
 use App\Models\Item;
 
 class EncounterTest extends GameTestCase
@@ -58,40 +57,6 @@ class EncounterTest extends GameTestCase
         $this->actingAs($gm)->post("/encounters/{$encounter->id}/interact", ['action' => 'effect', 'target_id' => $h->id, 'key' => 'burning'])->assertSessionHasNoErrors();
         $this->actingAs($gm)->post("/encounters/{$encounter->id}/interact", ['action' => 'rads', 'target_id' => $h->id, 'amount' => '7'])->assertSessionHasNoErrors();
         $this->assertSame(7, $h->character->fresh()->rads);
-    }
-
-    public function test_attack_waits_for_a_reaction_then_deals_damage(): void
-    {
-        [$gm, $player, $encounter, $h, $r, $hero, $raider] = $this->fight();
-        $this->fixedDice(11); // d100 = 11 (ones digit 1 → head), every other die rolls its max or 11
-        $this->actingAs($gm)->post("/encounters/{$encounter->id}/interact", [
-            'action' => 'attack', 'actor_id' => $r->id, 'target_id' => $h->id, 'skill' => 'Melee', 'damage' => '1d4',
-        ])->assertSessionHasNoErrors();
-        $attack = EncounterAction::where('type', 'attack')->firstOrFail();
-        $this->assertSame(EncounterAction::PENDING, $attack->status);
-        // the defending player sees it and takes the hit
-        $this->actingAs($player)->get("/encounters/{$encounter->id}")->assertInertia(fn ($p) => $p->has('pending', 1));
-        $before = $hero->fresh()->hp_current['head'];
-        $this->actingAs($player)->post("/encounter-actions/{$attack->id}/react", [])->assertSessionHasNoErrors();
-        $attack->refresh();
-        $this->assertSame(EncounterAction::DONE, $attack->status);
-        $this->assertSame('head', $attack->data['location']);
-        // 1d4 rolls 4, plus the raider's Strength die (S 6 = 1d8 → 8) for melee damage
-        $this->assertSame(max(0, $before - 12), $hero->fresh()->hp_current['head']);
-        $this->actingAs($player)->post("/encounter-actions/{$attack->id}/react", [])->assertSessionHasErrors('action');
-    }
-
-    public function test_defending_can_turn_a_hit_into_a_miss(): void
-    {
-        [$gm, $player, $encounter, $h, $r] = $this->fight();
-        $this->fixedDice(40);
-        $this->actingAs($gm)->post("/encounters/{$encounter->id}/interact", [
-            'action' => 'attack', 'actor_id' => $r->id, 'target_id' => $h->id, 'skill' => 'Melee', 'damage' => '1d4',
-        ]);
-        $attack = EncounterAction::firstWhere('type', 'attack');
-        // Raider melee = S6 + A4 + 30 bonus = 40, so a roll of 40 just hits; Sola's Agility 6 (1d8) pushes it over
-        $this->actingAs($player)->post("/encounter-actions/{$attack->id}/react", ['die' => '1d8'])->assertSessionHasNoErrors();
-        $this->assertStringContainsString('misses', $attack->fresh()->summary);
     }
 
     public function test_turns_advance_rounds_and_tick_status_dice(): void

@@ -45,8 +45,21 @@ class Vdsg
     /** Skill rank => % bonus (ranks don't stack; the highest rank applies). */
     public const RANK_BONUS = [0 => 0, 1 => 15, 2 => 20, 3 => 30, 4 => 40, 5 => 50];
 
-    /** Level => XP needed (from the levelling table). */
-    public const LEVEL_XP = [1 => 0, 2 => 200, 3 => 500, 4 => 1000, 5 => 1500, 6 => 2150, 7 => 2950, 8 => 3900];
+    /**
+     * Level => XP it costs to reach it (Rules tab: Levelling up). XP resets to 0 on each level up, keeping
+     * whatever is left over, so these are spent one level at a time.
+     */
+    public const LEVEL_XP = [
+        1 => 0, 2 => 200, 3 => 500, 4 => 1000, 5 => 1500, 6 => 2150, 7 => 2950, 8 => 3900, 9 => 4000, 10 => 5250,
+        11 => 6600, 12 => 8150, 13 => 9900, 14 => 11850, 15 => 14000, 16 => 16450, 17 => 19200, 18 => 22250,
+        19 => 25650, 20 => 29250, 21 => 33400,
+    ];
+
+    /** Skill points gained every level up. */
+    public const SKILL_POINTS_PER_LEVEL = 8;
+
+    /** Skill points each rank costs; ranks are bought in order (rank 3 needs ranks 1 and 2 first). */
+    public const RANK_COST = [1 => 5, 2 => 8, 3 => 10, 4 => 14, 5 => 20];
 
     public const HIT_LOCATIONS = [
         'head' => 'Head',
@@ -153,6 +166,10 @@ class Vdsg
         foreach (Mutation::whereIn('id', $character->mutations ?? [])->get() as $m) {
             $sets[] = $m->modifiers;
         }
+        // Continued Growth: each failed Willpower check gave +1 S, +1 E (maximums too) and -1 I
+        if ($g = (int) ($character->growth ?? 0)) {
+            $sets[] = ['mods' => ['S' => $g, 'E' => $g, 'I' => -$g], 'max' => ['S' => $g, 'E' => $g]];
+        }
 
         return $sets;
     }
@@ -186,9 +203,34 @@ class Vdsg
 
     public static function hpMaxPerLocation(Character $character): int
     {
-        $mult = (int) ($character->phenotypeData()['hp_multiplier'] ?? 2);
+        $phenotype = $character->phenotypeData();
+        $mult = (int) ($phenotype['hp_multiplier'] ?? 2);
+        // e.g. super mutants: double Endurance plus the Endurance ability bonus
+        $abilityBonus = 0;
+        foreach ($phenotype['modifiers']['hp_ability_bonus'] ?? [] as $a) {
+            $abilityBonus += self::abilityBonus((int) ($character->abilities[$a] ?? 1));
+        }
 
-        return max(1, ($character->abilities['E'] ?? 1) * $mult + (int) $character->hp_modifier);
+        return max(1, ($character->abilities['E'] ?? 1) * $mult + $abilityBonus + (int) $character->hp_modifier);
+    }
+
+    /**
+     * Bonus or penalty dice that always apply to a skill, from the phenotype, its feature/subtype,
+     * traits and mutations. Positive = bonus die size, negative = penalty die size.
+     * Later sets replace earlier ones for the same skill (Nightkin replaces the Oversized Stealth penalty).
+     *
+     * @return array<string, int>
+     */
+    public static function skillDice(Character $character): array
+    {
+        $dice = [];
+        foreach (self::modifierSets($character) as $set) {
+            foreach ($set['skill_dice'] ?? [] as $skill => $die) {
+                $dice[$skill] = (int) $die;
+            }
+        }
+
+        return array_filter($dice);
     }
 
     /** @return array<int, array{name:string, category:string, abilities:array, base:int, tag:bool, rank:int, bonus:int, total:int}> */
@@ -198,6 +240,7 @@ class Vdsg
         $tags = $character->allTagSkills();
         $ranks = $character->skill_ranks ?? [];
         $bonuses = array_merge($character->subtypeData()['skill_bonus'] ?? [], $character->skill_bonus ?? []);
+        $skillDice = self::skillDice($character);
         $rows = [];
         foreach (Skill::orderBy('category')->orderBy('name')->get() as $skill) {
             $base = array_sum(array_map(fn ($a) => (int) ($ab[$a] ?? 0), $skill->abilities));
@@ -212,6 +255,7 @@ class Vdsg
                 'tag' => $tag,
                 'rank' => $rank,
                 'bonus' => $bonus,
+                'dice' => $skillDice[$skill->name] ?? 0, // +10 = 1d10 bonus die, -10 = 1d10 penalty die
                 'total' => $base + ($tag ? self::TAG_BONUS : 0) + (self::RANK_BONUS[$rank] ?? 0) + $bonus,
             ];
         }
@@ -223,5 +267,36 @@ class Vdsg
     public static function xpForNextLevel(int $level): ?int
     {
         return self::LEVEL_XP[$level + 1] ?? null;
+    }
+
+    /** The level this much XP would take a character to, spending it one level at a time ("XP level"). */
+    public static function xpLevel(int $level, int $xp): int
+    {
+        while (($cost = self::xpForNextLevel($level)) !== null && $xp >= $cost) {
+            $xp -= $cost;
+            $level++;
+        }
+
+        return $level;
+    }
+
+    /** All the XP spent getting from level 1 to $level. */
+    public static function xpSpent(int $level): int
+    {
+        return array_sum(array_filter(self::LEVEL_XP, fn ($l) => $l <= $level, ARRAY_FILTER_USE_KEY));
+    }
+
+    /** Skill points for buying a skill from $from ranks up to $to (negative when selling ranks back). */
+    public static function rankCost(int $from, int $to): int
+    {
+        $total = fn (int $r) => array_sum(array_slice(self::RANK_COST, 0, max(0, $r)));
+
+        return $total($to) - $total($from);
+    }
+
+    /** Levels that grant a perk: every even level. */
+    public static function grantsPerk(int $level): bool
+    {
+        return $level % 2 === 0;
     }
 }

@@ -7,7 +7,7 @@ const color = computed(() => (pct.value <= 0 ? 'bg-danger' : pct.value <= 34 ? '
 </script>
 
 <template>
-    <div class="h-1.5 w-full overflow-hidden rounded-full bg-vault-800">
-        <div class="h-full rounded-full transition-all" :class="color" :style="{ width: pct + '%' }"></div>
+    <div class="h-1.5 w-full overflow-hidden bg-vault-800">
+        <div class="h-full transition-all" :class="color" :style="{ width: pct + '%' }"></div>
     </div>
 </template>

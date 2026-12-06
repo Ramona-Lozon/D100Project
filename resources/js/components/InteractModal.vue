@@ -15,7 +15,7 @@ const props = defineProps({
     currentId: Number,
     conditions: Array,
 });
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'attack']);
 
 const RIDEABLE = ['mount', 'beast', 'vehicle'];
 const a = computed(() => props.actor?.character);
@@ -23,8 +23,11 @@ const t = computed(() => props.target.character);
 const self = computed(() => props.actor && props.actor.id === props.target.id);
 const myTurn = computed(() => props.isOverseer || (props.actor && props.actor.id === props.currentId));
 
+const reactionsLeft = computed(() => (props.actor ? props.actor.reactions - props.actor.reactions_used : 0));
 const options = computed(() => {
     const list = [];
+    // out of turn, the only thing a player can do is an attack of opportunity (it uses a reaction)
+    if (props.actor && !myTurn.value) return self.value || reactionsLeft.value < 1 ? [] : [{ key: 'attack', label: 'Attack (reaction)' }];
     if (props.actor) {
         if (!self.value) list.push({ key: 'attack', label: 'Attack' });
         if (!self.value && a.value.items.length) list.push({ key: 'give', label: 'Give item' });
@@ -49,15 +52,7 @@ const options = computed(() => {
 const action = ref(options.value[0]?.key);
 
 // ---------- form state ----------
-const UNARMED = { id: null, name: 'Unarmed', skill: 'Unarmed', damage: '1d4' };
-const weapons = computed(() => [...(a.value?.weapons || []), UNARMED]);
 const f = reactive({
-    weapon_id: weapons.value[0]?.id ?? null,
-    skill: weapons.value[0]?.skill ?? 'Unarmed',
-    damage: weapons.value[0]?.damage ?? '1d4',
-    called: '',
-    bonus: '',
-    penalty: '',
     item_id: a.value?.items[0]?.id ?? null,
     quantity: 1,
     heal: '',
@@ -70,15 +65,6 @@ const f = reactive({
     catalogue_item: null,
     name: '',
 });
-watch(
-    () => f.weapon_id,
-    (id) => {
-        const w = weapons.value.find((x) => x.id === id) || UNARMED;
-        f.skill = w.skill;
-        f.damage = w.damage;
-    },
-);
-const skillTotal = computed(() => props.actor?.skills.find((s) => s.name === f.skill)?.total ?? 0);
 const chosenItem = computed(() => a.value?.items.find((i) => i.id === f.item_id));
 watch(
     () => f.item_id,
@@ -105,12 +91,30 @@ watch(q, (v) => {
 
 const busy = ref(false);
 const errors = ref({});
+// attacks open the attack screen, shared with the Overseer
+const startAttack = () => {
+    busy.value = true;
+    errors.value = {};
+    router.post(
+        `/encounters/${props.encounterId}/attacks`,
+        { actor_id: props.actor.id, target_id: props.target.id },
+        {
+            preserveScroll: true,
+            onError: (e) => (errors.value = e),
+            onSuccess: () => {
+                emit('attack', { attacker: props.actor.id, target: props.target.id });
+                emit('close');
+            },
+            onFinish: () => (busy.value = false),
+        },
+    );
+};
 const send = (extra = {}) => {
+    if (action.value === 'attack') return startAttack();
     busy.value = true;
     errors.value = {};
     const payload = { action: action.value, actor_id: props.actor?.id ?? null, target_id: props.target.id };
     const pick = {
-        attack: ['weapon_id', 'skill', 'damage', 'called', 'bonus', 'penalty'],
         give: ['item_id', 'quantity'],
         use_item: ['item_id', 'heal', 'location', 'remove_bleeding'],
         assist: ['notes'],
@@ -136,10 +140,13 @@ const send = (extra = {}) => {
 
 <template>
     <Modal :title="`${a ? a.name : 'Overseer'} → ${t.name}`" wide @close="emit('close')">
-        <p v-if="!myTurn" class="rounded border border-amber-glow/40 p-3 text-sm text-amber-glow">
-            It's not {{ a ? a.name + "'s" : 'your' }} turn. You can react to attacks against your characters, and change your own sheet, but interacting has to wait for the Overseer to give you the turn.
+        <p v-if="!myTurn && actor" class="mb-3 border border-amber-glow/40 p-3 text-sm text-amber-glow">
+            It's not {{ a.name }}'s turn. Out of turn, {{ a.name }} can only make an attack of opportunity, which uses a reaction
+            ({{ reactionsLeft }} left this round). Everything else waits for their turn.
         </p>
-        <p v-else-if="!options.length" class="text-sm text-vault-400">Highlight one of your characters first, then interact with {{ t.name }}.</p>
+        <p v-if="!options.length" class="text-sm text-vault-400">
+            {{ actor && !myTurn ? `${a.name} has no reaction left this round, so they'll have to wait for their turn.` : `Highlight one of your characters first, then interact with ${t.name}.` }}
+        </p>
         <template v-else>
             <div class="mb-4 flex flex-wrap gap-1.5">
                 <button
@@ -152,42 +159,12 @@ const send = (extra = {}) => {
             </div>
 
             <!-- attack -->
-            <div v-if="action === 'attack'" class="space-y-3">
-                <div class="grid gap-3 sm:grid-cols-2">
-                    <div>
-                        <label class="label">Weapon</label>
-                        <select v-model="f.weapon_id" class="input">
-                            <option v-for="w in weapons" :key="w.id ?? 'unarmed'" :value="w.id">{{ w.name }}{{ w.damage_text ? ` (${w.damage_text})` : '' }}</option>
-                        </select>
-                        <p v-if="a.weapons.length === 0" class="mt-1 text-xs text-vault-500">No weapons equipped. Equip one on the sheet's inventory.</p>
-                    </div>
-                    <div>
-                        <label class="label">Skill</label>
-                        <select v-model="f.skill" class="input">
-                            <option v-for="s in actor.skills" :key="s.name" :value="s.name">{{ s.name }} ({{ s.total }}%)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="label">Damage dice <Tip title="Damage" text="Rolled when the attack lands. Critical hits double the dice. For Melee and Unarmed, the attacker's Strength die is added automatically; for ranged skills their ability die is added as a bonus die to hit." /></label>
-                        <input v-model="f.damage" class="input font-mono" />
-                    </div>
-                    <div>
-                        <label class="label">Called shot <Tip title="Called shot" text="Aim for a specific location. Adds 2d10 penalty dice; if the attack hits, it hits that location. Otherwise the d10 of the roll picks the location." /></label>
-                        <select v-model="f.called" class="input">
-                            <option value="">No (roll location)</option>
-                            <option v-for="l in t.hit_locations" :key="l.key" :value="l.key">{{ l.label }}</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="label">Bonus dice</label>
-                        <input v-model="f.bonus" class="input font-mono" placeholder="e.g. 1d6+1d10" />
-                    </div>
-                    <div>
-                        <label class="label">Penalty dice</label>
-                        <input v-model="f.penalty" class="input font-mono" placeholder="e.g. 2d10" />
-                    </div>
-                </div>
-                <p class="text-sm text-vault-300">Roll under <b class="font-mono text-pip-300">{{ skillTotal }}%</b>. If it hits, {{ t.name }} gets to react with a defense die.</p>
+            <div v-if="action === 'attack'" class="space-y-2 text-sm text-vault-300">
+                <p>
+                    Opens the attack screen{{ isOverseer && actor.side === 'overseer' ? '' : ', shared with the Overseer' }}: pick a weapon (or a vehicle you're driving, or
+                    hand-to-hand), agree on the bonus and penalty dice, then roll.
+                </p>
+                <p v-if="!myTurn" class="text-xs text-amber-glow">This is a reaction: it uses one of {{ a.name }}'s reactions when it's rolled.</p>
             </div>
 
             <!-- give / use -->
@@ -253,7 +230,7 @@ const send = (extra = {}) => {
             </div>
             <div v-if="action === 'new_item'" class="space-y-2">
                 <input v-model="q" class="input" placeholder="Search the catalogue…" />
-                <div v-if="results.length && !f.catalogue_item" class="max-h-48 divide-y divide-vault-800 overflow-y-auto rounded border border-vault-700">
+                <div v-if="results.length && !f.catalogue_item" class="max-h-48 divide-y divide-vault-800 overflow-y-auto border border-vault-700">
                     <button v-for="r in results" :key="r.id" class="block w-full px-3 py-1.5 text-left text-sm hover:bg-vault-800" @click="f.catalogue_item = r; f.name = r.name">
                         {{ r.name }} <span class="text-xs text-vault-500">{{ r.category }}</span>
                     </button>

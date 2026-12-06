@@ -4,15 +4,17 @@ namespace App\Models;
 
 use App\Game\Vdsg;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'kind', 'party_id', 'active', 'hit_locations',
+    'kind', 'party_id', 'active', 'hit_locations', 'cr', 'xp_value', 'npc_data',
     'name', 'concept', 'backstory', 'phenotype_key', 'subtype_key', 'origin_id', 'origin_tag_skill',
     'base_abilities', 'ability_bonus_choice', 'tag_skills', 'traits', 'perks', 'mutations',
-    'level', 'xp', 'caps', 'rads', 'fatigue', 'special_dice', 'hp_current', 'skill_ranks', 'skill_bonus', 'notes',
+    'level', 'xp', 'skill_points', 'perk_points', 'starting_perks', 'favourite_perks', 'caps', 'rads', 'fatigue', 'special_dice', 'hp_current', 'skill_ranks', 'skill_bonus', 'notes',
 ])]
 class Character extends Model
 {
@@ -25,12 +27,21 @@ class Character extends Model
             'tag_skills' => 'array',
             'traits' => 'array',
             'perks' => 'array',
+            'starting_perks' => 'array',
+            'favourite_perks' => 'array',
+            'skill_points' => 'integer',
+            'perk_points' => 'integer',
             'mutations' => 'array',
             'hp_current' => 'array',
             'skill_ranks' => 'array',
             'skill_bonus' => 'array',
             'hit_locations' => 'array',
             'active' => 'boolean',
+            'npc_data' => 'array',
+            'xp_value' => 'integer',
+            'behemoth' => 'boolean',
+            'growth' => 'integer',
+            'growth_rads_checked' => 'integer',
         ];
     }
 
@@ -65,6 +76,27 @@ class Character extends Model
     public function statusEffects(): HasMany
     {
         return $this->hasMany(StatusEffect::class)->orderBy('positive')->orderBy('name');
+    }
+
+    /** Rads absorbed per Continued Growth check. */
+    public const GROWTH_RADS = 1000;
+
+    public function hasContinuedGrowth(): bool
+    {
+        return ! empty($this->subtypeData()['growth']) && ! $this->behemoth;
+    }
+
+    /** Continued Growth checks owed for absorbed radiation (one per 1000 rads not yet checked). */
+    public function growthChecksDue(): int
+    {
+        return $this->hasContinuedGrowth() ? max(0, intdiv((int) $this->rads, self::GROWTH_RADS) - $this->growth_rads_checked) : 0;
+    }
+
+    /** Characters made with "+ New character" (not NPCs, pets, mounts, beasts or vehicles). */
+    #[Scope]
+    protected function playerCharacters(Builder $query): void
+    {
+        $query->where('kind', 'character');
     }
 
     public function isVehicle(): bool
@@ -130,7 +162,8 @@ class Character extends Model
         if ($this->hit_locations) {
             $out = [];
             foreach ($this->hit_locations as $loc) {
-                $out[$loc['key']] = ['key' => $loc['key'], 'label' => $loc['label'], 'max' => max(1, (int) $loc['max'])];
+                // soak: natural armour (hide, chitin, plating) from a stat block
+                $out[$loc['key']] = ['key' => $loc['key'], 'label' => $loc['label'], 'max' => max(1, (int) $loc['max']), 'soak' => (int) ($loc['soak'] ?? 0)];
             }
 
             return $out;
@@ -139,7 +172,7 @@ class Character extends Model
 
         $out = [];
         foreach (Vdsg::HIT_LOCATIONS as $key => $label) {
-            $out[$key] = ['key' => $key, 'label' => $label, 'max' => $max];
+            $out[$key] = ['key' => $key, 'label' => $label, 'max' => $max, 'soak' => 0];
         }
 
         return $out;

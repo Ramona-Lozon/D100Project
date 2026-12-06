@@ -7,15 +7,28 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/** A turn based mode session. */
-#[Fillable(['party_id', 'name', 'status', 'round', 'current_combatant_id'])]
+/**
+ * A turn based mode session. Encounters made in the encounter builder start as drafts (no party yet);
+ * starting one picks the party and switches it to active.
+ */
+#[Fillable(['gm_id', 'party_id', 'name', 'notes', 'status', 'initiative', 'next_side', 'round', 'current_combatant_id'])]
 class Encounter extends Model
 {
     public const TEAMS = ['green', 'red', 'blue', 'yellow', 'purple', 'orange', 'grey'];
 
+    public const DRAFT = 'draft';
+
+    /** Initiative: the Overseer hands out turns, or players and the Overseer alternate picking who acts. */
+    public const INITIATIVE = ['overseer', 'alternating'];
+
     protected function casts(): array
     {
         return ['round' => 'integer'];
+    }
+
+    public function gm(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'gm_id');
     }
 
     public function party(): BelongsTo
@@ -33,6 +46,11 @@ class Encounter extends Model
         return $this->belongsTo(Combatant::class, 'current_combatant_id');
     }
 
+    public function attacks(): HasMany
+    {
+        return $this->hasMany(Attack::class);
+    }
+
     public function actions(): HasMany
     {
         return $this->hasMany(EncounterAction::class);
@@ -41,5 +59,15 @@ class Encounter extends Model
     public function isActive(): bool
     {
         return $this->status === 'active';
+    }
+
+    public function isDraft(): bool
+    {
+        return $this->status === self::DRAFT;
+    }
+
+    public function isOverseer(User $user): bool
+    {
+        return $this->gm_id === $user->id || ($this->party && $this->party->isOverseer($user));
     }
 }

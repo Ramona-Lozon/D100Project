@@ -5,7 +5,8 @@ import { computed } from 'vue';
 import Modal from '@/components/Modal.vue';
 import Tip from '@/components/Tip.vue';
 
-const props = defineProps({ partyId: Number, isOverseer: Boolean, kinds: Object, members: Array });
+// action: where to post (party dashboard or encounter builder); team: shown when adding to an encounter
+const props = defineProps({ partyId: Number, action: String, team: { type: String, default: null }, teams: Array, isOverseer: Boolean, kinds: Object, members: Array });
 const emit = defineEmits(['close']);
 const ABILITIES = { W: 'Willpower', I: 'Intelligence', L: 'Luck', D: 'Dexterity', C: 'Charisma', A: 'Agility', P: 'Perception', E: 'Endurance', S: 'Strength' };
 const kindOptions = computed(() => Object.entries(props.kinds).filter(([k]) => k !== 'character' && (props.isOverseer || k !== 'npc')));
@@ -20,6 +21,9 @@ const form = useForm({
     skills: '',
     notes: '',
     owner_id: null,
+    team: props.team,
+    cr: '',
+    xp_value: null,
 });
 const isVehicle = computed(() => form.kind === 'vehicle');
 const save = () =>
@@ -35,7 +39,7 @@ const save = () =>
                     .map(([n, v]) => [n, Number(v)]),
             ),
         }))
-        .post(`/parties/${props.partyId}/entities`, { preserveScroll: true, onSuccess: () => emit('close') });
+        .post(props.action || `/parties/${props.partyId}/entities`, { preserveScroll: true, onSuccess: () => emit('close') });
 </script>
 
 <template>
@@ -83,7 +87,7 @@ const save = () =>
                 <div :class="isVehicle ? 'sm:col-span-3' : 'sm:col-span-2'">
                     <label class="label">
                         Custom hit locations
-                        <Tip title="Custom hit locations" text="Leave blank for the six standard locations (head, torso, arms, legs) at the HP above. For vehicles and odd anatomies, type Name:HP pairs, e.g. Frame:40, Engine:20, Wheels:20." />
+                        <Tip title="Custom hit locations" text="Leave blank for the six standard locations (head, torso, arms, legs) at the HP above. For vehicles and odd anatomies, type Name:HP pairs, e.g. Frame:40, Engine:20, Wheels:20. Add natural armour soak after a slash: Shell:30/2." />
                     </label>
                     <input v-model="form.locations" class="input font-mono" :placeholder="isVehicle ? 'Frame:40, Engine:20, Wheels:20' : 'Body:30, Tail:10'" />
                 </div>
@@ -99,6 +103,22 @@ const save = () =>
                         <Tip title="Skill bonuses" text="Skills start at the sum of their two abilities. Add bonuses as Skill:amount pairs, e.g. Melee:30, Handguns:20." />
                     </label>
                     <input v-model="form.skills" class="input font-mono" placeholder="Melee:30, Unarmed:20" />
+                </div>
+            </div>
+            <div v-if="team" class="grid gap-3 sm:grid-cols-3">
+                <div>
+                    <label class="label">Team</label>
+                    <select v-model="form.team" class="input">
+                        <option v-for="t in teams" :key="t" :value="t">{{ t }}</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="label">Challenge rating</label>
+                    <input v-model="form.cr" class="input font-mono" placeholder="e.g. 2" />
+                </div>
+                <div>
+                    <label class="label">XP value</label>
+                    <input v-model.number="form.xp_value" type="number" min="0" class="input font-mono" />
                 </div>
             </div>
             <div>

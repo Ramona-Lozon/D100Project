@@ -22,14 +22,16 @@ class CharacterSheetTest extends GameTestCase
     {
         $owner = $this->player();
         $c = $this->makeCharacter($owner);
+        $c->update(['skill_points' => 13]); // ranks are bought with skill points: 5 + 8
         $this->actingAs($owner)->patch("/characters/{$c->id}", [
             'hp_current' => ['head' => 3], 'caps' => 99, 'xp' => 150, 'skill_ranks' => ['Long Guns' => 2],
-        ])->assertRedirect();
+        ])->assertSessionHasNoErrors();
         $c->refresh();
         $this->assertSame(3, $c->hp_current['head']);
         $this->assertSame(12, $c->hp_current['torso']);
         $this->assertSame(99, $c->caps);
         $this->assertSame(['Long Guns' => 2], $c->skill_ranks);
+        $this->assertSame(0, $c->skill_points);
 
         // players can adjust their own stats at any time; other abilities are kept
         $this->actingAs($owner)->patch("/characters/{$c->id}", ['base_abilities' => ['S' => 7]])->assertSessionHasNoErrors();
@@ -63,9 +65,11 @@ class CharacterSheetTest extends GameTestCase
     {
         $owner = $this->player();
         $c = $this->makeCharacter($owner);
-        $perk = Perk::first();
-        $this->actingAs($owner)->patch("/characters/{$c->id}", ['level' => 2, 'perks' => [$perk->id]]);
-        $this->assertSame([$perk->id], $c->fresh()->perks);
+        $c->update(['xp' => 200]);
+        $this->actingAs($owner)->post("/characters/{$c->id}/level-up")->assertSessionHasNoErrors(); // level 2: a perk point
+        $perk = Perk::where('level', '<=', 2)->whereNotIn('id', $c->perks)->firstOrFail();
+        $this->actingAs($owner)->patch("/characters/{$c->id}", ['perks' => [...$c->perks, $perk->id]])->assertSessionHasNoErrors();
+        $this->assertContains($perk->id, $c->fresh()->perks);
     }
 
     public function test_list_pages_load(): void

@@ -56,7 +56,11 @@ class PartyController extends Controller
             'members' => $party->users()->orderBy('name')->get(['users.id', 'users.name'])
                 ->map(fn ($u) => ['id' => $u->id, 'name' => $u->name, 'status' => $u->pivot->status]),
             'invitable' => $overseer ? User::whereNotIn('id', $party->users()->pluck('users.id')->push($party->gm_id))->orderBy('name')->get(['id', 'name']) : [],
-            'myLooseCharacters' => Character::where('user_id', $user->id)->whereNull('party_id')->orderBy('name')->get(['id', 'name', 'kind']),
+            // characters not in any party that this user can add: their own, and for the Overseer, every party member's too
+            'looseCharacters' => Character::with('user:id,name')->whereNull('party_id')->whereNull('npc_data->made_for_encounter')
+                ->whereIn('user_id', $overseer ? $party->members()->pluck('users.id')->push($user->id) : [$user->id])
+                ->orderBy('name')->get(['id', 'name', 'kind', 'user_id'])
+                ->map(fn ($c) => ['id' => $c->id, 'name' => $c->name, 'kind' => $c->kind, 'owner' => $c->user->name, 'mine' => $c->user_id === $user->id]),
             'encounters' => fn () => $party->encounters()->where('status', 'active')->latest()->get(['id', 'name', 'round']),
             'conditions' => Conditions::list(),
             'kinds' => Character::KINDS,

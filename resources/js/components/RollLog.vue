@@ -9,7 +9,7 @@ const time = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { hour: '2-dig
     <div class="panel p-4">
         <div class="mb-3 flex items-center justify-between">
             <h2 class="panel-title">{{ title }}</h2>
-            <span class="flex items-center gap-1.5 font-mono text-[10px] text-vault-500"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-pip-500"></span>live</span>
+            <span class="flex items-center gap-1.5 font-mono text-[10px] text-vault-500"><span class="h-1.5 w-1.5 animate-pulse bg-pip-500"></span>live</span>
         </div>
         <p v-if="!rolls?.length" class="text-sm text-vault-500">No rolls yet.</p>
         <ul class="divide-y divide-vault-800">

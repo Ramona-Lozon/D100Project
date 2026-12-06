@@ -45,6 +45,10 @@ const roll = () => {
             Roll under <b class="font-mono text-pip-300">{{ check.target }}%</b>. Bonus dice subtract from the d100, penalty dice add to it, and same-size
             dice cancel out.
         </p>
+        <p v-if="check.always" class="mb-4 text-xs" :class="check.always > 0 ? 'text-pip-400' : 'text-danger'">
+            Always applies: a 1d{{ Math.abs(check.always) }} {{ check.always > 0 ? 'bonus' : 'penalty' }} die from your phenotype or feature. It's added for
+            you; only add extra dice below.
+        </p>
         <div class="grid grid-cols-2 gap-4">
             <div v-for="(group, name) in { Bonus: bonus, Penalty: penalty }" :key="name">
                 <div class="label" :class="name === 'Bonus' ? 'text-pip-400!' : 'text-danger!'">{{ name }} dice</div>

@@ -51,7 +51,7 @@
     "ability_requirement": null,
     "skill_requirement": "Archery 55",
     "misc_requirement": "Multi-shot Perk",
-    "description": "When using Multi-shot, the arrows can strike different targets as long as they are within 30 ft of each other."
+    "description": "When using Multi-shot, the arrows can strike different targets as long as they are within 6\" of each other."
   },
   {
     "name": "Overdraw",
@@ -159,7 +159,7 @@
     "ability_requirement": null,
     "skill_requirement": null,
     "misc_requirement": "Inspiring Perk",
-    "description": "When an ally within 60ft that can clearly see and hear you makes a check or attack roll, You can offer encouragement and transfer a special die to their Check."
+    "description": "When an ally within 12\" that can clearly see and hear you makes a check or attack roll, You can offer encouragement and transfer a special die to their Check."
   },
   {
     "name": "Hold The Line",
@@ -195,7 +195,7 @@
     "ability_requirement": null,
     "skill_requirement": null,
     "misc_requirement": "Inspiring Perk",
-    "description": "when iusing you inspire perk, all allies that can see or hear you within 60ft gain 1d4 bonus to all their damage rolls for the rest of the encounter."
+    "description": "when iusing you inspire perk, all allies that can see or hear you within 12\" gain 1d4 bonus to all their damage rolls for the rest of the encounter."
   },
   {
     "name": "Silver Tongued Devil",
@@ -312,7 +312,7 @@
     "ability_requirement": null,
     "skill_requirement": "Explosives 50",
     "misc_requirement": null,
-    "description": "You gain a 1d6 bonus to shrapnel damage on all explosives, and all energy based explosives have 5ft added to their effective radius."
+    "description": "You gain a 1d6 bonus to shrapnel damage on all explosives, and all energy based explosives have 1\" added to their effective radius."
   },
   {
     "name": "Channel Radiation",

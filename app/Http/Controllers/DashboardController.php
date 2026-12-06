@@ -13,9 +13,9 @@ class DashboardController extends Controller
     public function __invoke(Request $request)
     {
         $user = $request->user();
-        $mine = Character::with('user', 'origin')->where('user_id', $user->id)->orderBy('name')->get();
+        $mine = Character::with('user', 'origin')->playerCharacters()->where('user_id', $user->id)->orderBy('name')->get();
         $party = $user->isGm()
-            ? Character::with('user', 'origin')->orderBy('name')->get()
+            ? Character::with('user', 'origin')->playerCharacters()->orderBy('name')->get()
             : collect();
 
         return Inertia::render('Dashboard', [

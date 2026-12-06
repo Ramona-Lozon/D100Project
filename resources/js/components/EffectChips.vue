@@ -17,7 +17,7 @@ const tipText = (e) =>
         <span
             v-for="e in effects"
             :key="e.id"
-            class="inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[11px]"
+            class="inline-flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[11px]"
             :class="e.positive ? 'border-pip-500/60 text-pip-300' : 'border-danger/60 text-danger'"
         >
             {{ e.name }}<span v-if="e.die_size" class="text-vault-300">· {{ e.die_value }}/d{{ e.die_size }}</span>

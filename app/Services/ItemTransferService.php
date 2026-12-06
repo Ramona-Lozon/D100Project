@@ -18,6 +18,9 @@ class ItemTransferService
 {
     public function send(User $user, CharacterItem $item, Character $to, int $quantity, ?string $message): ItemTransfer
     {
+        if ($item->isNatural()) {
+            throw ValidationException::withMessages(['quantity' => "{$item->name} is part of {$item->character->name} and can't be handed over."]);
+        }
         if ($item->character_id === $to->id) {
             throw ValidationException::withMessages(['to_character_id' => 'Pick a different character to send this to.']);
         }
@@ -50,6 +53,9 @@ class ItemTransferService
      */
     public function move(CharacterItem $item, Character $to, int $quantity): CharacterItem
     {
+        if ($item->isNatural()) {
+            throw ValidationException::withMessages(['quantity' => "{$item->name} is part of {$item->character->name} and can't be handed over."]);
+        }
         if ($item->character_id === $to->id) {
             throw ValidationException::withMessages(['to_character_id' => 'Pick a different character to send this to.']);
         }
