@@ -25,7 +25,7 @@ defineProps({
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
                     <Link :href="`/characters/${c.id}`" class="truncate font-semibold text-vault-200 hover:text-pip-300">{{ c.name }}</Link>
-                    <span v-if="c.kind !== 'character'" class="chip text-[10px]">{{ c.kind_label }}</span>
+                    <span v-if="c.kind !== 'pc'" class="chip text-[10px]">{{ c.kind_label }}</span>
                     <span v-if="current" class="chip border-amber-glow/70 text-[10px] text-amber-glow">TURN</span>
                 </div>
                 <div class="truncate text-xs text-vault-400">

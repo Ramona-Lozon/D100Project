@@ -115,18 +115,18 @@ class EncounterBuilderController extends Controller
         return redirect()->route('encounters.show', $encounter);
     }
 
-    /** Start a started encounter over from round 1, with everyone back as they were at the start. */
-    public function restart(Request $request, Encounter $encounter, EncounterService $service)
+    /** Back to "Ready to run": NPCs as they were at the start, players' characters untouched. */
+    public function reset(Request $request, Encounter $encounter)
     {
         $this->authorise($request, $encounter);
         abort_if($encounter->isDraft(), 422, 'This encounter hasn\'t started yet.');
-        $missing = $service->restart($encounter, $request->user());
-        $message = "{$encounter->name} restarted.";
+        $missing = $this->builder->reset($encounter);
+        $message = "{$encounter->name} is back in Ready to run.";
         if ($missing) {
-            $message .= ' '.implode(', ', $missing).' joined before restarts were possible, so their HP and gear are as they are now.';
+            $message .= ' '.implode(', ', $missing).' joined before resets were possible, so their HP and gear are as they are now.';
         }
 
-        return redirect()->route('encounters.show', $encounter)->with('success', $message);
+        return redirect()->route('builder.index')->with('success', $message);
     }
 
     public function destroy(Request $request, Encounter $encounter)
@@ -244,11 +244,16 @@ class EncounterBuilderController extends Controller
             'members.*.character_id' => ['required', 'integer'],
             'members.*.team' => ['required', Rule::in(Encounter::TEAMS)],
             'initiative' => ['required', Rule::in(Encounter::INITIATIVE)],
+            'surprise_team' => ['nullable', Rule::in(Encounter::TEAMS)],
         ]);
         $party = Party::findOrFail($data['party_id']);
         $this->builder->start($encounter, $party, $data['members'] ?? [], $data['initiative'], $request->user());
-        app(\App\Services\EncounterService::class)->log($encounter, $request->user(), null, null, 'start',
-            "{$encounter->name} begins.".($data['initiative'] === 'alternating' ? ' Players pick who acts first.' : ''));
+        $encounters = app(\App\Services\EncounterService::class);
+        $encounters->log($encounter, $request->user(), null, null, 'start',
+            "{$encounter->name} begins.".($data['initiative'] === 'alternating' && empty($data['surprise_team']) ? ' Players pick who acts first.' : ''));
+        if (! empty($data['surprise_team'])) {
+            $encounters->surprise($request->user(), $encounter->fresh(), $data['surprise_team']);
+        }
 
         return redirect()->route('encounters.show', $encounter);
     }

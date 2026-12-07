@@ -176,6 +176,7 @@ class CharacterBuilder
 
         return DB::transaction(function () use ($user, $input, $phenotype, $subtype, $base, $bonusChoice, $traitIds, $origin, $originTag, $tags, $mutationIds, $perkIds, $skillBonus) {
             $character = new Character([
+                'kind' => Character::PC,
                 'name' => trim($input['name']),
                 'concept' => $input['concept'] ?? null,
                 'backstory' => $input['backstory'] ?? null,

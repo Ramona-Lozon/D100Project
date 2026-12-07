@@ -2,13 +2,16 @@
 
 namespace App\Services;
 
+use App\Game\CharacterState;
 use App\Game\Vdsg;
 use App\Models\Character;
 use App\Models\Combatant;
 use App\Models\Encounter;
+use App\Models\ItemTransfer;
 use App\Models\Party;
 use App\Models\StatBlock;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -41,7 +44,7 @@ class EncounterBuilder
 
         $npc = new Character([
             'name' => $name ?: $block->name,
-            'kind' => 'npc',
+            'kind' => Character::NPC,
             'active' => true,
             'concept' => trim(($block->type ?? '').(! empty($data['size']) ? " · {$data['size']}" : '')) ?: null,
             'phenotype_key' => 'npc',
@@ -147,7 +150,7 @@ class EncounterBuilder
             $copy->name = self::nextName($combatant->encounter, $original->name);
             $copy->save();
             foreach ($original->items as $item) {
-                $copy->items()->create($item->only(['item_id', 'name', 'category', 'quantity', 'equipped', 'condition', 'notes', 'data']));
+                $copy->items()->create($item->only(['item_id', 'name', 'category', 'quantity', 'equipped', 'held', 'condition', 'notes', 'data']));
             }
             foreach ($original->statusEffects as $effect) {
                 $copy->statusEffects()->create($effect->only(['key', 'name', 'positive', 'die_size', 'die_value', 'ticks', 'location', 'notes', 'applied_by']));
@@ -207,7 +210,10 @@ class EncounterBuilder
                 if (! $ids->contains($m['character_id'])) {
                     throw ValidationException::withMessages(['members' => 'Only characters in the party can join.']);
                 }
-                $this->addCharacter($encounter, Character::findOrFail($m['character_id']), $m['team']);
+                $joined = $this->addCharacter($encounter, Character::findOrFail($m['character_id']), $m['team']);
+                if ($joined->wasRecentlyCreated) {
+                    $joined->update(['planned' => false]); // picked when starting, not part of the plan
+                }
             }
             $encounter->update([
                 'party_id' => $party->id,
@@ -222,6 +228,57 @@ class EncounterBuilder
             $encounter->combatants()->with('character')->get()->each->snapshot();
 
             return $encounter;
+        });
+    }
+
+    /**
+     * Put a started encounter back into "Ready to run": the Overseer's NPCs go back to how they were when
+     * it started, players' characters are left exactly as they are, and everyone who joined at the start
+     * or mid-fight is taken out again. The log and attacks are cleared and the party is unset.
+     *
+     * @return string[] names of NPCs that couldn't be put back (they joined before snapshots existed)
+     */
+    public function reset(Encounter $encounter): array
+    {
+        if ($encounter->isDraft()) {
+            throw ValidationException::withMessages(['encounter' => 'This encounter hasn\'t started yet.']);
+        }
+
+        return DB::transaction(function () use ($encounter) {
+            $missing = [];
+            $combatants = $encounter->combatants()->with('character')->get();
+            foreach ($combatants as $c) {
+                $npc = $c->character;
+                if ($npc->user_id !== $encounter->gm_id) {
+                    continue; // a player's character: never touched
+                }
+                if ($c->start_state) {
+                    // item mail the NPC sent or got during the fight: the restore already puts the items back
+                    ItemTransfer::where('status', ItemTransfer::PENDING)->where('created_at', '>=', Carbon::parse($c->start_state['taken_at'] ?? 'now'))
+                        ->where(fn ($q) => $q->where('from_character_id', $npc->id)->orWhere('to_character_id', $npc->id))
+                        ->update(['status' => ItemTransfer::CANCELLED]);
+                    CharacterState::restore($npc, $c->start_state);
+                } elseif (($npc->npc_data['made_for_encounter'] ?? null) === $encounter->id) {
+                    $npc->statusEffects()->delete();
+                    $npc->normaliseHp(heal: true);
+                    $npc->save();
+                } else {
+                    $missing[] = $npc->name;
+                }
+            }
+
+            $encounter->update(['current_combatant_id' => null]);
+            $encounter->combatants()->update(['riding_id' => null]);
+            $encounter->attacks()->delete();
+            $encounter->actions()->delete();
+            $encounter->groundItems()->delete(); // the restores above put dropped things back
+            $encounter->contests()->delete();
+            $encounter->combatants()->where('planned', false)->delete();
+            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'start_state' => null,
+                'ap_spent' => 0, 'ap_adjust' => 0, 'move_walk' => 0, 'move_run' => 0, 'move_shared' => 0, 'held_ap' => null, 'held_request' => false, 'prep' => null]);
+            $encounter->update(['status' => Encounter::DRAFT, 'party_id' => null, 'round' => 1, 'next_side' => null, 'surprise_team' => null, 'interrupted_id' => null, 'xp_awarded' => null]);
+
+            return $missing;
         });
     }
 }

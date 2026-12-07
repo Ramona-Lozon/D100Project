@@ -1,9 +1,13 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import BotGuard from '@/components/BotGuard.vue';
+import { guardFields } from '@/lib/botGuard';
 
-defineProps({ canRegister: Boolean });
-const form = useForm({ email: '', password: '', remember: true });
-const submit = () => form.post('/login', { onFinish: () => form.reset('password') });
+const props = defineProps({ guard: Object });
+const form = useForm({ email: '', password: '', remember: true, ...guardFields(props.guard) });
+const bot = ref(null);
+const submit = () => form.post('/login', { onFinish: () => form.reset('password'), onError: () => bot.value?.reset() });
 </script>
 
 <template>
@@ -15,15 +19,19 @@ const submit = () => form.post('/login', { onFinish: () => form.reset('password'
             <p v-if="form.errors.email" class="error">{{ form.errors.email }}</p>
         </div>
         <div>
-            <label class="label" for="password">Password</label>
+            <div class="flex items-baseline justify-between">
+                <label class="label" for="password">Password</label>
+                <Link href="/forgot-password" class="text-xs text-pip-400 hover:underline">Forgot password?</Link>
+            </div>
             <input id="password" v-model="form.password" type="password" class="input" autocomplete="current-password" required />
         </div>
         <label class="flex items-center gap-2 text-sm text-vault-300">
             <input v-model="form.remember" type="checkbox" class="accent-pip-500" /> Remember me
         </label>
+        <BotGuard ref="bot" :guard="guard" :form="form" :error="form.errors.form" />
         <button class="btn-primary w-full" :disabled="form.processing">Log in</button>
-        <p v-if="canRegister" class="text-center text-sm text-vault-400">
-            New to the wasteland? <Link href="/register" class="text-pip-400 hover:underline">Create an account</Link>
+        <p class="text-center text-sm text-vault-400">
+            Got an invite? <Link href="/register" class="text-pip-400 hover:underline">Create an account</Link>
         </p>
     </form>
 </template>

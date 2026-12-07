@@ -222,7 +222,7 @@ class CharacterController extends Controller
         if ($encounter) {
             return $encounter->isDraft() ? route('builder.show', $encounter) : route('encounters.show', $encounter);
         }
-        if ($character->kind !== 'character' && $character->party_id) {
+        if (! $character->isPlayerCharacter() && $character->party_id) {
             return route('parties.show', $character->party_id);
         }
 

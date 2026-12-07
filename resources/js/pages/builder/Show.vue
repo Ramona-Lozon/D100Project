@@ -86,6 +86,7 @@ const quick = ref(false);
 const starting = ref(false);
 const partyId = ref(props.parties[0]?.id ?? null);
 const initiative = ref('alternating');
+const surpriseTeam = ref('');
 const picks = reactive({});
 const party = computed(() => props.parties.find((p) => p.id === partyId.value));
 watch(
@@ -104,6 +105,7 @@ const start = () =>
         {
             party_id: partyId.value,
             initiative: initiative.value,
+            surprise_team: surpriseTeam.value || null,
             members: (party.value?.characters || []).filter((c) => !c.in_encounter && picks[c.id]?.on).map((c) => ({ character_id: c.id, team: picks[c.id].team })),
         },
         { onError: (e) => (startErrors.value = e) },
@@ -148,7 +150,7 @@ const totalXp = computed(() => Object.values(props.teamXp).reduce((s, t) => s + 
                         <div class="flex flex-wrap items-start gap-2">
                             <div class="mr-auto min-w-0">
                                 <Link :href="`/characters/${c.character.id}`" class="font-semibold text-vault-200 hover:text-pip-300">{{ c.character.name }}</Link>
-                                <span v-if="c.character.kind !== 'character'" class="chip ml-1.5 text-[10px]">{{ c.character.kind_label }}</span>
+                                <span v-if="c.character.kind !== 'pc'" class="chip ml-1.5 text-[10px]">{{ c.character.kind_label }}</span>
                                 <div class="text-xs text-vault-400">
                                     {{ c.character.concept || c.character.phenotype || '' }}
                                     <span v-if="c.character.owner"> · {{ c.character.owner }}</span>
@@ -322,6 +324,16 @@ const totalXp = computed(() => Object.values(props.teamXp).reduce((s, t) => s + 
                         <select id="start-init" v-model="initiative" class="input">
                             <option value="alternating">Alternating (hostile encounter)</option>
                             <option value="overseer">I give turns</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="label" for="start-surprise">
+                            Surprise round
+                            <Tip title="Surprise round" text="VDSG: if one side caught the other off guard, that team acts first in a surprise round: everyone on it takes a turn, in any order. Then round 1 starts as normal for everyone." />
+                        </label>
+                        <select id="start-surprise" v-model="surpriseTeam" class="input">
+                            <option value="">No surprise round</option>
+                            <option v-for="t in teams" :key="t" :value="t">{{ TEAM_STYLES[t].label }} team surprises the rest</option>
                         </select>
                     </div>
                 </div>

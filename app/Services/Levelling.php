@@ -94,7 +94,7 @@ class Levelling
 
     public function levels(Character $c): bool
     {
-        return $c->kind === 'character';
+        return $c->isPlayerCharacter();
     }
 
     private function mustLevel(Character $c): void

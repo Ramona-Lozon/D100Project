@@ -305,61 +305,107 @@ class EncounterBuilderTest extends GameTestCase
         $this->actingAs($this->gm())->post("/encounter-builder/{$draft->id}/save", ['name' => 'Mine now'])->assertForbidden();
     }
 
-    public function test_continue_and_restart_a_started_encounter(): void
+    public function test_continue_and_reset_a_started_encounter(): void
     {
         [$gm, $player, $encounter, $c] = $this->hostile();
         $sola = $c('Sola')->character;
         $raider = $c('Raider A')->character;
-        $soloHp = $sola->hp_current;
-        $inventory = fn () => $sola->items()->get()->map(fn ($i) => [$i->name, $i->quantity, $i->equipped])->sort()->values()->all();
-        $soloItems = $inventory();
-        $soloCaps = $sola->caps;
-        $this->assertNotNull($c('Sola')->start_state);
+        $raiderItems = fn () => $raider->items()->get()->map(fn ($i) => [$i->name, $i->quantity, $i->equipped])->sort()->values()->all();
+        $raider->items()->create(['name' => 'Pipe pistol ammo', 'category' => 'Ammo', 'quantity' => 12]);
+        $c('Raider A')->snapshot();
+        $startItems = $raiderItems();
+        $raiderHp = $raider->fresh()->hp_current;
 
-        // a messy fight: hurt, effects, a used-up item, loot picked up, turns taken, a round gone by
-        $raider->update(['hp_current' => array_map(fn () => 1, $raider->hp_current)]);
+        // a messy fight: the raider is hurt, bleeding, has spent ammo and picked something up
+        $raider->update(['hp_current' => array_map(fn () => 1, $raider->hp_current), 'rads' => 40]);
         $raider->statusEffects()->create(['key' => 'bleeding', 'name' => 'Bleeding', 'die_size' => 6, 'die_value' => 4]);
-        $first = $sola->items()->orderBy('id')->first();
-        $first->quantity > 1 ? $first->decrement('quantity') : $first->delete();
-        $sola->items()->create(['name' => 'Raider ear', 'category' => 'Loot', 'quantity' => 1]);
+        $raider->items()->where('name', 'Pipe pistol ammo')->update(['quantity' => 3]);
+        $raider->items()->create(['name' => 'Sola\'s hat', 'category' => 'Loot', 'quantity' => 1]);
+        // Sola is hurt and loots the raider: none of this may be undone
         $sola->update(['hp_current' => array_map(fn ($v) => max(0, $v - 5), $sola->hp_current), 'rads' => 300, 'caps' => $sola->caps + 99]);
+        $sola->items()->create(['name' => 'Raider ear', 'category' => 'Loot', 'quantity' => 1]);
+        $sola->refresh();
+        $solaAfter = [$sola->hp_current, $sola->rads, $sola->caps, $sola->items()->count()];
         $encounter->update(['round' => 3, 'next_side' => 'overseer']);
-        $c('Sola')->update(['acted' => true, 'reactions_used' => 1]);
-        // someone joins mid-fight: their snapshot is taken as they join
+        $c('Raider A')->update(['acted' => true, 'reactions_used' => 1]);
+        // a player's character joins mid-fight
         $late = $this->makeCharacter($player, ['name' => 'Latecomer']);
         $late->update(['party_id' => $encounter->party_id]);
         $this->actingAs($gm)->post("/encounters/{$encounter->id}/combatants", ['character_ids' => [$late->id], 'team' => 'green']);
-        $this->assertNotNull($c('Latecomer')->start_state);
+        $this->assertFalse($c('Latecomer')->planned);
         $late->update(['rads' => 50]);
         // the Overseer ends it, then picks it back up
         $this->actingAs($gm)->patch("/encounters/{$encounter->id}", ['do' => 'end']);
         $this->actingAs($gm)->post("/encounter-builder/{$encounter->id}/resume")->assertRedirect("/encounters/{$encounter->id}");
         $this->assertSame(['active', 3], [$encounter->fresh()->status, $encounter->fresh()->round]);
 
-        // restart: everyone as they were, round 1, a clean log
-        $this->actingAs($player)->post("/encounter-builder/{$encounter->id}/restart")->assertForbidden();
-        $this->actingAs($gm)->post("/encounter-builder/{$encounter->id}/restart")->assertRedirect("/encounters/{$encounter->id}");
+        // reset: back to Ready to run with only the planned NPCs, fresh
+        $this->actingAs($player)->post("/encounter-builder/{$encounter->id}/reset")->assertForbidden();
+        $this->actingAs($gm)->post("/encounter-builder/{$encounter->id}/reset")
+            ->assertRedirect('/encounter-builder')->assertSessionHas('success', "{$encounter->name} is back in Ready to run.");
         $encounter->refresh();
-        $this->assertSame(['active', 1, 'players', null], [$encounter->status, $encounter->round, $encounter->next_side, $encounter->current_combatant_id]);
-        $this->assertSame(['Encounter restarted. Round 1 begins. Players pick first.'], $encounter->actions()->pluck('summary')->all());
-        $sola->refresh();
-        $this->assertEquals($soloHp, $sola->hp_current);
-        $this->assertSame([0, $soloCaps], [$sola->rads, $sola->caps]);
-        $this->assertSame($soloItems, $inventory()); // the used-up item is back
-        $this->assertFalse($sola->items()->where('name', 'Raider ear')->exists());
-        $this->assertSame(0, $raider->statusEffects()->count());
-        $this->assertNotContains(1, $raider->fresh()->hp_current);
-        $this->assertSame(0, $late->fresh()->rads);
-        $this->assertSame([false, 0], [$c('Sola')->acted, $c('Sola')->reactions_used]);
+        $this->assertSame([Encounter::DRAFT, null, 1, null, null], [$encounter->status, $encounter->party_id, $encounter->round, $encounter->next_side, $encounter->current_combatant_id]);
+        $this->assertSame(0, $encounter->actions()->count());
+        $this->assertEqualsCanonicalizing(['Raider A', 'Raider B', 'Raider C'], $encounter->combatants()->with('character')->get()->pluck('character.name')->all());
+        $this->assertSame([false, 0, null], [$c('Raider A')->acted, $c('Raider A')->reactions_used, $c('Raider A')->start_state]);
 
-        // drafts can't be continued or restarted
+        $raider->refresh();
+        $this->assertEquals($raiderHp, $raider->hp_current);
+        $this->assertSame(0, $raider->rads);
+        $this->assertSame(0, $raider->statusEffects()->count());
+        $this->assertSame($startItems, $raiderItems()); // ammo back to 12, the hat gone
+
+        // players' characters are exactly as the fight left them
+        $sola->refresh();
+        $this->assertSame($solaAfter, [$sola->hp_current, $sola->rads, $sola->caps, $sola->items()->count()]);
+        $this->assertSame(50, $late->fresh()->rads);
+
+        // it can be started again like any draft
+        $this->actingAs($gm)->get('/encounter-builder')->assertInertia(fn ($p) => $p->where('drafts.0.id', $encounter->id)->where('running', []));
+        $this->actingAs($gm)->post("/encounter-builder/{$encounter->id}/start", [
+            'party_id' => $sola->party_id, 'initiative' => 'overseer', 'members' => [['character_id' => $sola->id, 'team' => 'green']],
+        ])->assertRedirect("/encounters/{$encounter->id}");
+        $this->assertSame(4, $encounter->combatants()->count());
+
+        // drafts can't be continued or reset
         $draft = $this->draft($gm);
-        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/restart")->assertStatus(422);
+        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/reset")->assertStatus(422);
     }
 
-    public function test_started_list_offers_continue_and_restart(): void
+    public function test_a_player_character_planned_in_the_builder_stays_after_a_reset(): void
+    {
+        [$gm, $player, $party, $hero] = $this->partyWithPlayer();
+        $draft = $this->draft($gm);
+        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/characters", ['character_id' => $hero->id, 'team' => 'green']);
+        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/quick", ['name' => 'Gecko', 'kind' => 'npc', 'hp' => 8, 'team' => 'red']);
+        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/start", ['party_id' => $party->id, 'initiative' => 'overseer', 'members' => []]);
+        $hero->update(['rads' => 20]);
+
+        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/reset");
+        $this->assertEqualsCanonicalizing([$hero->name, 'Gecko'], $draft->combatants()->with('character')->get()->pluck('character.name')->all());
+        $this->assertSame(20, $hero->fresh()->rads);
+    }
+
+    public function test_started_list_offers_continue_and_reset(): void
     {
         [$gm, , $encounter] = $this->hostile();
         $this->actingAs($gm)->get('/encounter-builder')->assertInertia(fn ($p) => $p->where('running.0.id', $encounter->id));
+    }
+
+    public function test_player_characters_and_npcs_are_told_apart_and_the_players_page_lists_only_player_characters(): void
+    {
+        $gm = $this->gm();
+        $mine = $this->makeCharacter($gm, ['name' => 'Overseer PC']);
+        $this->assertSame([Character::PC, true, false], [$mine->kind, $mine->isPlayerCharacter(), $mine->isNpc()]);
+        $draft = $this->draft($gm);
+        $block = StatBlock::orderBy('id')->first();
+        $this->actingAs($gm)->post("/encounter-builder/{$draft->id}/stat-blocks", ['stat_block_id' => $block->id, 'quantity' => 2, 'team' => 'red']);
+        $npcs = Character::where('user_id', $gm->id)->where('id', '!=', $mine->id)->get();
+        $this->assertCount(2, $npcs);
+        $this->assertTrue($npcs->every->isNpc());
+
+        $this->actingAs($gm)->get('/players')->assertInertia(fn ($p) => $p
+            ->where('users.0.characters', fn ($cs) => collect($cs)->pluck('name')->all() === ['Overseer PC']));
+        $this->assertSame(['Overseer PC'], Character::playerCharacters()->pluck('name')->all());
     }
 }

@@ -92,6 +92,7 @@ class ItemTransferService
         $stack = CharacterItem::where('character_id', $characterId)
             ->where('name', $name)
             ->where('equipped', false)
+            ->whereNull('held') // not onto something in someone's hand
             ->when($itemId, fn ($q) => $q->where('item_id', $itemId), fn ($q) => $q->whereNull('item_id'))
             ->when($notes, fn ($q) => $q->where('notes', $notes), fn ($q) => $q->whereNull('notes'))
             ->first();

@@ -179,7 +179,7 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                 {{ [[c.subtype, c.phenotype].filter(Boolean).join(' '), c.origin, c.concept].filter(Boolean).join(' · ') }}
             </p>
             <p class="text-xs text-vault-500">
-                <span v-if="c.kind !== 'character'" class="chip mr-1 text-[10px]">{{ c.kind_label }}</span>
+                <span v-if="c.kind !== 'pc'" class="chip mr-1 text-[10px]">{{ c.kind_label }}</span>
                 <span v-if="isGm">Controlled by {{ c.owner }}</span>
                 <Link v-if="c.party" :href="`/parties/${c.party.id}`" class="ml-1 text-pip-400 hover:underline">· {{ c.party.name }}</Link>
             </p>
@@ -236,7 +236,7 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
                 <button class="btn-ghost px-2 py-1 text-xs" :disabled="c.level <= 1" @click="resetting = true">Reset to level 1</button>
             </div>
         </template>
-        <template v-if="isGm && (c.kind !== 'character' || c.cr || c.xp_value)">
+        <template v-if="isGm && (c.kind !== 'pc' || c.cr || c.xp_value)">
             <div>
                 <label class="label" for="cr">Challenge rating</label>
                 <input id="cr" :value="c.cr" class="input font-mono" @change="patch({ cr: $event.target.value || null })" />
@@ -570,12 +570,12 @@ const RANK_BONUS = { 0: 0, 1: 15, 2: 20, 3: 30, 4: 40, 5: 50 };
     <EffectModal v-if="addingEffect" :character="c" :conditions="conditions" @close="addingEffect = false" />
     <Modal v-if="editingAbilities" title="Edit abilities" @close="editingAbilities = false">
         <p class="mb-3 text-xs text-vault-400">
-            {{ c.kind === 'character' ? 'These are the scores bought with points; phenotype, traits and mutations are applied on top.' : 'Ability scores (0–20).' }}
+            {{ c.kind === 'pc' ? 'These are the scores bought with points; phenotype, traits and mutations are applied on top.' : 'Ability scores (0–20).' }}
         </p>
         <div class="grid grid-cols-3 gap-2">
             <div v-for="a in c.abilities" :key="a.key">
                 <label class="label" :for="`edit-${a.key}`">{{ a.name }}</label>
-                <input :id="`edit-${a.key}`" v-model.number="abilityDraft[a.key]" type="number" min="0" :max="c.kind === 'character' ? 14 : 20" class="input font-mono" />
+                <input :id="`edit-${a.key}`" v-model.number="abilityDraft[a.key]" type="number" min="0" :max="c.kind === 'pc' ? 14 : 20" class="input font-mono" />
             </div>
         </div>
         <div class="mt-4 flex justify-end"><button class="btn-primary" @click="saveAbilities">Save</button></div>

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Game\Hands;
 use App\Models\Character;
 use App\Models\CharacterItem;
 use App\Models\Item;
@@ -57,6 +58,7 @@ class StatBlockAttacks
     public function equip(Character $npc, ?string $text): int
     {
         $count = 0;
+        $rows = [];
         foreach ($this->parse($text) as $a) {
             $count++;
             // an attack made with gear they wear ("Scrap Shield" bash): the shield stays armour, the attack
@@ -76,27 +78,39 @@ class StatBlockAttacks
             $carried = $a['natural'] ? null : $npc->items()->where('equipped', false)
                 ->where(fn ($q) => $a['item'] ? $q->where('item_id', $a['item']->id) : $q->whereNull('item_id')->where('name', $a['name']))
                 ->first();
-            if ($carried) {
-                $this->equipFrom($carried, $a['quantity'], $row);
-
-                continue;
-            }
-            $npc->items()->create([...$row, 'quantity' => $a['quantity'], 'notes' => $a['notes']]);
+            $rows[] = $carried
+                ? $this->equipFrom($carried, $a['quantity'], $row)
+                : $npc->items()->create([...$row, 'quantity' => $a['quantity'], 'notes' => $a['notes']]);
         }
+        Hands::drawFirst($npc, $rows); // they start the fight with their first weapon in hand
 
         return $count;
     }
 
     /** Equip $quantity of a stack, splitting the rest off so it stays in the backpack. */
-    private function equipFrom(CharacterItem $stack, int $quantity, array $row): void
+    /**
+     * For an NPC made before weapons could be drawn: draw the first weapon in their stat block's attack
+     * list (not whatever their loot gave them first).
+     */
+    public function drawExisting(Character $npc): void
+    {
+        $block = isset($npc->npc_data['stat_block_id']) ? \App\Models\StatBlock::find($npc->npc_data['stat_block_id']) : null;
+        $order = $block ? array_map(fn ($a) => strtolower($a['name']), $this->parse($block->data['attacks'] ?? null)) : [];
+        $weapons = $npc->items()->with('item')->where('category', 'Weapons')->where('equipped', true)->orderBy('id')->get()
+            ->sortBy(fn ($w) => ($i = array_search(strtolower($w->name), $order, true)) === false ? 999 : $i)->values();
+        Hands::drawFirst($npc, $weapons);
+    }
+
+    private function equipFrom(CharacterItem $stack, int $quantity, array $row): CharacterItem
     {
         if ($stack->quantity > $quantity) {
             $stack->decrement('quantity', $quantity);
-            $stack->character->items()->create([...$row, 'quantity' => $quantity, 'notes' => $stack->notes]);
 
-            return;
+            return $stack->character->items()->create([...$row, 'quantity' => $quantity, 'notes' => $stack->notes]);
         }
         $stack->update(['equipped' => true, 'category' => 'Weapons', 'data' => $row['data']]);
+
+        return $stack;
     }
 
     private function attack(string $chunk): ?array

@@ -3,6 +3,8 @@
 use App\Http\Controllers\AdjustController;
 use App\Http\Controllers\AttackController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\BuilderController;
 use App\Http\Controllers\CharacterController;
 use App\Http\Controllers\CharacterItemController;
@@ -12,23 +14,39 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiceController;
 use App\Http\Controllers\EncounterBuilderController;
 use App\Http\Controllers\EncounterController;
+use App\Http\Controllers\InviteController;
 use App\Http\Controllers\ItemTransferController;
 use App\Http\Controllers\PartyCharacterController;
 use App\Http\Controllers\PartyController;
 use App\Http\Controllers\PhenotypeFeatureController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\StatusEffectController;
+use App\Http\Controllers\TurnController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login']); // limited per email + IP inside
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+    Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:password-email')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:password-reset')->name('password.update');
+    Route::get('/two-factor-challenge', [TwoFactorController::class, 'challenge'])->name('two-factor.challenge');
+    Route::post('/two-factor-challenge', [TwoFactorController::class, 'verify'])->middleware('throttle:two-factor');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'two-factor', 'game-throttle'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // account security: two-factor authentication
+    Route::get('/account/security', [TwoFactorController::class, 'show'])->name('account.security');
+    Route::post('/account/security/two-factor', [TwoFactorController::class, 'start'])->name('account.security.start');
+    Route::post('/account/security/two-factor/confirm', [TwoFactorController::class, 'confirm'])->name('account.security.confirm');
+    Route::post('/account/security/recovery-codes', [TwoFactorController::class, 'regenerate'])->name('account.security.recovery');
+    Route::delete('/account/security/two-factor', [TwoFactorController::class, 'disable'])->name('account.security.disable');
+
     Route::get('/', DashboardController::class)->name('dashboard');
 
     // characters & builder
@@ -69,6 +87,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/encounters/{encounter}/pick', [EncounterController::class, 'pick'])->name('encounters.pick');
     Route::post('/encounters/{encounter}/end-turn', [EncounterController::class, 'endTurn'])->name('encounters.end-turn');
     Route::post('/combatants/{combatant}/bonus', [EncounterController::class, 'bonus'])->name('combatants.bonus');
+    Route::post('/combatants/{combatant}/act', [TurnController::class, 'act'])->name('combatants.act');
+    Route::post('/contests/{contest}/respond', [TurnController::class, 'respond'])->name('contests.respond');
 
     // inventory
     Route::get('/items/search', [CharacterItemController::class, 'search'])->name('items.search');
@@ -93,6 +113,8 @@ Route::middleware('auth')->group(function () {
     // game master
     Route::middleware('gm')->group(function () {
         Route::get('/players', [PlayerController::class, 'index'])->name('players.index');
+        Route::post('/invites', [InviteController::class, 'store'])->name('invites.store');
+        Route::delete('/invites/{invite}', [InviteController::class, 'destroy'])->name('invites.destroy');
         Route::patch('/players/{user}', [PlayerController::class, 'update'])->name('players.update');
 
         // the Overseer runs parties and turn based mode (each action also checks she runs that party)
@@ -114,7 +136,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/encounter-builder/{encounter}/start', [EncounterBuilderController::class, 'start'])->name('builder.start');
         Route::post('/encounter-builder/{encounter}/save', [EncounterBuilderController::class, 'save'])->name('builder.save');
         Route::post('/encounter-builder/{encounter}/resume', [EncounterBuilderController::class, 'resume'])->name('builder.resume');
-        Route::post('/encounter-builder/{encounter}/restart', [EncounterBuilderController::class, 'restart'])->name('builder.restart');
+        Route::post('/encounter-builder/{encounter}/reset', [EncounterBuilderController::class, 'reset'])->name('builder.reset');
         Route::patch('/encounter-builder/combatants/{combatant}', [EncounterBuilderController::class, 'updateCombatant'])->name('builder.combatants.update');
         Route::post('/encounter-builder/combatants/{combatant}/duplicate', [EncounterBuilderController::class, 'duplicate'])->name('builder.combatants.duplicate');
         Route::post('/encounter-builder/combatants/{combatant}/loot', [EncounterBuilderController::class, 'loot'])->name('builder.combatants.loot');

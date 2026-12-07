@@ -16,7 +16,8 @@ export default defineConfig(({ mode }) => {
                 input: ['resources/css/app.css', 'resources/js/app.js'],
                 refresh: true,
             }),
-            inertia(),
+            // no server-side rendering: the app runs in the browser only (it touches document/localStorage)
+            inertia({ ssr: false }),
             tailwindcss(),
             vue({
                 template: {

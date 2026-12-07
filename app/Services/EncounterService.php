@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Game\CharacterState;
 use App\Game\Combat;
 use App\Game\Dice;
 use App\Http\Controllers\AdjustController;
@@ -12,9 +11,7 @@ use App\Models\Combatant;
 use App\Models\Encounter;
 use App\Models\EncounterAction;
 use App\Models\Item;
-use App\Models\ItemTransfer;
 use App\Models\User;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -48,6 +45,9 @@ class EncounterService
         if (! $encounter->isActive()) {
             throw ValidationException::withMessages(['action' => 'Turn based mode has ended.']);
         }
+        if ($actor && in_array($action, self::PLAYER_ACTIONS, true)) {
+            TurnService::mustBeUp($actor); // the Overseer's own actions (heal, effects…) still work on them
+        }
         if ($this->isOverseer($user, $encounter)) {
             return;
         }
@@ -74,8 +74,9 @@ class EncounterService
                 $encounter->current->update(['acted' => true]);
                 $lines = [...$lines, ...Combat::tick($encounter->current->character, 'end')];
             }
-            $encounter->update(['current_combatant_id' => $next?->id]);
+            $encounter->update(['current_combatant_id' => $next?->id, 'interrupted_id' => null]);
             if ($next) {
+                self::freshTurn($next);
                 $lines = [...$lines, ...Combat::tick($next->character, 'start')];
                 array_unshift($lines, "It's {$next->character->name}'s turn.");
             }
@@ -95,6 +96,9 @@ class EncounterService
         }
         if ($combatant->acted) {
             throw ValidationException::withMessages(['pick' => "{$combatant->character->name} has already acted this round."]);
+        }
+        if (! self::canActThisRound($encounter, $combatant)) {
+            throw ValidationException::withMessages(['pick' => "It's the surprise round: only the {$encounter->surprise_team} team acts."]);
         }
         if ($encounter->current_combatant_id && ! $overseer) {
             throw ValidationException::withMessages(['pick' => "Wait for {$encounter->current->character->name} to finish their turn."]);
@@ -120,6 +124,20 @@ class EncounterService
         if (! $this->isOverseer($user, $encounter) && ! $this->controls($user, $current)) {
             abort(403);
         }
+        if ($encounter->interrupted_id) {
+            // a held turn is over: back to the turn it interrupted (their status dice already ticked)
+            DB::transaction(function () use ($user, $encounter, $current) {
+                $current->update(['acted' => true]);
+                $back = Combatant::with('character')->find($encounter->interrupted_id);
+                $encounter->update(['current_combatant_id' => $back?->id, 'interrupted_id' => null]);
+                $this->log($encounter, $user, $current, $back, 'turn', "{$current->character->name} is done.".($back ? " Back to {$back->character->name}'s turn." : ''));
+                if (! $back) {
+                    $this->advanceSide($encounter->fresh(), $user, $current->side());
+                }
+            });
+
+            return;
+        }
         DB::transaction(function () use ($user, $encounter, $current) {
             $current->update(['acted' => true]);
             $lines = Combat::tick($current->character, 'end');
@@ -132,7 +150,8 @@ class EncounterService
     /** Who picks next: the other side if it still has someone to act, else the same side, else a new round. */
     private function advanceSide(Encounter $encounter, User $user, string $justActed): void
     {
-        $waiting = $encounter->combatants()->with('character', 'encounter')->where('acted', false)->get()->groupBy(fn ($c) => $c->side());
+        $waiting = $encounter->combatants()->with('character', 'encounter')->where('acted', false)->get()
+            ->filter(fn ($c) => self::canActThisRound($encounter, $c))->groupBy(fn ($c) => $c->side());
         $other = $justActed === 'players' ? 'overseer' : 'players';
         if ($waiting->isEmpty()) {
             $this->newRound($encounter, $user);
@@ -145,11 +164,10 @@ class EncounterService
         }
     }
 
-    /** Everyone has acted: next round. Acted flags, bonus actions and reactions reset. */
+    /** Everyone has acted: next round. */
     private function newRound(Encounter $encounter, User $user): void
     {
-        $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0]);
-        $encounter->increment('round');
+        $this->beginRound($encounter, $user);
         $sides = $encounter->combatants()->with('character', 'encounter')->get()->map(fn ($c) => $c->side())->unique();
         $encounter->update([
             'current_combatant_id' => null,
@@ -159,46 +177,95 @@ class EncounterService
     }
 
     /**
-     * Start the encounter over: everyone goes back to how they were when it started (or when they joined),
-     * the log is cleared and it's round 1 again. Returns the names of anyone who couldn't be put back
-     * (they joined before snapshots were kept); NPCs made for the encounter are healed and cleared instead.
-     *
-     * @return string[]
+     * Start the next round: acted flags, bonus actions and reactions reset, and held AP that was never
+     * used is lost. The surprise round (round 0) ends here too.
      */
-    public function restart(Encounter $encounter, User $user): array
+    private function beginRound(Encounter $encounter, User $user): void
     {
-        return DB::transaction(function () use ($encounter, $user) {
-            $missing = [];
-            $combatants = $encounter->combatants()->with('character')->get();
-            foreach ($combatants as $c) {
-                if ($c->start_state) {
-                    // item mail sent during the fight: the restore already gives the items back
-                    ItemTransfer::where('status', ItemTransfer::PENDING)->where('created_at', '>=', Carbon::parse($c->start_state['taken_at'] ?? 'now'))
-                        ->where(fn ($q) => $q->where('from_character_id', $c->character_id)->orWhere('to_character_id', $c->character_id))
-                        ->update(['status' => ItemTransfer::CANCELLED]);
-                    CharacterState::restore($c->character, $c->start_state);
-                } elseif (($c->character->npc_data['made_for_encounter'] ?? null) === $encounter->id) {
-                    $c->character->statusEffects()->delete();
-                    $c->character->normaliseHp(heal: true);
-                    $c->character->save();
-                } else {
-                    $missing[] = $c->character->name;
-                }
-            }
-            $sides = $combatants->map(fn ($c) => $c->setRelation('encounter', $encounter)->side())->unique();
-            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'riding_id' => null]);
-            $encounter->actions()->delete();
-            $encounter->attacks()->delete();
-            $encounter->update([
-                'status' => 'active',
-                'round' => 1,
-                'current_combatant_id' => null,
-                'next_side' => $encounter->initiative === 'alternating' ? ($sides->contains('players') ? 'players' : 'overseer') : null,
-            ]);
-            $this->log($encounter, $user, null, null, 'round', 'Encounter restarted. Round 1 begins.'.($encounter->initiative === 'alternating' ? ' Players pick first.' : ''));
+        $lost = $encounter->combatants()->with('character')->whereNotNull('held_ap')->get();
+        foreach ($lost as $c) {
+            $this->log($encounter, $user, $c, null, 'turn', "{$c->character->name}'s held AP ({$c->held_ap}) is lost: the round is over.");
+        }
+        $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'held_ap' => null, 'held_request' => false]);
+        $encounter->increment('round');
+        $encounter->update(['surprise_team' => null, 'interrupted_id' => null]);
+    }
 
-            return $missing;
+    /**
+     * The encounter ends: the green team (the party) gets the XP of every downed enemy, split evenly between
+     * the green team's characters and NPCs, rounded up. Enemies already paid for (an encounter ended,
+     * resumed and ended again) aren't counted twice.
+     *
+     * @return string|null what was given, for the Overseer
+     */
+    public function awardXp(Encounter $encounter, User $user): ?string
+    {
+        $all = $encounter->combatants()->with('character')->get();
+        $paid = $encounter->xp_awarded ?? [];
+        $fallen = $all->filter(fn ($c) => $c->team !== 'green' && ! in_array($c->id, $paid, true) && Combat::isDowned($c->character));
+        $party = $all->filter(fn ($c) => $c->team === 'green' && in_array($c->character->kind, [Character::PC, Character::NPC], true));
+        $total = (int) $fallen->sum(fn ($c) => (int) $c->character->xp_value);
+        if ($fallen->isEmpty() || $party->isEmpty()) {
+            return null;
+        }
+        $each = (int) ceil($total / $party->count());
+        DB::transaction(function () use ($encounter, $user, $fallen, $party, $total, $each, $paid) {
+            foreach ($party as $c) {
+                $c->character->increment('xp', $each);
+            }
+            $encounter->update(['xp_awarded' => [...$paid, ...$fallen->pluck('id')->all()]]);
+            $this->log($encounter, $user, null, null, 'xp',
+                'XP for '.$fallen->map(fn ($c) => "{$c->character->name} (".(int) $c->character->xp_value.')')->implode(', ')
+                ." = {$total} XP: {$each} each for ".$party->map(fn ($c) => $c->character->name)->implode(', ').'.');
         });
+
+        return $total > 0 ? "{$each} XP each for the green team ({$total} XP from ".$fallen->count().' downed).' : null;
+    }
+
+    /** A new turn: all their AP back, no movement bought yet. */
+    public static function freshTurn(Combatant $c): void
+    {
+        // aim, a charged weapon and a rested/mounted gun carry over; "attacked this turn" doesn't
+        $prep = array_diff_key($c->prep ?? [], ['attacked' => true, 'offhand_used' => true, 'pushing' => true]);
+        $c->update(['ap_spent' => 0, 'move_walk' => 0, 'move_run' => 0, 'move_shared' => 0, 'held_ap' => null, 'held_request' => false, 'prep' => $prep ?: null]);
+    }
+
+    /** In the surprise round only the surprise team takes turns. */
+    public static function canActThisRound(Encounter $encounter, Combatant $c): bool
+    {
+        return ! $encounter->inSurpriseRound() || $c->team === $encounter->surprise_team;
+    }
+
+    /**
+     * Give one team a surprise round (VDSG: Surprise Rounds): before round 1, only that team acts, in any
+     * order. Then round 1 starts as normal for everyone.
+     */
+    public function surprise(User $user, Encounter $encounter, ?string $team): void
+    {
+        if (! $this->isOverseer($user, $encounter)) {
+            abort(403);
+        }
+        $started = $encounter->round > 1 || $encounter->current_combatant_id || $encounter->combatants()->where('acted', true)->exists();
+        if ($team === null) {
+            if ($encounter->inSurpriseRound() && ! $started) {
+                $encounter->update(['surprise_team' => null, 'round' => 1]);
+                $this->log($encounter, $user, null, null, 'round', 'No surprise round after all. Round 1 begins.');
+            }
+
+            return;
+        }
+        if ($started || $encounter->round > 1) {
+            throw ValidationException::withMessages(['surprise' => 'A surprise round can only be given before anyone has acted.']);
+        }
+        $theirs = $encounter->combatants()->with('character', 'encounter')->where('team', $team)->get();
+        if ($theirs->isEmpty()) {
+            throw ValidationException::withMessages(['surprise' => "Nobody is on the {$team} team."]);
+        }
+        $encounter->update([
+            'surprise_team' => $team, 'round' => 0,
+            'next_side' => $encounter->initiative === 'alternating' ? ($theirs->contains(fn ($c) => $c->side() === 'players') ? 'players' : 'overseer') : null,
+        ]);
+        $this->log($encounter, $user, null, null, 'round', 'Surprise round! The '.ucfirst($team).' team acts first: '.$theirs->map(fn ($c) => $c->character->name)->implode(', ').'. Everyone else waits for round 1.');
     }
 
     /** Spend a bonus action (one per round unless the Overseer gives more). */
@@ -207,6 +274,7 @@ class EncounterService
         if (! $this->isOverseer($user, $combatant->encounter) && ! $this->controls($user, $combatant)) {
             abort(403);
         }
+        TurnService::mustBeUp($combatant);
         if ($combatant->bonus_used >= $combatant->bonus_actions) {
             throw ValidationException::withMessages(['bonus' => "{$combatant->character->name} has no bonus actions left this round."]);
         }
@@ -219,14 +287,13 @@ class EncounterService
     {
         $encounter->load('combatants.character', 'current.character');
         $currentId = $encounter->current_combatant_id;
-        $remaining = $encounter->combatants->filter(fn ($c) => ! $c->acted && $c->id !== $currentId);
+        $remaining = $encounter->combatants->filter(fn ($c) => ! $c->acted && $c->id !== $currentId && self::canActThisRound($encounter, $c));
         if ($remaining->isEmpty()) {
             if ($encounter->current) {
                 $encounter->current->update(['acted' => true]);
                 Combat::tick($encounter->current->character, 'end');
             }
-            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0]);
-            $encounter->increment('round');
+            $this->beginRound($encounter, $user);
             $encounter->update(['current_combatant_id' => null]);
             $encounter->refresh()->load('combatants.character');
             $this->log($encounter, $user, null, null, 'round', "Round {$encounter->round} begins.");

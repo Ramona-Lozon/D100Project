@@ -1,0 +1,21 @@
+---
+# cPanel "Git Version Control" deployment for the D100 game manager.
+#
+# In cPanel: Git Version Control -> Manage -> Pull or Deploy -> "Update from Remote",
+# then "Deploy HEAD Commit". Each deploy runs the tasks below from the repository folder.
+# The full log is in ~/.cpanel/logs/ (files named vc_..._git_deploy.log) - open it with File Manager
+# (turn on "Show Hidden Files" in File Manager's Settings).
+#
+# First deploy: it builds the site and creates ~/d100/.env, then stops before touching the database.
+# Fill in .env (see scripts/cpanel-deploy.sh or the README "Deploying to cPanel" section), then deploy again.
+deployment:
+  tasks:
+    # Where the live site goes. Point the domain's document root at  <DEPLOY_PATH>/public
+    - export DEPLOY_PATH=$HOME/d100
+    # Set to true ONLY if the site is your account's main domain and you can't change its document root:
+    # public_html is renamed to public_html.backup-<date> and replaced by a link to <DEPLOY_PATH>/public.
+    - export LINK_PUBLIC_HTML=false
+    # Optional: force a PHP or Node binary if auto-detect picks the wrong one, e.g.
+    # - export PHP_BIN=/opt/cpanel/ea-php83/root/usr/bin/php
+    # - export NODE_BIN=/opt/alt/alt-nodejs22/root/usr/bin/node
+    - /bin/bash scripts/cpanel-deploy.sh

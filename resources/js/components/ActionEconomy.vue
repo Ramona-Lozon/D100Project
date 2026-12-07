@@ -8,9 +8,24 @@ const opts = { preserveScroll: true, preserveState: true };
 const useBonus = () => router.post(`/combatants/${props.c.id}/bonus`, {}, opts);
 const set = (data) => router.patch(`/combatants/${props.c.id}`, data, opts);
 const pips = (total, used) => Array.from({ length: total }, (_, i) => i < used);
+const inHand = (t) => {
+    if (!t) return '';
+    const main = t.hands.main;
+    const natural = (t.hands.natural || []).map((n) => `${n} (natural)`);
+    if (main?.held === 'both') return [`${main.name} (both hands)`, ...natural].join(' · ');
+    return [main?.name, t.hands.off ? `${t.hands.off.name} (off hand)` : null, ...natural].filter(Boolean).join(' · ');
+};
 </script>
 
 <template>
+    <div v-if="c.turn" class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-vault-400">
+        <span v-if="c.turn.downed" class="chip border-danger/70 text-[10px] font-semibold text-danger">DOWNED</span>
+        <span class="font-mono" :class="c.turn.ap_left ? 'text-amber-glow' : 'text-vault-500'">AP {{ c.turn.ap_left }}/{{ c.turn.ap_max }}</span>
+        <span v-if="c.turn.held_ap !== null" class="font-mono text-amber-glow">holding {{ c.turn.held_ap }} AP</span>
+        <span v-if="c.turn.stance !== 'standing'" class="capitalize">{{ c.turn.stance }}</span>
+        <span v-if="c.turn.cover">{{ c.turn.cover === 'half' ? '½' : '¾' }} cover</span>
+        <span class="truncate">✋ {{ inHand(c.turn) || 'empty hands' }}</span>
+    </div>
     <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-vault-400" @click.stop>
         <span class="flex items-center gap-1">
             Bonus

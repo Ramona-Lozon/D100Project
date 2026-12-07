@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * A turn based mode session. Encounters made in the encounter builder start as drafts (no party yet);
  * starting one picks the party and switches it to active.
  */
-#[Fillable(['gm_id', 'party_id', 'name', 'notes', 'status', 'initiative', 'next_side', 'round', 'current_combatant_id'])]
+#[Fillable(['gm_id', 'party_id', 'name', 'notes', 'status', 'initiative', 'next_side', 'round', 'current_combatant_id', 'surprise_team', 'interrupted_id', 'xp_awarded'])]
 class Encounter extends Model
 {
     public const TEAMS = ['green', 'red', 'blue', 'yellow', 'purple', 'orange', 'grey'];
@@ -23,7 +23,7 @@ class Encounter extends Model
 
     protected function casts(): array
     {
-        return ['round' => 'integer'];
+        return ['round' => 'integer', 'xp_awarded' => 'array'];
     }
 
     public function gm(): BelongsTo
@@ -54,6 +54,22 @@ class Encounter extends Model
     public function actions(): HasMany
     {
         return $this->hasMany(EncounterAction::class);
+    }
+
+    public function contests(): HasMany
+    {
+        return $this->hasMany(Contest::class);
+    }
+
+    public function groundItems(): HasMany
+    {
+        return $this->hasMany(GroundItem::class)->orderBy('name');
+    }
+
+    /** Round 0 is the surprise round: only the surprise team acts. */
+    public function inSurpriseRound(): bool
+    {
+        return $this->surprise_team !== null && $this->round === 0;
     }
 
     public function isActive(): bool
