@@ -185,11 +185,12 @@ class EncounterBuilderTest extends GameTestCase
         $this->assertNull($attack()->result['defense']);
         $this->assertSame(0, $sola->fresh()->reactions_used);
 
-        // the Overseer can give extra reactions, and they show on the defense tag
+        // the Overseer can give extra reactions; defending never needs one
         $this->actingAs($gm)->patch("/combatants/{$sola->id}", ['reactions' => 2])->assertSessionHasNoErrors();
+        $this->assertSame(2, $sola->fresh()->reactions);
         $sola->update(['reactions_used' => 2]);
         $this->actingAs($gm)->post("/encounters/{$e->id}/attacks", ['actor_id' => $raider->id, 'target_id' => $sola->id]);
-        $this->assertFalse(collect(\App\Models\Attack::latest('id')->first()->tags)->firstWhere('id', 'defense')['on']);
+        $this->assertTrue(collect(\App\Models\Attack::latest('id')->first()->tags)->firstWhere('id', 'defense')['on']);
         $sola->update(['reactions_used' => 1]);
         $this->actingAs($gm)->post('/encounters/'.$e->id.'/attacks', ['actor_id' => $c('Raider B')->id, 'target_id' => $sola->id]);
         $this->assertTrue(collect(\App\Models\Attack::latest('id')->first()->tags)->firstWhere('id', 'defense')['on']);

@@ -90,11 +90,28 @@ class GrappleTest extends GameTestCase
         $this->actingAs($gm)->patch("/encounters/{$e->id}", ['do' => 'set_turn', 'combatant_id' => $h->id]);
         $this->act($player, $h, ['action' => 'drag', 'ap' => 2])->assertSessionHasNoErrors();
         $this->assertStringContainsString('drags Raider 1" (5ft) for 2 AP', $e->actions()->latest('id')->value('summary'));
+        // thrown 5ft (Strength 5 = 1"): fails Agility (95), takes 1d6 (4) to the torso (d100 02) and lands prone
+        $torso = $raider->fresh()->hp_current['torso'];
+        $this->rolls([95, 4, 2]);
         $this->act($player, $h, ['action' => 'throw_held'])->assertSessionHasNoErrors();
         $this->assertSame(1, $h->fresh()->apLeft());
-        $this->assertSame([], $raider->statusEffects()->pluck('key')->all());
+        $this->assertSame(['prone'], $raider->statusEffects()->pluck('key')->all());
+        $this->assertSame($torso - 4, $raider->fresh()->hp_current['torso']);
         $this->assertArrayNotHasKey('grappling', $h->fresh()->prep ?? []);
-        $this->assertStringContainsString('throws Raider 5ft', $e->actions()->latest('id')->value('summary'));
+        $this->assertStringContainsString('throws Raider 1" (5ft) (3 AP). Raider fails the Agility check', $e->actions()->latest('id')->value('summary'));
+        $this->assertStringContainsString('takes 4 (1d6) to the Torso', $e->actions()->latest('id')->value('summary'));
+    }
+
+    public function test_a_thrown_character_can_land_on_their_feet(): void
+    {
+        [$gm, $player, $e, $h, $r, $hero, $raider] = $this->fight();
+        $h->update(['prep' => ['grappling' => $r->id]]);
+        $hp = $raider->fresh()->hp_current;
+        $this->rolls([5]); // passes Agility
+        $this->act($player, $h, ['action' => 'throw_held'])->assertSessionHasNoErrors();
+        $this->assertSame($hp, $raider->fresh()->hp_current);
+        $this->assertSame([], $raider->statusEffects()->pluck('key')->all());
+        $this->assertStringContainsString('throws Raider 1" (5ft) (3 AP). Raider lands on their feet', $e->actions()->latest('id')->value('summary'));
     }
 
     public function test_resisting_with_unarmed_turns_the_grapple_around(): void

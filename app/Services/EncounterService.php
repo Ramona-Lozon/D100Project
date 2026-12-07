@@ -228,6 +228,13 @@ class EncounterService
         // aim, a charged weapon and a rested/mounted gun carry over; "attacked this turn" doesn't
         $prep = array_diff_key($c->prep ?? [], ['attacked' => true, 'offhand_used' => true, 'pushing' => true]);
         $c->update(['ap_spent' => 0, 'move_walk' => 0, 'move_run' => 0, 'move_shared' => 0, 'held_ap' => null, 'held_request' => false, 'prep' => $prep ?: null]);
+        // Recharging (#) weapons refill themselves, up to a full magazine
+        foreach ($c->character->items()->with('item')->where('category', 'Weapons')->whereNotNull('loaded')->get() as $w) {
+            $info = \App\Game\Ammo::info($w);
+            if ($info && $info['capacity'] && preg_match('/recharging\s*\(?\s*(\d+)/', \App\Game\Hands::properties($w), $m)) {
+                $w->update(['loaded' => min($info['capacity'], $w->loaded + (int) $m[1])]);
+            }
+        }
     }
 
     /** In the surprise round only the surprise team takes turns. */

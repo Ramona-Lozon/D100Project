@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Game\Ammo;
 use App\Game\Combat;
 use App\Game\Hands;
 use App\Game\WeaponModes;
@@ -320,6 +321,22 @@ class TurnService
         $this->log($user, $c, "{$char->name} drops {$item->name}.");
     }
 
+    /** A crippled arm drops whatever it holds (Rules tab: Crippled Arms). Returns what was dropped. */
+    public static function dropFromCrippledHands(Encounter $encounter, Character $char): array
+    {
+        $dropped = [];
+        $crippled = Hands::crippledHands($char->refresh());
+        foreach ($char->items()->whereNotNull('held')->get() as $item) {
+            $hands = $item->held === Hands::BOTH ? ['main', 'off'] : [$item->held];
+            if (array_intersect($hands, $crippled)) {
+                self::dropToGround($encounter, $char, $item);
+                $dropped[] = $item->name;
+            }
+        }
+
+        return $dropped;
+    }
+
     /** One of the item onto the encounter's ground. Used by Drop, and when an arm is crippled. */
     public static function dropToGround(Encounter $encounter, Character $char, CharacterItem $item): GroundItem
     {
@@ -480,9 +497,37 @@ class TurnService
             throw ValidationException::withMessages(['reload' => "{$item->name} reloads as part of the attack."]);
         }
         $ap = max($cost, $ap ?? $cost); // Loading (#/#): AP per few rounds, as many as they put in
-        $shared = $onTheMove ? min($ap, $c->sharedMovement()) : 0;
-        $this->spend($c, $ap, $shared);
-        $this->log($user, $c, "{$c->character->name} reloads {$item->name} (".self::apText($ap).($shared ? ", {$shared} of it on the move" : '').').');
+        $char = $c->character;
+        $info = Ammo::info($item);
+        if ($info && $info['fed']) {
+            throw ValidationException::withMessages(['reload' => "{$item->name} is fed straight from the inventory: no reload needed."]);
+        }
+        $loaded = null;
+        if ($info && ! $info['fed']) {
+            // fill the magazine from matching ammo in the inventory
+            $have = $item->loaded ?? $info['capacity'];
+            $room = $info['capacity'] - $have;
+            if ($room < 1) {
+                throw ValidationException::withMessages(['reload' => "{$item->name} is already full ({$have}/{$info['capacity']})."]);
+            }
+            $spare = Ammo::spare($char, $info);
+            if ($spare < 1) {
+                throw ValidationException::withMessages(['reload' => "{$char->name} has no {$info['type']} in their inventory."]);
+            }
+            // Loading (#/#): # AP loads # rounds; otherwise a full reload
+            $rounds = preg_match('/loading\s*\(\s*(\d+)\s*\/\s*(\d+)/', Hands::properties($item), $m) ? intdiv($ap, max(1, (int) $m[1])) * (int) $m[2] : $room;
+            $loaded = min($room, $spare, $rounds);
+        }
+        DB::transaction(function () use ($c, $ap, $onTheMove, $char, $info, $item, $loaded, &$shared) {
+            $shared = $onTheMove ? min($ap, $c->sharedMovement()) : 0;
+            $this->spend($c, $ap, $shared);
+            if ($loaded) {
+                Ammo::take($char, $info, $loaded);
+                $item->update(['loaded' => ($item->loaded ?? $info['capacity']) + $loaded]);
+            }
+        });
+        $count = $loaded ? " with {$loaded} {$info['type']} (".$item->fresh()->loaded."/{$info['capacity']}, ".Ammo::spare($char, $info).' spare)' : '';
+        $this->log($user, $c, "{$char->name} reloads {$item->name}{$count} (".self::apText($ap).($shared ? ", {$shared} of it on the move" : '').').');
     }
 
     /** The Overseer gives or takes AP for this turn. */
@@ -576,6 +621,7 @@ class TurnService
                     'rest' => WeaponModes::canRest($i),
                     'mount' => WeaponModes::hasMount($i),
                     'reload' => $i->category === 'Weapons' ? WeaponModes::reloadAp($i) : null,
+                    'ammo' => $i->category === 'Weapons' ? Ammo::present($char, $i) : null,
                     'reload_text' => (bool) preg_match('/loading\s*\(\s*\d+\s*\/\s*\d+/', Hands::properties($i)),
                 ])->values(),
         ];

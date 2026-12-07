@@ -39,7 +39,7 @@ body {
 }
 
 @utility panel {
-    @apply border border-vault-900 bg-vault-900/40 shadow-[0_0_0_1px_rgb(0_100_0/0.9)];
+    @apply border border-vault-900 bg-vault-900/80 shadow-[0_0_0_1px_rgb(0_100_0/0.9)];
 }
 
 @utility panel-title {

@@ -140,9 +140,9 @@ class AttackTest extends GameTestCase
         $this->assertTrue($hero->statusEffects()->where('key', 'bleeding')->exists());
     }
 
-    public function test_the_defense_die_is_rolled_after_a_hit_and_uses_the_reaction(): void
+    public function test_the_defense_die_is_always_rolled_after_a_hit_without_a_reaction(): void
     {
-        [$gm, $player, $e, $h, $r] = $this->fight();
+        [$gm, $player, $e, $h, $r, $hero] = $this->fight();
         $this->actingAs($gm)->patch("/encounters/{$e->id}", ['do' => 'set_turn', 'combatant_id' => $r->id]);
         $this->actingAs($gm)->post("/encounters/{$e->id}/attacks", ['actor_id' => $r->id, 'target_id' => $h->id]);
         $attack = Attack::firstOrFail();
@@ -155,14 +155,25 @@ class AttackTest extends GameTestCase
         $attack->refresh();
         $this->assertSame(Attack::MISSED, $attack->status);
         $this->assertSame(16, $attack->result['defense']['result']);
-        $this->assertSame(1, $h->fresh()->reactions_used);
+        $this->assertSame(0, $h->fresh()->reactions_used); // defending doesn't use the reaction
 
-        // next time Sola has no reaction left: the defense tag starts off, and the hit lands
+        // with no reactions left she still defends
+        $h->update(['reactions_used' => 1]);
         $this->actingAs($gm)->post("/encounters/{$e->id}/attacks", ['actor_id' => $r->id, 'target_id' => $h->id]);
         $second = Attack::latest('id')->firstOrFail();
-        $this->assertFalse(collect($second->tags)->firstWhere('id', 'defense')['on']);
+        $this->assertTrue(collect($second->tags)->firstWhere('id', 'defense')['on']);
         $this->actingAs($gm)->post("/attacks/{$second->id}/roll", ['version' => $second->version]);
-        $this->assertSame(Attack::CONFIRM, $second->fresh()->status);
+        $this->assertSame(Attack::MISSED, $second->fresh()->status);
+
+        // paralyzed: no defense, the hit lands
+        \App\Game\Combat::addEffect($hero, 'paralyzed', null);
+        $r->refresh()->update(['ap_spent' => 0]); // two attacks used the raider's AP
+        $this->actingAs($gm)->post("/encounters/{$e->id}/attacks", ['actor_id' => $r->id, 'target_id' => $h->id]);
+        $third = Attack::latest('id')->firstOrFail();
+        $this->assertFalse(collect($third->tags)->firstWhere('id', 'defense')['on']);
+        $this->actingAs($gm)->post("/attacks/{$third->id}/roll", ['version' => $third->version]);
+        $this->assertSame(Attack::CONFIRM, $third->fresh()->status);
+        $this->assertContains('Sola is paralyzed: the attack can\'t be defended.', $third->fresh()->result['notes']);
     }
 
     public function test_attacks_are_on_your_turn_unless_its_a_reaction(): void

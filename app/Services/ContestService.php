@@ -239,17 +239,49 @@ class ContestService
         $this->encounters->log($c->encounter, $user, $c, $held, 'contest', "{$c->character->name} lets go of {$held->character->name}.");
     }
 
-    /** Throw the grappled character Strength feet (3 AP). The grapple ends. */
+    /**
+     * Throw the grappled character Strength feet (3 AP). The grapple ends. Thrown against their will, they
+     * take 1d6 damage for every 1" (5ft) they're thrown and land prone, unless they pass an Agility check.
+     * The damage lands on a hit location rolled on the chart, and armour soaks it as usual.
+     */
     public function throwHeld(User $user, Combatant $c): void
     {
         $this->turns->mustAct($user, $c);
         $held = self::grappling($c) ?? throw ValidationException::withMessages(['contest' => "{$c->character->name} isn't holding anyone."]);
-        DB::transaction(function () use ($c) {
+        $feet = (int) ($c->character->abilities['S'] ?? 5);
+        $inches = max(1, intdiv($feet, 5));
+        $victim = $held->character;
+        $text = DB::transaction(function () use ($user, $c, $held, $victim, $feet, $inches) {
             $this->turns->spend($c, self::THROW_AP);
             $this->release($c);
+            $check = $this->dice->check(Vdsg::checkPercent((int) ($victim->abilities['A'] ?? 5)), (int) ($victim->abilities['L'] ?? 5));
+            $line = "{$c->character->name} throws {$victim->name} ".self::inches($feet).' ('.self::THROW_AP.' AP).';
+            if ($check['success']) {
+                return "{$line} {$victim->name} lands on their feet (Agility {$check['result']} vs {$check['target']}%).";
+            }
+            $damage = $this->dice->expression("{$inches}d6")['total'];
+            $location = Combat::locationFromRoll($this->dice->die(100), $victim);
+            $report = Combat::applyDamage($victim->refresh(), $location, $damage, true, $user->id);
+            if (! $victim->statusEffects()->where('key', 'prone')->exists()) {
+                Combat::addEffect($victim, 'prone', $user->id);
+            }
+            $taken = array_sum(array_column($report, 'taken'));
+            $soaked = array_sum(array_column($report, 'soaked'));
+            $crippled = array_column(array_filter($report, fn ($r) => $r['crippled']), 'location');
+            $dropped = TurnService::dropFromCrippledHands($c->encounter, $victim);
+
+            return "{$line} {$victim->name} fails the Agility check ({$check['result']} vs {$check['target']}%), lands prone and takes {$damage} ({$inches}d6) to the "
+                .($report[0]['location'] ?? $location).($soaked ? " ({$soaked} soaked, {$taken} to HP)" : '')
+                .($crippled ? ' — '.implode(', ', $crippled).' crippled!' : '').'.'
+                .($dropped ? ' They drop '.implode(' and ', $dropped).'.' : '');
         });
-        $feet = (int) ($c->character->abilities['S'] ?? 5);
-        $this->encounters->log($c->encounter, $user, $c, $held, 'contest', "{$c->character->name} throws {$held->character->name} {$feet}ft (".self::THROW_AP.' AP).');
+        $this->encounters->log($c->encounter, $user, $c, $held, 'contest', $text);
+    }
+
+    /** Feet as inches on the map (1" = 5ft): 5 → 1" (5ft), 12 → 2.4" (12ft). */
+    public static function inches(int $feet): string
+    {
+        return rtrim(rtrim(number_format($feet / 5, 1, '.', ''), '0'), '.')."\" ({$feet}ft)";
     }
 
     /** Drag the grappled character along: walking at double the AP cost. */

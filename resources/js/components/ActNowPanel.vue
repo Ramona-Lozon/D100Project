@@ -316,6 +316,10 @@ const endTurn = () => router.post(`/encounters/${props.encounter.id}/end-turn`, 
                         <span v-if="t.prep.rested === w.id" class="chip text-[10px]">rested</span>
                         <span v-if="t.prep.mounted === w.id" class="chip text-[10px]">mounted</span>
                         <span v-if="w.unfit" class="chip border-danger/60 text-[10px] text-danger">3d10 penalty: {{ w.unfit }}</span>
+                        <span v-if="w.ammo" class="chip text-[10px]" :class="w.ammo.loaded ? '' : 'border-danger/60 text-danger'">
+                            <template v-if="w.ammo.fed">{{ w.ammo.loaded }} {{ w.ammo.type }} left</template>
+                            <template v-else>{{ w.ammo.loaded }}/{{ w.ammo.capacity }} {{ w.ammo.type }} · {{ w.ammo.spare }} spare</template>
+                        </span>
                     </div>
                     <div class="flex flex-wrap gap-1">
                         <button
@@ -335,28 +339,30 @@ const endTurn = () => router.post(`/encounters/${props.encounter.id}/end-turn`, 
                     <div v-if="w.aim || w.charge || w.rest || w.mount || w.reload !== null || w.reload_text" class="flex flex-wrap items-center gap-1 border-t border-vault-800 pt-2 text-xs">
                         <template v-if="w.aim">
                             <span class="text-vault-400">Aim</span>
-                            <select v-model.number="aimAp[w.id]" class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5" :aria-label="`AP to aim ${w.name}`">
+                            <select :value="aimAp[w.id] || 1" @change="aimAp[w.id] = Number($event.target.value)" class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5" :aria-label="`AP to aim ${w.name}`">
                                 <option v-for="n in Math.max(1, t.ap_left)" :key="n" :value="n">{{ n }} AP (+{{ n }}d4)</option>
                             </select>
                             <button class="btn-ghost px-2 py-0.5" :disabled="busy || !canAct || t.ap_left < (aimAp[w.id] || 1)" @click="act({ action: 'aim', item_id: w.id, ap: aimAp[w.id] || 1 })">Aim</button>
                         </template>
                         <template v-if="w.charge">
                             <span class="ml-2 text-vault-400">Charge</span>
-                            <select v-model.number="chargeLevels[w.id]" class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5" :aria-label="`Charge levels for ${w.name}`">
+                            <select :value="chargeLevels[w.id] || 1" @change="chargeLevels[w.id] = Number($event.target.value)" class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5" :aria-label="`Charge levels for ${w.name}`">
                                 <option v-for="n in Math.max(1, Math.floor(w.charge.max / w.charge.count))" :key="n" :value="n">+{{ n * w.charge.count }}d{{ w.charge.size }} · {{ n * w.charge.ap }} AP</option>
                             </select>
                             <button class="btn-ghost px-2 py-0.5" :disabled="busy || !canAct" @click="act({ action: 'charge_weapon', item_id: w.id, levels: chargeLevels[w.id] || 1 })">Charge up</button>
                         </template>
                         <button v-if="w.rest && t.prep.rested !== w.id" class="btn-ghost ml-2 px-2 py-0.5" :disabled="busy || !canAct || t.ap_left < 2" @click="act({ action: 'rest', item_id: w.id })">Rest it · 2 AP</button>
                         <button v-if="w.mount && t.prep.mounted !== w.id" class="btn-ghost ml-2 px-2 py-0.5" :disabled="busy || !canAct || t.ap_left < 3" title="Needs you prone or in cover" @click="act({ action: 'mount', item_id: w.id })">Mount it · 3 AP</button>
-                        <template v-if="w.reload !== null">
+                        <template v-if="w.reload !== null && !w.ammo?.fed">
                             <span class="ml-2 text-vault-400">Reload</span>
-                            <select v-if="w.reload_text" v-model.number="reloadAp[w.id]" class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5" :aria-label="`AP to reload ${w.name}`">
+                            <select v-if="w.reload_text" :value="reloadAp[w.id] || w.reload" @change="reloadAp[w.id] = Number($event.target.value)" class="rounded border border-vault-700 bg-vault-950 px-1 py-0.5" :aria-label="`AP to reload ${w.name}`">
                                 <option v-for="n in Math.max(1, Math.floor(t.ap_max / w.reload))" :key="n" :value="n * w.reload">{{ n * w.reload }} AP</option>
                             </select>
-                            <button class="btn-ghost px-2 py-0.5" :disabled="busy || !canAct" @click="act({ action: 'reload', item_id: w.id, ap: reloadAp[w.id] || w.reload })">{{ reloadAp[w.id] || w.reload }} AP</button>
-                            <button v-if="t.move.shareable" class="btn-ghost px-2 py-0.5" :disabled="busy || !canAct" @click="act({ action: 'reload', item_id: w.id, ap: reloadAp[w.id] || w.reload, on_the_move: true })">on the move</button>
+                            <button class="btn-ghost px-2 py-0.5" :disabled="busy || !canAct || (w.ammo && (!w.ammo.spare || w.ammo.loaded >= w.ammo.capacity))" @click="act({ action: 'reload', item_id: w.id, ap: reloadAp[w.id] || w.reload })">{{ reloadAp[w.id] || w.reload }} AP</button>
+                            <button v-if="t.move.shareable" class="btn-ghost px-2 py-0.5" :disabled="busy || !canAct || (w.ammo && (!w.ammo.spare || w.ammo.loaded >= w.ammo.capacity))" @click="act({ action: 'reload', item_id: w.id, ap: reloadAp[w.id] || w.reload, on_the_move: true })">on the move</button>
+                            <span v-if="w.ammo && !w.ammo.spare" class="text-vault-500">no {{ w.ammo.type }} in the inventory</span>
                         </template>
+                        <span v-else-if="w.ammo?.fed" class="ml-2 text-vault-500">fed straight from the inventory</span>
                         <span v-else-if="w.kind === 'ranged'" class="ml-2 text-vault-500">reloads as part of the attack</span>
                     </div>
                 </div>
@@ -377,7 +383,7 @@ const endTurn = () => router.post(`/encounters/${props.encounter.id}/end-turn`, 
             <section class="space-y-2">
                 <h3 class="panel-title">
                     Grapple, push & throw
-                    <Tip title="Grapple & push" text="Grapple (6 AP): your Unarmed against their Unarmed, Coordination or Dodge; you need more levels of success. Win and they're grappled and restrained: drag them (double movement cost), throw them (your Strength in feet), or let go. Push (3 AP): your Strength against their Strength or Agility; win and the AP comes back and you can move them at double cost." />
+                    <Tip title="Grapple & push" text="Grapple (6 AP): your Unarmed against their Unarmed, Coordination or Dodge; you need more levels of success. Win and they're grappled and restrained: drag them (double movement cost), throw them (your Strength in feet: they take 1d6 per inch (5ft) and land prone unless they pass an Agility check), or let go. Push (3 AP): your Strength against their Strength or Agility; win and the AP comes back and you can move them at double cost." />
                 </h3>
                 <p v-if="t.grappled_by" class="text-amber-glow">{{ t.grappled_by.name }} is holding {{ name }}.</p>
                 <div v-if="t.grappled_by" class="flex flex-wrap items-center gap-1">
@@ -393,7 +399,7 @@ const endTurn = () => router.post(`/encounters/${props.encounter.id}/end-turn`, 
                         <span class="w-12 text-center font-mono">{{ grabAp }} AP</span>
                         <button class="btn-ghost px-2 py-0.5" :disabled="grabAp >= t.ap_left" @click="grabAp++">+</button>
                         <button class="btn-primary px-2 py-1 text-xs" :disabled="busy || !canAct || t.ap_left < grabAp" @click="act({ action: 'drag', ap: grabAp })">Drag them {{ inches(t.move.walk_per_ap / 2, grabAp) }}"</button>
-                        <button class="btn-ghost px-2 py-1 text-xs" :disabled="busy || !canAct || t.ap_left < 3" @click="act({ action: 'throw_held' })">Throw them · 3 AP ({{ c.character.abilities?.S ?? 5 }}ft)</button>
+                        <button class="btn-ghost px-2 py-1 text-xs" :disabled="busy || !canAct || t.ap_left < 3" @click="act({ action: 'throw_held' })">Throw them {{ Math.round(((c.character.abilities?.S ?? 5) / 5) * 10) / 10 }}" · 3 AP</button>
                         <button class="btn-ghost px-2 py-1 text-xs" :disabled="busy" @click="act({ action: 'let_go' })">Let go</button>
                     </div>
                 </template>

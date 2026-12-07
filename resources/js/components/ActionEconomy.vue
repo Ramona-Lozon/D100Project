@@ -43,7 +43,7 @@ const inHand = (t) => {
                 <button class="px-1 hover:text-pip-300" aria-label="One less reaction" @click="set({ reactions: Math.max(0, c.reactions - 1) })">−</button>
                 <button class="px-1 hover:text-pip-300" aria-label="One more reaction" @click="set({ reactions: c.reactions + 1 })">+</button>
             </template>
-            <Tip title="Bonus actions and reactions" text="Everyone gets 1 bonus action and 1 reaction per round unless their abilities say otherwise. Defending against an attack uses a reaction. Filled squares are still available; they refill at the start of each round." />
+            <Tip title="Bonus actions and reactions" text="Everyone gets 1 bonus action and 1 reaction per round unless their abilities say otherwise. Reactions are for attacks of opportunity and the like; defense dice don't use one. Filled squares are still available; they refill at the start of each round." />
         </span>
     </div>
 </template>

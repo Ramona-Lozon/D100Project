@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Game\Ammo;
 use App\Game\AttackModifiers;
 use App\Game\CharacterSheet;
 use App\Game\Combat;
@@ -30,7 +31,8 @@ use InvalidArgumentException;
  * 2. The player and the Overseer both see it and can change the weapon, damage, called shot and tags
  *    (checklist from the Rules tab, or misc dice). Any change clears both "ready" presses.
  * 3. Both press Roll (only the Overseer when she runs the attacker). The d100 and the bonus/penalty dice
- *    are rolled; if it would hit, the target's defense die is rolled (using their reaction).
+ *    are rolled; if it would hit, the target's defense die is rolled (always, unless they can't defend:
+ *    paralyzed, incapacitated or downed; criticals can't be defended).
  * 4. On a hit, whoever runs the target sees the incoming damage and effects and confirms it, which applies
  *    it. If they deny it, the Overseer decides: apply it anyway or cancel it.
  */
@@ -268,7 +270,13 @@ class AttackService
 
     private function roll(User $user, Attack $attack): void
     {
+        $fired = $this->useAmmo($attack);
         $this->rollDice($user, $attack);
+        if ($fired) {
+            $result = $attack->result;
+            $result['notes'] = [...($result['notes'] ?? []), ucfirst($fired).'.'];
+            $attack->result = $result;
+        }
         $this->afterRoll($user, $attack);
     }
 
@@ -318,24 +326,20 @@ class AttackService
 
         $paid = $this->pay($attack);
         $roll = $this->dice->check((int) $setup['target'], (int) ($attackerChar->abilities['L'] ?? 5), $sizes('bonus'), $sizes('penalty'));
-        $paralyzed = $this->combat->hasEffect($targetChar, 'paralyzed');
+        $cantDefend = self::cantDefend($targetChar);
         $hit = $roll['success'];
         $defense = null;
         $notes = [];
-        // the defender's defense die only matters if the attack would hit; criticals and paralysis can't be defended
+        // the defense die only matters if the attack would hit; it's always rolled (no reaction needed)
+        // unless the target can't defend, and a critical hit can't be defended
         $defTag = $on->firstWhere('side', 'defense');
-        if ($hit && $defTag && ! $roll['critical'] && ! $paralyzed) {
-            if ($attack->target->hasReaction()) {
-                $attack->target->increment('reactions_used');
-                $rolled = $this->dice->expression($defTag['dice'])['total'];
-                $defense = ['die' => $defTag['dice'], 'label' => $defTag['label'], 'rolled' => $rolled, 'result' => $roll['result'] + $rolled];
-                $hit = $defense['result'] <= $roll['target'];
-            } else {
-                $notes[] = "{$targetChar->name} had no reaction left to defend.";
-            }
+        if ($hit && $defTag && ! $roll['critical'] && ! $cantDefend) {
+            $rolled = $this->dice->expression($defTag['dice'])['total'];
+            $defense = ['die' => $defTag['dice'], 'label' => $defTag['label'], 'rolled' => $rolled, 'result' => $roll['result'] + $rolled];
+            $hit = $defense['result'] <= $roll['target'];
         }
-        if ($paralyzed) {
-            $notes[] = "{$targetChar->name} is paralyzed: the attack can't be defended.";
+        if ($cantDefend) {
+            $notes[] = "{$targetChar->name} is {$cantDefend}: the attack can't be defended.";
         }
         if ($setup['reaction'] ?? false) {
             $attack->attacker->increment('reactions_used');
@@ -423,7 +427,7 @@ class AttackService
             foreach ($r['hits'] ?? [['location' => $r['location'], 'damage' => $r['damage']]] as $h) {
                 $report = [...$report, ...Combat::applyDamage($target->refresh(), $h['location'], max(0, (int) $h['damage']['total']), true, $user->id)];
             }
-            $dropped = $this->dropFromCrippledHands($attack->encounter, $target);
+            $dropped = TurnService::dropFromCrippledHands($attack->encounter, $target);
             if ($r['rads'] ?? 0) {
                 $target->increment('rads', $r['rads']);
             }
@@ -626,6 +630,12 @@ class AttackService
         // bullet dice hit on a 6, better when kneeling (+1), prone (+2) or with the gun rested or mounted (+1)
         $rested = $itemId && in_array($itemId, [$prep['rested'] ?? null, $prep['mounted'] ?? null], true);
         $setup['bullets'] = $use['bullets'] ?? 1;
+        // ammunition: a short magazine fires a shorter burst
+        $ammoWeapon = $itemId && str_starts_with((string) $option['key'], 'item:') ? $attacker->items()->with('item')->find($itemId) : null;
+        $setup['ammo'] = $ammoWeapon ? Ammo::present($attacker, $ammoWeapon) : null;
+        if ($setup['ammo']) {
+            $setup['bullets'] = max(1, min($setup['bullets'], $setup['ammo']['loaded']));
+        }
         if ($charged && $damage !== '') {
             $damage .= "+{$charged}";
             $setup['damage_note'] = trim(($setup['damage_note'] ?? '').' charged: +'.$charged, ' ');
@@ -700,11 +710,11 @@ class AttackService
             $tags[] = ['id' => 'aim', 'key' => 'aim', 'label' => "Aimed ({$aim} AP)", 'dice' => "{$aim}d4", 'side' => 'bonus', 'source' => 'auto', 'on' => true];
         }
 
-        // the target's defense die (their best one); it's rolled after the d100, using their reaction
+        // the target's defense die (their best one); rolled after the d100, unless they can't defend
         $defense = Equipment::defenseOptions($target)[0] ?? null;
         if ($defense) {
             $tags[] = ['id' => 'defense', 'key' => 'defense', 'label' => "Defense: {$defense['label']}", 'dice' => $defense['die'], 'side' => 'defense', 'source' => 'auto',
-                'on' => $attack->target->hasReaction()];
+                'on' => self::cantDefend($target) === null];
         }
 
         // keep what the players already decided: rule & misc tags, and on/off of tags that are still there
@@ -754,22 +764,6 @@ class AttackService
 
     // ------------------------------------------------------------------ AP and hands
 
-    /** A crippled arm drops whatever it holds (Rules tab: Crippled Arms). Returns what was dropped. */
-    private function dropFromCrippledHands(Encounter $encounter, Character $char): array
-    {
-        $dropped = [];
-        $crippled = Hands::crippledHands($char->refresh());
-        foreach ($char->items()->whereNotNull('held')->get() as $item) {
-            $hands = $item->held === Hands::BOTH ? ['main', 'off'] : [$item->held];
-            if (array_intersect($hands, $crippled)) {
-                TurnService::dropToGround($encounter, $char, $item);
-                $dropped[] = $item->name;
-            }
-        }
-
-        return $dropped;
-    }
-
     /** The weapon this attack uses, if it's one of the attacker's items. */
     private function weaponItem(Attack $attack): ?CharacterItem
     {
@@ -780,10 +774,13 @@ class AttackService
     }
 
     /** On their turn an attack costs AP and may need a free hand to draw the weapon; reactions cost neither AP nor a draw check. */
-    private function mustAfford(Attack $attack): void
+    private function mustAfford(Attack $attack, bool $ammo = true): void
     {
         $setup = $attack->setup;
         $name = $attack->attacker->character->name;
+        if ($ammo) {
+            $this->mustHaveAmmo($attack);
+        }
         if ($setup['reaction'] ?? false) {
             return;
         }
@@ -808,6 +805,52 @@ class AttackService
         }
     }
 
+    /** Why the target can't use their defense dice (null if they can): paralyzed, incapacitated or downed. */
+    public static function cantDefend(Character $target): ?string
+    {
+        $keys = $target->statusEffects()->pluck('key')->all();
+
+        return match (true) {
+            in_array('paralyzed', $keys, true) => 'paralyzed',
+            in_array('incapacitated', $keys, true) => 'incapacitated',
+            Combat::isDowned($target) => 'downed',
+            default => null,
+        };
+    }
+
+    /** Out of ammo: no shot, reaction or not. */
+    private function mustHaveAmmo(Attack $attack): void
+    {
+        $item = $this->weaponItem($attack);
+        $info = $item ? Ammo::info($item) : null;
+        if ($info && Ammo::loaded($attack->attacker->character, $item, $info) < 1) {
+            throw ValidationException::withMessages(['attack' => $info['fed']
+                ? "{$attack->attacker->character->name} has no {$info['type']} left for {$item->name}."
+                : "{$item->name} is empty: reload it first."]);
+        }
+    }
+
+    /** Spend the rounds the attack fires (one, or one per bullet of a burst). Returns a note. */
+    private function useAmmo(Attack $attack): ?string
+    {
+        $item = $this->weaponItem($attack);
+        $info = $item ? Ammo::info($item) : null;
+        if (! $info) {
+            return null;
+        }
+        $char = $attack->attacker->character;
+        $n = max(1, min((int) ($attack->setup['bullets'] ?? 1), Ammo::loaded($char, $item, $info)));
+        if (! Ammo::spend($char, $item, $info, $n)) {
+            throw ValidationException::withMessages(['attack' => "{$item->name} is empty: reload it first."]);
+        }
+        $setup = $attack->setup;
+        $setup['bullets'] = $n;
+        $attack->setup = $setup;
+        $left = Ammo::loaded($char, $item->fresh(), $info);
+
+        return "{$n} {$info['type']} fired, {$left} ".($info['fed'] ? 'left' : 'in the magazine');
+    }
+
     /** [fresh AP, AP paid from movement already bought this turn]. */
     private function apSplit(Attack $attack): array
     {
@@ -828,7 +871,7 @@ class AttackService
         if ($setup['reaction'] ?? false) {
             return null;
         }
-        $this->mustAfford($attack);
+        $this->mustAfford($attack, ammo: false); // the rounds were spent just before
         $notes = [];
         $c = $attack->attacker;
         $mode = $setup['mode'] ?? [];
@@ -920,7 +963,7 @@ class AttackService
             'status' => $attack->status,
             'version' => $attack->version,
             'attacker' => ['id' => $attack->attacker_id, 'name' => $attack->attacker->character->name, 'team' => $attack->attacker->team],
-            'target' => ['id' => $attack->target_id, 'name' => $target->name, 'team' => $attack->target->team, 'has_reaction' => $attack->target->hasReaction()],
+            'target' => ['id' => $attack->target_id, 'name' => $target->name, 'team' => $attack->target->team, 'cant_defend' => self::cantDefend($target)],
             'setup' => $attack->setup,
             'tags' => $attack->tags,
             'overseer_only' => $attack->overseer_only,

@@ -285,13 +285,15 @@ class WeaponActionsTest extends GameTestCase
         $this->assertSame(0, $h->fresh()->apLeft());
 
         // reloading: the Zap-Lock takes 6 AP; walking AP can pay for some of it
-        $zap = $this->give($hero, 'Zap-Lock Pipe Pistol', ['held' => 'off']);
+        $zap = $this->give($hero, 'Zap-Lock Pipe Pistol', ['held' => 'off', 'loaded' => 0]); // 1/.45 Shot, empty
+        $this->give($hero, '.45 Shot', ['quantity' => 5, 'equipped' => false]);
         $h->refresh()->update(['ap_spent' => 0, 'move_walk' => 0]);
         $this->act($player, $h, ['action' => 'move', 'mode' => 'walk', 'ap' => 2]);
         $this->act($player, $h, ['action' => 'reload', 'item_id' => $zap->id, 'on_the_move' => true])->assertSessionHasNoErrors();
         $h->refresh();
         $this->assertSame([0, 2], [$h->apLeft(), $h->move_shared]); // 6 AP: 2 from the walk, 4 fresh
-        $this->act($player, $h, ['action' => 'reload', 'item_id' => $zap->id])->assertSessionHasErrors('ap');
+        $this->assertSame([1, 4], [$zap->fresh()->loaded, (int) $hero->items()->where('name', '.45 Shot')->value('quantity')]);
+        $this->act($player, $h, ['action' => 'reload', 'item_id' => $zap->id])->assertSessionHasErrors('reload'); // already full
         // a bow's reload is part of the shot
         $bow = $this->give($hero, 'Scrap Bow', ['held' => 'both']);
         $zap->update(['held' => null]);

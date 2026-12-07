@@ -13,7 +13,7 @@ class CharacterState
 {
     private const FIELDS = ['hp_current', 'rads', 'fatigue', 'special_dice', 'caps'];
 
-    private const ITEM_FIELDS = ['id', 'item_id', 'name', 'category', 'quantity', 'equipped', 'held', 'condition', 'notes', 'data'];
+    private const ITEM_FIELDS = ['id', 'item_id', 'name', 'category', 'quantity', 'equipped', 'held', 'loaded', 'condition', 'notes', 'data'];
 
     private const EFFECT_FIELDS = ['key', 'name', 'positive', 'die_size', 'die_value', 'ticks', 'location', 'notes', 'applied_by'];
 

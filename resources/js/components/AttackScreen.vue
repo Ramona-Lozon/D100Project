@@ -154,6 +154,11 @@ const cancel = () => confirm('Call off this attack?') && router.post(`/attacks/$
                         </select>
                     </div>
                     <p v-if="mode?.blocked" class="mt-1 text-xs text-danger">{{ mode.blocked }}</p>
+                    <p v-if="setup.ammo" class="mt-1 text-[11px]" :class="setup.ammo.loaded ? 'text-vault-400' : 'text-danger'">
+                        Ammo: <template v-if="setup.ammo.fed">{{ setup.ammo.loaded }} {{ setup.ammo.type }} left</template>
+                        <template v-else>{{ setup.ammo.loaded }}/{{ setup.ammo.capacity }} {{ setup.ammo.type }} ({{ setup.ammo.spare }} spare)</template>
+                        <template v-if="!setup.ammo.loaded"> · empty, reload first</template>
+                    </p>
                     <p v-if="setup.bullets > 1" class="mt-1 text-[11px] text-vault-400">{{ setup.bullets }} bullets · bullet dice hit on {{ 7 - setup.bullet_threshold }}+</p>
                     <p class="mt-1 text-xs" :class="setup.weapon.blocked ? 'text-danger' : 'text-vault-400'">
                         <template v-if="setup.reaction">Reaction: no AP.</template>
@@ -211,7 +216,7 @@ const cancel = () => confirm('Call off this attack?') && router.post(`/attacks/$
                 <div class="border border-vault-700 p-2">
                     <div class="label m-0">
                         Tags
-                        <Tip title="Tags" text="Everything going into the roll. Tap a tag to leave it out (it stays here, struck through, so it can go back in). Misc tags are dice added by hand. The defense die is rolled after the d100, only if the attack would hit, and uses the target's reaction." />
+                        <Tip title="Tags" text="Everything going into the roll. Tap a tag to leave it out (it stays here, struck through, so it can go back in). Misc tags are dice added by hand. The defense die is rolled after the d100, only if the attack would hit. It doesn't use a reaction; it's skipped if the target is paralyzed, incapacitated or downed, or the hit is critical." />
                     </div>
                     <div class="mt-2 flex flex-wrap gap-1.5">
                         <span v-for="t in tags" :key="t.id" class="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs" :class="tagClass(t)">
@@ -229,7 +234,7 @@ const cancel = () => confirm('Call off this attack?') && router.post(`/attacks/$
                             <option v-for="d in a.defense_options" :key="d.die" :value="d.die">{{ d.label }}</option>
                         </select>
                     </div>
-                    <p v-if="defense && !a.target.has_reaction" class="mt-2 text-xs text-danger">{{ a.target.name }} has no reaction left to defend with.</p>
+                    <p v-if="a.target.cant_defend" class="mt-2 text-xs text-danger">{{ a.target.name }} is {{ a.target.cant_defend }}: no defense dice.</p>
                     <p v-if="Object.keys(cancelled).length" class="mt-2 text-xs text-vault-500">
                         Cancelled out: {{ fmt(cancelled) }} (same-size bonus and penalty dice cancel).
                     </p>
