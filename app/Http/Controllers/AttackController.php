@@ -19,12 +19,12 @@ class AttackController extends Controller
     public function store(Request $request, Encounter $encounter)
     {
         abort_unless($encounter->party?->hasMember($request->user()) || $encounter->isOverseer($request->user()), 403);
-        $data = $request->validate(['actor_id' => ['required', 'integer'], 'target_id' => ['required', 'integer']], [
+        $data = $request->validate(['actor_id' => ['required', 'integer'], 'target_id' => ['required', 'integer'], 'weapon_key' => ['nullable', 'string', 'max:60'], 'mode' => ['nullable', 'string', 'max:30']], [
             'actor_id.required' => 'Highlight who is attacking first.',
         ]);
         $attacker = $encounter->combatants()->with('character', 'encounter')->findOrFail($data['actor_id']);
         $target = $encounter->combatants()->with('character', 'encounter')->findOrFail($data['target_id']);
-        $this->attacks()->start($request->user(), $encounter, $attacker, $target);
+        $this->attacks()->start($request->user(), $encounter, $attacker, $target, $data['weapon_key'] ?? null, $data['mode'] ?? null);
 
         return back();
     }

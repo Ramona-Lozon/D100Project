@@ -12,6 +12,7 @@ use App\Models\Encounter;
 use App\Models\Party;
 use App\Services\AttackService;
 use App\Services\EncounterService;
+use App\Services\TurnService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -57,7 +58,7 @@ class EncounterController extends Controller
         $overseer = $encounter->isOverseer($user);
         $combatants = $encounter->combatants()->with('character.user', 'character.origin', 'encounter')->get();
         $busy = (bool) $encounter->current_combatant_id;
-        $canPick = fn (Combatant $c) => ! $c->acted && $encounter->isActive() && $c->id !== $encounter->current_combatant_id && ($overseer
+        $canPick = fn (Combatant $c) => ! $c->acted && $encounter->isActive() && $c->id !== $encounter->current_combatant_id && EncounterService::canActThisRound($encounter, $c) && ($overseer
             || (! $busy && $encounter->initiative === 'alternating' && $encounter->next_side === 'players' && $c->side() === 'players' && $c->character->user_id === $user->id));
         // attacks being set up, and hits waiting to be confirmed, that this user takes part in
         $attacks = $encounter->attacks()->whereIn('status', Attack::OPEN)->oldest()
@@ -71,6 +72,8 @@ class EncounterController extends Controller
                 'current_combatant_id' => $encounter->current_combatant_id,
                 'initiative' => $encounter->initiative,
                 'next_side' => $encounter->next_side,
+                'surprise_team' => $encounter->surprise_team,
+                'interrupted_id' => $encounter->interrupted_id,
                 'party' => ['id' => $party->id, 'name' => $party->name],
             ],
             'isOverseer' => $overseer,
@@ -82,6 +85,8 @@ class EncounterController extends Controller
                 'bonus_actions' => $c->bonus_actions, 'bonus_used' => $c->bonus_used,
                 'reactions' => $c->reactions, 'reactions_used' => $c->reactions_used,
                 'character' => CharacterSheet::card($c->character),
+                'turn' => TurnService::present($c),
+                'waits_for_surprise' => ! EncounterService::canActThisRound($encounter, $c),
                 'skills' => collect(\App\Game\Vdsg::skillTable($c->character))->filter(fn ($s) => $s['category'] === 'combat')
                     ->map(fn ($s) => ['name' => $s['name'], 'total' => $s['total']])->values(),
             ])->values(),
@@ -91,6 +96,10 @@ class EncounterController extends Controller
             'available' => $overseer ? $party->characters()->whereNotIn('id', $combatants->pluck('character_id'))->orderBy('name')->get(['id', 'name', 'kind']) : [],
             'conditions' => Conditions::list(),
             'teams' => Encounter::TEAMS,
+            'ground' => $encounter->groundItems()->get(['id', 'name', 'category', 'quantity', 'dropped_by']),
+            'contests' => $encounter->contests()->where('status', \App\Models\Contest::WAITING)->with('attacker.character', 'target.character', 'encounter.party')->get()
+                ->map(fn ($x) => app(\App\Services\ContestService::class)->present($x, $user))->values(),
+            'stanceCosts' => TurnService::STANCES,
         ]);
     }
 
@@ -99,7 +108,8 @@ class EncounterController extends Controller
         $user = $request->user();
         abort_unless($this->service->isOverseer($user, $encounter), 403);
         $data = $request->validate([
-            'do' => ['required', Rule::in(['next', 'set_turn', 'end', 'resume', 'rename', 'initiative'])],
+            'do' => ['required', Rule::in(['next', 'set_turn', 'end', 'resume', 'rename', 'initiative', 'surprise'])],
+            'team' => ['nullable', Rule::in(Encounter::TEAMS)],
             'combatant_id' => ['nullable', 'integer'],
             'name' => ['nullable', 'string', 'max:100'],
             'initiative' => ['nullable', Rule::in(Encounter::INITIATIVE)],
@@ -118,8 +128,9 @@ class EncounterController extends Controller
             case 'end':
                 $encounter->update(['status' => 'ended', 'current_combatant_id' => null]);
                 $this->service->log($encounter, $user, null, null, 'end', 'Turn based mode ended.');
+                $xp = $this->service->awardXp($encounter, $user);
 
-                return redirect()->route('parties.show', $encounter->party_id)->with('success', "{$encounter->name} ended.");
+                return redirect()->route('parties.show', $encounter->party_id)->with('success', "{$encounter->name} ended.".($xp ? " {$xp}" : ''));
             case 'resume':
                 $encounter->update(['status' => 'active']);
                 break;
@@ -128,6 +139,9 @@ class EncounterController extends Controller
                     'initiative' => $data['initiative'] ?? 'overseer',
                     'next_side' => ($data['initiative'] ?? null) === 'alternating' ? ($encounter->next_side ?? 'players') : null,
                 ]);
+                break;
+            case 'surprise':
+                $this->service->surprise($user, $encounter, $data['team'] ?? null);
                 break;
             case 'rename':
                 $encounter->update(['name' => $data['name'] ?: $encounter->name]);

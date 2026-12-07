@@ -13,6 +13,7 @@ const read = () => {
 export const crtOn = ref(read());
 
 export function applyCrt() {
+    if (typeof document === 'undefined') return; // not in a browser (e.g. a server-side render)
     document.documentElement.classList.toggle('crt', crtOn.value);
 }
 

@@ -21,6 +21,7 @@ use App\Http\Controllers\PartyController;
 use App\Http\Controllers\PhenotypeFeatureController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\StatusEffectController;
+use App\Http\Controllers\TurnController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -86,6 +87,8 @@ Route::middleware(['auth', 'two-factor', 'game-throttle'])->group(function () {
     Route::post('/encounters/{encounter}/pick', [EncounterController::class, 'pick'])->name('encounters.pick');
     Route::post('/encounters/{encounter}/end-turn', [EncounterController::class, 'endTurn'])->name('encounters.end-turn');
     Route::post('/combatants/{combatant}/bonus', [EncounterController::class, 'bonus'])->name('combatants.bonus');
+    Route::post('/combatants/{combatant}/act', [TurnController::class, 'act'])->name('combatants.act');
+    Route::post('/contests/{contest}/respond', [TurnController::class, 'respond'])->name('contests.respond');
 
     // inventory
     Route::get('/items/search', [CharacterItemController::class, 'search'])->name('items.search');

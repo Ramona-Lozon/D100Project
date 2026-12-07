@@ -42,6 +42,18 @@ class Conditions
             'name' => 'Prone', 'die' => null, 'ticks' => 'none', 'positive' => false,
             'text' => 'Only movement is crawling (triple cost). Ranged attacks you make gain 1d10 bonus; ranged attacks against you count as half cover unless at point blank range.',
         ],
+        'kneeling' => [
+            'name' => 'Kneeling', 'die' => null, 'ticks' => 'none', 'positive' => true,
+            'text' => 'Kneeling or crouching: 1d6 bonus to ranged attacks, 1d6 penalty to melee attacks, bullet dice hit threshold +1. Standing up costs 1 AP or a bonus action.',
+        ],
+        'half_cover' => [
+            'name' => 'In ½ cover', 'die' => null, 'ticks' => 'none', 'positive' => true,
+            'text' => 'Attacks against you have a 2d10 penalty. Cover adds its soak to the body parts behind it. Ends when you move out of cover.',
+        ],
+        'three_quarter_cover' => [
+            'name' => 'In ¾ cover', 'die' => null, 'ticks' => 'none', 'positive' => true,
+            'text' => 'Ranged attacks against you have a 3d10 penalty (melee 2d10). Cover adds its soak to the body parts behind it. Ends when you move out of cover.',
+        ],
         'restrained' => [
             'name' => 'Restrained', 'die' => null, 'ticks' => 'none', 'positive' => false,
             'text' => 'Cannot spend AP on movement or attack until free. Attacks against you have a 3d10 bonus.',

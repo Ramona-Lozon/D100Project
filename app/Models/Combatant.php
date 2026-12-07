@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['encounter_id', 'character_id', 'team', 'sort', 'acted', 'bonus_actions', 'bonus_used', 'reactions', 'reactions_used', 'riding_id', 'start_state', 'planned'])]
+#[Fillable(['encounter_id', 'character_id', 'team', 'sort', 'acted', 'bonus_actions', 'bonus_used', 'reactions', 'reactions_used', 'riding_id', 'start_state', 'planned',
+    'ap_spent', 'ap_adjust', 'move_walk', 'move_run', 'move_shared', 'held_ap', 'held_request', 'prep'])]
 class Combatant extends Model
 {
     protected function casts(): array
@@ -17,6 +18,10 @@ class Combatant extends Model
             'bonus_actions' => 'integer', 'bonus_used' => 'integer', 'reactions' => 'integer', 'reactions_used' => 'integer',
             'start_state' => 'array',
             'planned' => 'boolean',
+            'ap_spent' => 'integer', 'ap_adjust' => 'integer',
+            'move_walk' => 'integer', 'move_run' => 'integer', 'move_shared' => 'integer',
+            'held_ap' => 'integer', 'held_request' => 'boolean',
+            'prep' => 'array',
         ];
     }
 
@@ -60,6 +65,28 @@ class Combatant extends Model
     public function hasReaction(): bool
     {
         return $this->reactions_used < $this->reactions;
+    }
+
+    /** Action Points this turn: their maximum, plus or minus what the Overseer gave or took. */
+    public function apMax(): int
+    {
+        return max(0, (int) $this->character->ap_max + $this->ap_adjust);
+    }
+
+    public function apLeft(): int
+    {
+        return max(0, $this->apMax() - $this->ap_spent);
+    }
+
+    /** AP spent on movement this turn that a charge, run & gun or reload can still reuse. */
+    public function sharedMovement(bool $running = false): int
+    {
+        return max(0, $this->move_walk + ($running ? $this->move_run : 0) - $this->move_shared);
+    }
+
+    public function isHolding(): bool
+    {
+        return $this->held_ap !== null;
     }
 
     public function riding(): BelongsTo

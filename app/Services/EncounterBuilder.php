@@ -150,7 +150,7 @@ class EncounterBuilder
             $copy->name = self::nextName($combatant->encounter, $original->name);
             $copy->save();
             foreach ($original->items as $item) {
-                $copy->items()->create($item->only(['item_id', 'name', 'category', 'quantity', 'equipped', 'condition', 'notes', 'data']));
+                $copy->items()->create($item->only(['item_id', 'name', 'category', 'quantity', 'equipped', 'held', 'condition', 'notes', 'data']));
             }
             foreach ($original->statusEffects as $effect) {
                 $copy->statusEffects()->create($effect->only(['key', 'name', 'positive', 'die_size', 'die_value', 'ticks', 'location', 'notes', 'applied_by']));
@@ -271,9 +271,12 @@ class EncounterBuilder
             $encounter->combatants()->update(['riding_id' => null]);
             $encounter->attacks()->delete();
             $encounter->actions()->delete();
+            $encounter->groundItems()->delete(); // the restores above put dropped things back
+            $encounter->contests()->delete();
             $encounter->combatants()->where('planned', false)->delete();
-            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'start_state' => null]);
-            $encounter->update(['status' => Encounter::DRAFT, 'party_id' => null, 'round' => 1, 'next_side' => null]);
+            $encounter->combatants()->update(['acted' => false, 'bonus_used' => 0, 'reactions_used' => 0, 'start_state' => null,
+                'ap_spent' => 0, 'ap_adjust' => 0, 'move_walk' => 0, 'move_run' => 0, 'move_shared' => 0, 'held_ap' => null, 'held_request' => false, 'prep' => null]);
+            $encounter->update(['status' => Encounter::DRAFT, 'party_id' => null, 'round' => 1, 'next_side' => null, 'surprise_team' => null, 'interrupted_id' => null, 'xp_awarded' => null]);
 
             return $missing;
         });

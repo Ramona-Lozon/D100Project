@@ -32,6 +32,66 @@ class Combat
     public function __construct(private Dice $dice) {}
 
     /** Hit location from the d10 (ones digit) of the attack roll. */
+    /**
+     * Where each bullet of a burst lands (Rules tab: Determining Hit Location for Multiple Hits). The first
+     * hit's location decides the column; torso hits stay on the body. Creatures without the standard
+     * anatomy take every bullet where the first one hit.
+     *
+     * @return string[] location keys, one per hit
+     */
+    public static function burstLocations(Character $target, string $first, int $hits): array
+    {
+        if (! $target->hasStandardAnatomy() || $hits <= 1) {
+            return array_fill(0, max(1, $hits), $first);
+        }
+        $column = match (true) {
+            $first === 'head' => 'head',
+            str_contains($first, 'arm') => 'arm',
+            str_contains($first, 'leg') => 'leg',
+            default => 'body',
+        };
+        $side = str_starts_with($first, 'left') ? 'left' : 'right';
+        $chart = [
+            'head' => ['head', 'head', 'arm', 'body', 'arm'],
+            'arm' => ['arm', 'arm', 'body', 'head', 'body'],
+            'leg' => ['leg', 'leg', 'body', 'arm', 'head'],
+            'body' => ['body', 'body', 'body', 'body', 'body'],
+        ];
+        $extra = ['head' => 'body', 'arm' => 'arm', 'leg' => 'body', 'body' => 'body']; // "additional hits"
+        $out = [$first];
+        for ($i = 1; $i < $hits; $i++) {
+            $part = $chart[$column][$i] ?? $extra[$column];
+            $out[] = match ($part) {
+                'head' => 'head',
+                'arm' => "{$side}_arm",
+                'leg' => "{$side}_leg",
+                default => 'torso',
+            };
+        }
+
+        return $out;
+    }
+
+    /**
+     * Downed: the head or torso (a creature's head, body or thorax) is at 0 HP. A downed character or
+     * NPC can't spend AP or act; they can only end their turn. Healing brings them back.
+     */
+    public static function isDowned(Character $c): bool
+    {
+        if ($c->isVehicle()) {
+            return false;
+        }
+        $hp = $c->hp_current ?? [];
+        foreach ($c->locations() as $key => $loc) {
+            $vital = in_array($key, ['head', 'torso'], true) || preg_match('/\b(head|torso|body|thorax|chest|core)\b/i', $loc['label']);
+            if ($vital && array_key_exists($key, $hp) && (int) $hp[$key] <= 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function locationFromRoll(int $d100, Character $target): string
     {
         if (! $target->hasStandardAnatomy()) {

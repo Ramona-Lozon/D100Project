@@ -35,6 +35,9 @@ const groups = computed(() => {
     for (const w of a.value.weapons) (out[w.group] ||= []).push(w);
     return out;
 });
+// how the weapon is used: swing, charge, throw, burst, run & gun…
+const modes = computed(() => a.value.weapons.find((w) => w.key === setup.value.weapon.key)?.modes ?? []);
+const mode = computed(() => setup.value.mode);
 const damage = ref(setup.value.damage);
 const damageFocused = ref(false);
 watch(
@@ -126,12 +129,37 @@ const cancel = () => confirm('Call off this attack?') && router.post(`/attacks/$
                     <select id="atk-weapon" class="input" :value="setup.weapon.key" :disabled="!editable" @change="change({ op: 'weapon', key: $event.target.value })">
                         <option v-if="!editable" :value="setup.weapon.key">{{ setup.weapon.label }}</option>
                         <optgroup v-for="(list, g) in groups" :key="g" :label="g">
-                            <option v-for="w in list" :key="w.key" :value="w.key">{{ w.label }}</option>
+                            <option v-for="w in list" :key="w.key" :value="w.key" :disabled="!!w.blocked">{{ w.label }}{{ w.ap ? ` · ${w.ap} AP` : '' }}{{ w.hand === 'off' ? ' · off hand' : '' }}{{ w.blocked ? ' · no free hand' : '' }}</option>
                         </optgroup>
                     </select>
                     <p class="mt-1 text-xs text-vault-400">
                         {{ setup.skill }} · roll under <b class="font-mono text-pip-300">{{ setup.target }}%</b>
                         <span class="text-vault-500">({{ setup.target_from }})</span>
+                    </p>
+                    <div v-if="editable && modes.length > 1" class="mt-2">
+                        <label class="label" for="atk-mode">How</label>
+                        <select id="atk-mode" class="input" :value="mode?.key" @change="change({ op: 'mode', key: $event.target.value })">
+                            <option v-for="m in modes" :key="m.key" :value="m.key">{{ m.label }}{{ m.ap !== null ? ` · ${m.ap} AP` : '' }}{{ m.blocked ? ' · not now' : '' }}</option>
+                        </select>
+                    </div>
+                    <p v-else-if="mode && mode.key !== 'single'" class="mt-1 text-xs text-vault-300">{{ mode.label }}</p>
+                    <p v-if="mode?.note" class="mt-1 text-[11px] text-vault-500">{{ mode.note }}</p>
+                    <div v-if="editable && mode?.key?.startsWith('improvised')" class="mt-2">
+                        <label class="label" for="atk-dtype">Damage type</label>
+                        <select id="atk-dtype" class="input" :value="setup.damage_type || 'n'" @change="change({ op: 'damage_type', key: $event.target.value })">
+                            <option value="n">Normal</option>
+                            <option value="b">Ballistic</option>
+                            <option value="e">Energy</option>
+                            <option value="t">Toxic</option>
+                        </select>
+                    </div>
+                    <p v-if="mode?.blocked" class="mt-1 text-xs text-danger">{{ mode.blocked }}</p>
+                    <p v-if="setup.bullets > 1" class="mt-1 text-[11px] text-vault-400">{{ setup.bullets }} bullets · bullet dice hit on {{ 7 - setup.bullet_threshold }}+</p>
+                    <p class="mt-1 text-xs" :class="setup.weapon.blocked ? 'text-danger' : 'text-vault-400'">
+                        <template v-if="setup.reaction">Reaction: no AP.</template>
+                        <template v-else>Costs <b class="font-mono text-amber-glow">{{ setup.ap }} AP</b><template v-if="mode?.share"> (movement already bought pays first)</template><template v-if="mode?.bonus"> + the bonus attack</template>.</template>
+                        <template v-if="setup.weapon.blocked"> {{ setup.weapon.blocked }}</template>
+                        <template v-else-if="setup.weapon.draw && setup.weapon.hand"> Draws it into {{ setup.weapon.hand === 'both' ? 'both hands' : setup.weapon.hand === 'off' ? 'the off hand' : 'the dominant hand' }} as part of the attack.</template>
                     </p>
                 </div>
                 <div>

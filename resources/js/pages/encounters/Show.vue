@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage, usePoll } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import ActionEconomy from '@/components/ActionEconomy.vue';
+import ActNowPanel from '@/components/ActNowPanel.vue';
 import AttackScreen from '@/components/AttackScreen.vue';
 import EntityCard from '@/components/EntityCard.vue';
 import InteractModal from '@/components/InteractModal.vue';
@@ -19,8 +20,12 @@ const props = defineProps({
     available: Array,
     conditions: Array,
     teams: Array,
+    ground: Array,
+    stanceCosts: Object,
+    contests: Array,
 });
-usePoll(2000, { only: ['encounter', 'combatants', 'attacks', 'log', 'available'] });
+usePoll(2000, { only: ['encounter', 'combatants', 'attacks', 'log', 'available', 'ground', 'contests'] });
+const resist = (x, w) => router.post(`/contests/${x.id}/respond`, { with: w }, opts);
 const me = computed(() => usePage().props.auth.user);
 const opts = { preserveScroll: true, preserveState: true };
 
@@ -75,7 +80,18 @@ const effectName = (key) => props.conditions.find((c) => c.key === key)?.name ??
 const control = (data) => router.patch(`/encounters/${props.encounter.id}`, data, opts);
 const giveTurn = (c) => control({ do: 'set_turn', combatant_id: c.id });
 const alternating = computed(() => props.encounter.initiative === 'alternating');
-const pick = (c) => router.post(`/encounters/${props.encounter.id}/pick`, { combatant_id: c.id }, opts);
+// Act now: take the turn, then open the Act Now overlay
+const actNowId = ref(null);
+const actNow = computed(() => byId.value[actNowId.value] || null);
+const pick = (c) => router.post(`/encounters/${props.encounter.id}/pick`, { combatant_id: c.id }, { ...opts, onSuccess: () => (actNowId.value = c.id) });
+const canOpenActions = (c) => props.encounter.current_combatant_id === c.id && (c.controlled || props.isOverseer);
+// held AP: the player asks, the Overseer lets them act
+const actOn = (c, action) => router.post(`/combatants/${c.id}/act`, { action }, opts);
+const requests = computed(() => props.combatants.filter((c) => c.turn.held_request));
+// surprise round: before anyone acts in round 1
+const surpriseRound = computed(() => props.encounter.round === 0 && props.encounter.surprise_team);
+const canSurprise = computed(() => props.encounter.round === 1 && !current.value && !props.combatants.some((c) => c.acted) && props.encounter.status === 'active');
+const surpriseTeams = computed(() => [...new Set(props.combatants.map((c) => c.team))]);
 const endTurn = () => router.post(`/encounters/${props.encounter.id}/end-turn`, {}, opts);
 const canEndTurn = computed(() => current.value && (props.isOverseer || current.value.controlled));
 const sideLabel = (side) => (side === 'players' ? "Players' pick" : "Overseer's pick");
@@ -111,7 +127,11 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
             <Link :href="`/parties/${encounter.party.id}`" class="font-mono text-[11px] tracking-[0.2em] text-vault-500 uppercase hover:text-pip-300">← {{ encounter.party.name }}</Link>
             <h1 class="font-mono text-2xl font-semibold text-vault-200">{{ encounter.name }}</h1>
             <p class="text-sm text-vault-400">
-                Round <b class="font-mono text-pip-300">{{ encounter.round }}</b> ·
+                <template v-if="surpriseRound">
+                    <span class="chip mr-1 border-amber-glow/70 text-amber-glow">SURPRISE ROUND</span>
+                    <span :class="team(encounter.surprise_team).text">{{ TEAM_STYLES[encounter.surprise_team]?.label }}</span> team acts first ·
+                </template>
+                <template v-else>Round <b class="font-mono text-pip-300">{{ encounter.round }}</b> ·</template>
                 <template v-if="current">
                     <span :class="team(current.team).text">{{ current.character.name }}</span>'s turn
                     <span v-if="myTurn" class="ml-1 chip border-amber-glow/70 text-amber-glow">YOUR TURN</span>
@@ -125,8 +145,13 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                 <span v-if="encounter.status === 'ended'" class="ml-2 chip text-danger">ENDED</span>
             </p>
         </div>
+        <button v-if="current && canOpenActions(current)" class="btn-primary border-amber-glow! bg-amber-glow!" @click="actNowId = current.id">Actions · {{ current.turn.ap_left }} AP</button>
         <button v-if="canEndTurn && (!isOverseer || alternating)" class="btn-primary" @click="endTurn">End {{ myTurn && !isOverseer ? 'my' : current.character.name + "'s" }} turn</button>
         <template v-if="isOverseer">
+            <select v-if="canSurprise || surpriseRound" :value="encounter.surprise_team || ''" class="input w-auto py-1 text-xs" aria-label="Surprise round" @change="control({ do: 'surprise', team: $event.target.value || null })">
+                <option value="">No surprise round</option>
+                <option v-for="t in surpriseTeams" :key="t" :value="t">Surprise round: {{ TEAM_STYLES[t].label }}</option>
+            </select>
             <select :value="encounter.initiative" class="input w-auto py-1 text-xs" aria-label="Initiative" @change="control({ do: 'initiative', initiative: $event.target.value })">
                 <option value="alternating">Initiative: alternating</option>
                 <option value="overseer">Initiative: I give turns</option>
@@ -137,13 +162,36 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
         </template>
     </div>
 
+    <!-- held AP: a player wants to act now -->
+    <section v-if="isOverseer && requests.length" class="panel mb-4 border-amber-glow/70 p-3">
+        <div v-for="c in requests" :key="c.id" class="flex flex-wrap items-center gap-2 text-sm">
+            <span class="text-amber-glow">⏱ <b>{{ c.character.name }}</b> wants to act now with their held AP ({{ c.turn.held_ap }}).</span>
+            <button class="btn-primary ml-auto px-2 py-0.5 text-xs" @click="actOn(c, 'activate_held')">Let them act</button>
+        </div>
+    </section>
+
+    <!-- grapples and pushes waiting for the target's side -->
+    <section v-if="contests.length" class="panel mb-4 border-danger/60 p-3">
+        <div v-for="x in contests" :key="x.id" class="space-y-1 border-t border-vault-800 py-2 text-sm first:border-0">
+            <p class="text-vault-200">
+                ✊ <b :class="team(x.attacker.team).text">{{ x.attacker.name }}</b> tries to {{ x.kind === 'grapple' ? 'grab' : 'push' }}
+                <b :class="team(x.target.team).text">{{ x.target.name }}</b>.
+                <span v-if="!x.can_respond" class="text-vault-500">Waiting for {{ x.target.name }}'s side to resist.</span>
+            </p>
+            <div v-if="x.can_respond" class="flex flex-wrap items-center gap-1">
+                <span class="text-xs text-vault-400">Resist with:</span>
+                <button v-for="o in x.options" :key="o.key" class="btn-primary px-2 py-0.5 text-xs" :title="o.means || ''" @click="resist(x, o.key)">{{ o.label }} {{ o.total }}%</button>
+            </div>
+        </div>
+    </section>
+
     <!-- attacks: being set up, and hits waiting to be confirmed -->
     <section v-if="attacks.length" class="panel mb-6 border-danger/60 p-4">
         <h2 class="panel-title mb-2 text-danger!">Attacks</h2>
         <div v-for="x in setups" :key="x.id" class="flex flex-wrap items-center gap-2 border-t border-vault-800 py-2 text-sm first:border-0">
             <span class="text-vault-200">
                 ⚔ <b :class="team(x.attacker.team).text">{{ x.attacker.name }}</b> → <b :class="team(x.target.team).text">{{ x.target.name }}</b>
-                <span class="text-vault-400"> with {{ x.setup.weapon.label }}</span>
+                <span class="text-vault-400"> with {{ x.setup.weapon.label }}<template v-if="x.setup.mode && x.setup.mode.key !== 'single'"> · {{ x.setup.mode.label }}</template></span>
                 <span v-if="x.setup.reaction" class="ml-1 text-xs text-amber-glow">(reaction)</span>
             </span>
             <span v-for="s in x.sides" :key="s" class="chip text-[10px]" :class="x.ready[s] ? 'border-pip-500/70 text-pip-300' : ''">
@@ -157,9 +205,14 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
             <p class="text-vault-200">
                 <b :class="team(x.attacker.team).text">{{ x.attacker.name }}</b> hit <b :class="team(x.target.team).text">{{ x.target.name }}</b> with {{ x.setup.weapon.label }}:
                 <span v-if="x.result.roll.critical" class="text-amber-glow">critical! </span>
-                <b class="font-mono text-danger">{{ x.result.damage.total }}</b> damage to the <b>{{ x.result.location_label }}</b>
+                <template v-if="x.result.hits?.length > 1">
+                    <b class="font-mono text-danger">{{ x.result.bullets.landed }}/{{ x.result.bullets.fired }}</b> bullets,
+                    <b class="font-mono text-danger">{{ x.result.damage.total }}</b> damage:
+                    {{ x.result.hits.map((h) => `${h.location_label} ${h.damage.total}`).join(', ') }}
+                </template>
+                <template v-else><b class="font-mono text-danger">{{ x.result.damage.total }}</b> damage to the <b>{{ x.result.location_label }}</b></template>
                 <span class="text-xs text-vault-500">
-                    (rolled {{ x.result.roll.result }} vs {{ x.result.roll.target }}%<template v-if="x.result.defense">, defense +{{ x.result.defense.rolled }} → {{ x.result.defense.result }}</template>)
+                    (rolled {{ x.result.roll.result }} vs {{ x.result.roll.target }}%<template v-if="x.result.defense">, defense +{{ x.result.defense.rolled }} → {{ x.result.defense.result }}</template><template v-if="x.result.bullets">, bullet dice {{ x.result.bullets.rolls.join(' ') }} needing {{ x.result.bullets.need }}+</template>)
                 </span>
             </p>
             <ul class="mt-1 text-xs text-vault-300">
@@ -212,6 +265,12 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                         <ActionEconomy :c="c" can-use :is-overseer="isOverseer" />
                         <template #actions>
                             <button v-if="alternating && c.can_pick" class="btn-primary border-amber-glow! bg-amber-glow! px-2 py-0.5 text-xs" @click.stop="pick(c)">Act now</button>
+                            <button v-if="canOpenActions(c)" class="btn-primary border-amber-glow! bg-amber-glow! px-2 py-0.5 text-xs" @click.stop="actNowId = c.id">Actions</button>
+                            <template v-if="c.turn.held_ap !== null && !canOpenActions(c)">
+                                <button v-if="isOverseer" class="btn-primary px-2 py-0.5 text-xs" @click.stop="actOn(c, 'activate_held')">Let act now ({{ c.turn.held_ap }} held AP)</button>
+                                <button v-else-if="!c.turn.held_request" class="btn-primary px-2 py-0.5 text-xs" @click.stop="actOn(c, 'request_held')">Use held AP ({{ c.turn.held_ap }})</button>
+                                <span v-else class="chip text-[10px] text-amber-glow">asked the Overseer…</span>
+                            </template>
                             <button class="btn-ghost px-2 py-0.5 text-xs" @click.stop="toggleHighlight(c)">{{ highlightedId === c.id ? 'Highlighted' : 'Highlight' }}</button>
                             <button class="btn-primary px-2 py-0.5 text-xs" @click.stop="openInteract(c)">Interact</button>
                             <template v-if="isOverseer">
@@ -241,6 +300,8 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                         <ActionEconomy :c="c" :can-use="isOverseer" :is-overseer="isOverseer" />
                         <template #actions>
                             <button v-if="isOverseer && alternating && c.can_pick" class="btn-ghost px-2 py-0.5 text-xs" @click="pick(c)">Act now</button>
+                            <button v-if="canOpenActions(c)" class="btn-primary border-amber-glow! bg-amber-glow! px-2 py-0.5 text-xs" @click="actNowId = c.id">Actions</button>
+                            <button v-if="isOverseer && c.turn.held_ap !== null && !canOpenActions(c)" class="btn-primary px-2 py-0.5 text-xs" @click="actOn(c, 'activate_held')">Let act now ({{ c.turn.held_ap }} held AP)</button>
                             <button class="btn-primary px-2 py-0.5 text-xs" @click="openInteract(c)">Interact</button>
                             <template v-if="isOverseer">
                                 <button v-if="!alternating" class="btn-ghost px-2 py-0.5 text-xs" @click="giveTurn(c)">Give turn</button>
@@ -266,6 +327,8 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                             <li v-for="c in bySide[side]" :key="c.id" class="flex items-center gap-2">
                                 <span class="h-2.5 w-2.5 shrink-0 rounded-full" :class="team(c.team).bg"></span>
                                 <span :class="[encounter.current_combatant_id === c.id ? 'font-semibold text-amber-glow' : c.acted ? 'text-vault-500 line-through' : 'text-vault-200']">{{ c.character.name }}</span>
+                                <span v-if="c.waits_for_surprise" class="text-[10px] text-vault-500">surprised</span>
+                                <span v-if="c.turn.held_ap !== null" class="text-[10px] text-amber-glow">holding {{ c.turn.held_ap }} AP</span>
                                 <button v-if="c.can_pick" class="ml-auto text-[11px] text-vault-500 hover:text-pip-300" @click="pick(c)">act now</button>
                             </li>
                         </ul>
@@ -278,6 +341,14 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
                         <button v-if="isOverseer && encounter.current_combatant_id !== c.id" class="ml-auto text-[11px] text-vault-500 hover:text-pip-300" @click="giveTurn(c)">give turn</button>
                     </li>
                 </ol>
+            </section>
+            <section v-if="ground.length" class="panel p-4">
+                <h2 class="panel-title mb-2">On the ground</h2>
+                <ul class="space-y-1 text-sm">
+                    <li v-for="g in ground" :key="g.id" class="text-vault-300">
+                        {{ g.name }}<span v-if="g.quantity > 1"> ×{{ g.quantity }}</span> <span class="text-xs text-vault-500">· dropped by {{ g.dropped_by }}</span>
+                    </li>
+                </ul>
             </section>
             <section class="panel p-4">
                 <h2 class="panel-title mb-2">Combat log</h2>
@@ -302,6 +373,19 @@ const time = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', mi
         :conditions="conditions"
         @attack="onAttackStarted"
         @close="interacting = null"
+    />
+
+    <ActNowPanel
+        v-if="actNow"
+        :key="actNow.id"
+        :c="actNow"
+        :encounter="encounter"
+        :combatants="combatants"
+        :ground="ground"
+        :stance-costs="stanceCosts"
+        :is-overseer="isOverseer"
+        @attack="onAttackStarted"
+        @close="actNowId = null"
     />
 
     <AttackScreen v-if="openAttack" :key="openAttack.id" :attack="openAttack" :modifiers="modifiers" :conditions="conditions" @close="openAttackId = null" />

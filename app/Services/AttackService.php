@@ -8,9 +8,12 @@ use App\Game\Combat;
 use App\Game\Conditions;
 use App\Game\Dice;
 use App\Game\Equipment;
+use App\Game\Hands;
 use App\Game\Vdsg;
+use App\Game\WeaponModes;
 use App\Models\Attack;
 use App\Models\Character;
+use App\Models\CharacterItem;
 use App\Models\Combatant;
 use App\Models\Encounter;
 use App\Models\User;
@@ -46,7 +49,10 @@ class AttackService
         '/paraly/i' => 'paralyzed',
     ];
 
-    public function __construct(private Dice $dice, private Combat $combat, private EncounterService $encounters) {}
+    /** Damage types, for improvised weapons. */
+    public const DAMAGE_TYPES = ['n' => 'Normal', 'b' => 'Ballistic', 'e' => 'Energy', 't' => 'Toxic'];
+
+    public function __construct(private Dice $dice, private Combat $combat, private EncounterService $encounters, private TurnService $turns) {}
 
     // ------------------------------------------------------------------ who can do what
 
@@ -78,7 +84,7 @@ class AttackService
 
     // ------------------------------------------------------------------ 1. start
 
-    public function start(User $user, Encounter $encounter, Combatant $attacker, Combatant $target): Attack
+    public function start(User $user, Encounter $encounter, Combatant $attacker, Combatant $target, ?string $weaponKey = null, ?string $mode = null): Attack
     {
         if (! $encounter->isActive()) {
             throw ValidationException::withMessages(['action' => 'Turn based mode has ended.']);
@@ -86,6 +92,7 @@ class AttackService
         if ($attacker->id === $target->id) {
             throw ValidationException::withMessages(['target_id' => "{$attacker->character->name} can't attack themselves."]);
         }
+        TurnService::mustBeUp($attacker);
         $overseer = $this->isOverseer($user, $encounter);
         if (! $overseer && $attacker->character->user_id !== $user->id) {
             throw ValidationException::withMessages(['actor_id' => 'Highlight one of your characters first.']);
@@ -98,7 +105,11 @@ class AttackService
 
         $open = $encounter->attacks()->where('status', Attack::SETUP)->where('attacker_id', $attacker->id)->where('target_id', $target->id)->first();
         if ($open) {
-            return $open;
+            if ($weaponKey && (($open->setup['weapon']['key'] ?? null) !== $weaponKey || ($mode && ($open->setup['mode']['key'] ?? null) !== $mode))) {
+                $this->change($user, $open, ['op' => 'weapon', 'key' => $weaponKey, 'mode' => $mode]);
+            }
+
+            return $open->fresh();
         }
 
         $attack = new Attack([
@@ -114,7 +125,7 @@ class AttackService
         ]);
         $attack->setRelation('attacker', $attacker)->setRelation('target', $target)->setRelation('encounter', $encounter);
         $options = $this->weapons($attacker);
-        $this->useWeapon($attack, $options[0]);
+        $this->useWeapon($attack, collect($options)->firstWhere('key', $weaponKey) ?? collect($options)->first(fn ($o) => empty($o['blocked'])) ?? $options[0], $mode);
         $attack->save();
         $this->encounters->log($encounter, $user, $attacker, $target, 'attack',
             "{$attacker->character->name} lines up an attack on {$target->character->name}".($outOfTurn ? ' (reaction)' : '').'.');
@@ -144,7 +155,15 @@ class AttackService
                 case 'weapon':
                     $option = collect($this->weapons($attack->attacker))->firstWhere('key', $input['key'] ?? null)
                         ?? throw ValidationException::withMessages(['weapon' => 'Pick one of the listed weapons.']);
-                    $this->useWeapon($attack, $option);
+                    $this->useWeapon($attack, $option, $input['mode'] ?? null);
+                    break;
+                case 'mode': // swing, charge, throw, burst, run & gun…
+                    $option = collect($this->weapons($attack->attacker))->firstWhere('key', $setup['weapon']['key'] ?? null)
+                        ?? throw ValidationException::withMessages(['weapon' => 'Pick a weapon first.']);
+                    if (! collect($option['modes'])->contains('key', $input['key'] ?? null)) {
+                        throw ValidationException::withMessages(['mode' => 'Pick one of the listed ways to use it.']);
+                    }
+                    $this->useWeapon($attack, $option, $input['key']);
                     break;
                 case 'toggle': // tag field: switch a tag on or off; it stays in the field either way
                     $tags = $tags->map(fn ($t) => $t['id'] === ($input['id'] ?? null) ? [...$t, 'on' => ! $t['on']] : $t);
@@ -184,6 +203,10 @@ class AttackService
                     break;
                 case 'damage':
                     $setup['damage'] = $this->checkDice((string) ($input['damage'] ?? ''), 'damage');
+                    $attack->setup = $setup;
+                    break;
+                case 'damage_type': // improvised weapons: the attacker says what kind of damage it does
+                    $setup['damage_type'] = in_array($input['key'] ?? null, array_keys(self::DAMAGE_TYPES), true) ? $input['key'] : throw ValidationException::withMessages(['damage_type' => 'Pick a damage type.']);
                     $attack->setup = $setup;
                     break;
                 case 'effects':
@@ -232,6 +255,7 @@ class AttackService
             if ($attack->version !== $version) {
                 throw ValidationException::withMessages(['attack' => 'The attack just changed. Check the tags and press Roll again.']);
             }
+            $this->mustAfford($attack);
             $overseer ? $attack->overseer_ready = true : $attack->attacker_ready = true;
             if ($attack->overseer_ready && ($attack->overseer_only || $attack->attacker_ready)) {
                 $this->roll($user, $attack);
@@ -244,12 +268,55 @@ class AttackService
 
     private function roll(User $user, Attack $attack): void
     {
+        $this->rollDice($user, $attack);
+        $this->afterRoll($user, $attack);
+    }
+
+    /**
+     * After the roll, hit or miss: a thrown weapon lands on the ground, and firing two guns sets up the
+     * second gun's attack.
+     */
+    private function afterRoll(User $user, Attack $attack): void
+    {
+        $setup = $attack->setup;
+        $mode = $setup['mode'] ?? [];
+        if (($setup['reaction'] ?? false)) {
+            return;
+        }
+        $item = $this->weaponItem($attack);
+        if (($mode['thrown'] ?? false) && $item) {
+            TurnService::dropToGround($attack->encounter, $attack->attacker->character, $item);
+            $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'action', "{$item->name} lands near {$attack->target->character->name}.");
+        }
+        if (($mode['dual'] ?? false) && ! ($setup['dual_second'] ?? false) && $item) {
+            $off = WeaponModes::otherGun($attack->attacker, $item->fresh());
+            if (! $off) {
+                return;
+            }
+            $second = new Attack([
+                'encounter_id' => $attack->encounter_id, 'attacker_id' => $attack->attacker_id, 'target_id' => $attack->target_id,
+                'user_id' => $user->id, 'status' => Attack::SETUP, 'overseer_only' => $attack->overseer_only, 'tags' => [],
+                'setup' => ['reaction' => false, 'called' => null, 'effects' => [], 'dual_second' => true,
+                    'dual_free' => Hands::ambidextrous($attack->attacker->character)],
+            ]);
+            $second->setRelation('attacker', $attack->attacker)->setRelation('target', $attack->target)->setRelation('encounter', $attack->encounter);
+            $option = collect($this->weapons($attack->attacker))->firstWhere('key', 'item:'.$off->id);
+            $this->useWeapon($second, $option, substr($mode['key'], 5)); // "dual_burst" → "burst"
+            $second->save();
+            $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack',
+                "{$attack->attacker->character->name} also fires {$off->name} at {$attack->target->character->name}: it's waiting on the attack screen.");
+        }
+    }
+
+    private function rollDice(User $user, Attack $attack): void
+    {
         $setup = $attack->setup;
         $attackerChar = $attack->attacker->character;
         $targetChar = $attack->target->character;
         $on = collect($attack->tags)->where('on', true);
         $sizes = fn (string $side) => $on->where('side', $side)->flatMap(fn ($t) => Equipment::diceList($t['dice']))->values()->all();
 
+        $paid = $this->pay($attack);
         $roll = $this->dice->check((int) $setup['target'], (int) ($attackerChar->abilities['L'] ?? 5), $sizes('bonus'), $sizes('penalty'));
         $paralyzed = $this->combat->hasEffect($targetChar, 'paralyzed');
         $hit = $roll['success'];
@@ -274,8 +341,12 @@ class AttackService
             $attack->attacker->increment('reactions_used');
         }
 
+        if ($paid) {
+            array_unshift($notes, $paid);
+        }
         $result = ['roll' => $roll, 'defense' => $defense, 'hit' => $hit, 'notes' => $notes, 'rolled_by' => $user->name];
-        $who = "{$attackerChar->name} attacks {$targetChar->name} with {$setup['weapon']['label']}";
+        $type = isset($setup['damage_type']) && str_starts_with((string) ($setup['mode']['key'] ?? ''), 'improvised') ? ' ('.strtolower(self::DAMAGE_TYPES[$setup['damage_type']]).' damage)' : '';
+        $who = "{$attackerChar->name} attacks {$targetChar->name} with {$setup['weapon']['label']}{$type}";
         $rollText = "{$roll['result']} vs {$roll['target']}%".($defense ? ", +{$defense['rolled']} defense → {$defense['result']}" : '');
         if (! $hit) {
             $attack->status = Attack::MISSED;
@@ -286,22 +357,49 @@ class AttackService
         }
 
         $location = $setup['called'] ?: Combat::locationFromRoll($roll['d100'], $targetChar);
-        $damage = $this->combat->rollDamage($setup['damage'] ?: '0', (bool) $roll['critical']);
+        // burst fire: one bullet always lands, bullet dice decide the rest (a 6 hits, better with stance/rest)
+        $landed = 1;
+        $bullets = null;
+        if (($setup['bullets'] ?? 1) > 1) {
+            $need = 7 - (int) ($setup['bullet_threshold'] ?? 1);
+            $rolls = [];
+            for ($i = 1; $i < $setup['bullets']; $i++) {
+                $rolls[] = $this->dice->die(6);
+            }
+            $landed += count(array_filter($rolls, fn ($r) => $r >= $need));
+            $bullets = ['fired' => $setup['bullets'], 'rolls' => $rolls, 'need' => $need, 'landed' => $landed];
+        }
+        $labels = $targetChar->locations();
+        $hits = [];
+        $hp = $targetChar->hp_current;
+        foreach (Combat::burstLocations($targetChar, $location, $landed) as $i => $loc) {
+            $damage = $this->combat->rollDamage(($i === 0 ? $setup['damage'] : preg_replace('/\+'.preg_quote((string) ($setup['charged'] ?? '#'), '/').'$/', '', $setup['damage'])) ?: '0', (bool) $roll['critical']);
+            // each hit is soaked on its own; the preview counts the hits before it
+            $preview = Combat::applyDamage($targetChar, $loc, max(0, $damage['total']), true, null, preview: true);
+            $targetChar->hp_current = [...($targetChar->hp_current ?? []), $loc => $preview[0]['hp'] ?? 0];
+            $hits[] = ['location' => $loc, 'location_label' => $labels[$loc]['label'] ?? $loc, 'damage' => $damage, 'preview' => $preview];
+        }
+        $targetChar->hp_current = $hp;
         $rads = ! empty($setup['rads']) ? $this->dice->expression($setup['rads'])['total'] : 0;
-        $preview = Combat::applyDamage($targetChar, $location, max(0, $damage['total']), true, null, preview: true);
+        $total = array_sum(array_map(fn ($h) => $h['damage']['total'], $hits));
         $result += [
-            'location' => $location,
-            'location_label' => $targetChar->locations()[$location]['label'] ?? $location,
-            'damage' => $damage,
+            'location' => $hits[0]['location'],
+            'location_label' => $hits[0]['location_label'],
+            'damage' => [...$hits[0]['damage'], 'total' => $total],
             'rads' => $rads,
-            'preview' => $preview,
+            'preview' => array_merge(...array_column($hits, 'preview')),
+            'hits' => $hits,
+            'bullets' => $bullets,
             'effects' => $setup['effects'] ?? [],
         ];
         $attack->status = Attack::CONFIRM;
         $attack->result = $result;
         $crit = $roll['critical'] ? 'Critical hit! ' : '';
+        $where = count($hits) > 1
+            ? "{$landed} of {$bullets['fired']} bullets hit (".implode(', ', array_map(fn ($h) => "{$h['location_label']} {$h['damage']['total']}", $hits)).") for {$total}"
+            : "hit to the {$result['location_label']} for {$total}";
         $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack',
-            "{$who}: {$crit}hit to the {$result['location_label']} for {$damage['total']} ({$rollText}). Waiting for {$targetChar->name}'s side to confirm.", $result);
+            "{$who}: {$crit}{$where} ({$rollText}). Waiting for {$targetChar->name}'s side to confirm.", $result);
     }
 
     // ------------------------------------------------------------------ 4. confirm
@@ -321,7 +419,11 @@ class AttackService
             $attack = Attack::whereKey($attack->id)->lockForUpdate()->with('attacker.character', 'target.character', 'encounter')->first();
             $r = $attack->result;
             $target = $attack->target->character;
-            $report = Combat::applyDamage($target, $r['location'], max(0, (int) $r['damage']['total']), true, $user->id);
+            $report = [];
+            foreach ($r['hits'] ?? [['location' => $r['location'], 'damage' => $r['damage']]] as $h) {
+                $report = [...$report, ...Combat::applyDamage($target->refresh(), $h['location'], max(0, (int) $h['damage']['total']), true, $user->id)];
+            }
+            $dropped = $this->dropFromCrippledHands($attack->encounter, $target);
             if ($r['rads'] ?? 0) {
                 $target->increment('rads', $r['rads']);
             }
@@ -333,11 +435,16 @@ class AttackService
             $attack->result = [...$r, 'report' => $report, 'applied_by' => $user->name];
             $attack->save();
             $hit = $report[0] ?? null;
-            $text = "{$target->name} takes the hit: {$r['damage']['total']} to the {$r['location_label']}"
+            $crippled = array_column(array_filter($report, fn ($x) => $x['crippled']), 'location');
+            $text = count($report) > 1
+                ? "{$target->name} takes the hits: ".implode(', ', array_map(fn ($x) => "{$x['location']} {$x['taken']}".($x['soaked'] ? " ({$x['soaked']} soaked)" : ''), $report))
+                    .($crippled ? ' — '.implode(', ', $crippled).' crippled!' : '')
+                : "{$target->name} takes the hit: {$r['damage']['total']} to the {$r['location_label']}"
                 .($hit && $hit['soaked'] ? " ({$hit['soaked']} soaked by {$hit['armour']}, {$hit['taken']} to HP)" : '')
                 .($hit && $hit['crippled'] ? " — {$hit['location']} crippled!" : '')
                 .(($r['rads'] ?? 0) ? ", +{$r['rads']} rads" : '')
-                .($effects ? ', '.implode(', ', $effects) : '').'.';
+                .($effects ? ', '.implode(', ', $effects) : '').'.'
+                .($dropped ? ' They drop '.implode(' and ', $dropped).'.' : '');
             $this->encounters->log($attack->encounter, $user, $attack->attacker, $attack->target, 'attack', $text, $attack->result);
 
             return $attack;
@@ -378,14 +485,28 @@ class AttackService
     {
         $char = $attacker->character;
         $options = [];
-        foreach ($char->items()->with('item')->where('equipped', true)->where('category', 'Weapons')->get() as $item) {
-            $options[] = $this->weaponOption($item, 'item:'.$item->id, $item->name, 'Equipped');
+        // in hand first, then what's holstered or sheathed (drawn for free as part of the attack)
+        $items = $char->items()->with('item')->where('category', 'Weapons')
+            ->where(fn ($q) => $q->where('equipped', true)->orWhereNotNull('held'))->get()
+            ->sortBy(fn ($i) => [$i->held ? 0 : ($i->isNatural() ? 1 : 2), $i->name]);
+        foreach ($items as $item) {
+            $group = $item->held ? 'In hand' : ($item->isNatural() ? 'Natural' : 'Equipped');
+            $options[] = $this->weaponOption($item, 'item:'.$item->id, $item->name, $group) + $this->handInfo($char, $item);
+        }
+        // anything else in hand can be swung or thrown as an improvised weapon
+        foreach ($char->items()->with('item')->where('category', '!=', 'Weapons')->whereNotNull('held')->get() as $item) {
+            $options[] = [
+                'key' => 'item:'.$item->id, 'label' => "{$item->name} (improvised)", 'group' => 'In hand', 'skill' => 'Melee',
+                'damage' => '1d4', 'rads' => null, 'item_id' => $item->id, 'stat_block' => null,
+                'damage_text' => 'Improvised: 1d4 in one hand, 1d6 in two', 'properties' => '',
+                'hand' => $item->held, 'draw' => false, 'blocked' => null, 'ap' => WeaponModes::IMPROVISED_AP, 'off_hand' => $item->held === Hands::OFF,
+            ];
         }
         $ridden = $attacker->riding_id ? Combatant::with('character')->find($attacker->riding_id) : null;
         if ($ridden && $ridden->character->kind === 'vehicle') {
             $vehicle = $ridden->character;
             foreach ($vehicle->items()->with('item')->where('equipped', true)->where('category', 'Weapons')->get() as $item) {
-                $options[] = $this->weaponOption($item, 'vehicle:'.$item->id, "{$vehicle->name}: {$item->name}", 'Vehicle');
+                $options[] = $this->weaponOption($item, 'vehicle:'.$item->id, "{$vehicle->name}: {$item->name}", 'Vehicle') + ['ap' => Hands::attackAp($item)];
             }
             $pilot = preg_match('/vertibird|aircraft|heli|plane|boat|ship/i', $vehicle->name.' '.($vehicle->concept ?? '')) ? 'Pilot' : 'Drive';
             $options[] = [
@@ -398,9 +519,33 @@ class AttackService
             'key' => 'unarmed', 'label' => 'Hand-to-hand', 'group' => 'Unarmed', 'skill' => 'Unarmed',
             'damage' => $unarmed && preg_match('/(\d*d\d+(?:\s*\+\s*\d+)?)/i', $unarmed, $m) ? strtolower(str_replace(' ', '', $m[1])) : '1d4',
             'item_id' => null, 'stat_block' => null, 'damage_text' => $unarmed,
+            'ap' => $unarmed && preg_match('/(\d+)\s*AP/i', $unarmed, $u) ? (int) $u[1] : 3,
         ];
 
+        // the ways each can be used (swing, charge, throw, burst, run & gun…)
+        $items = $char->items()->with('item')->get()->keyBy('id');
+        foreach ($options as &$o) {
+            $item = str_starts_with($o['key'], 'item:') ? $items[$o['item_id']] ?? null : null;
+            $o['modes'] = WeaponModes::for($attacker, $item, $o['skill']);
+        }
+
         return $options;
+    }
+
+    /** Which hand the weapon is (or would be drawn) in, what one attack costs, and whether it can be drawn. */
+    private function handInfo(Character $char, CharacterItem $item): array
+    {
+        [, $max] = Hands::hands($item);
+        $draw = ! $item->held && $max > 0;
+        $hand = $item->held ?? ($draw ? Hands::freeHandFor($char, $item) : null);
+
+        return [
+            'hand' => $hand,
+            'draw' => $draw,
+            'blocked' => ($draw && ! $hand ? (Hands::cantHold($char, $item, Hands::hands($item)[0] === 2 ? Hands::BOTH : Hands::MAIN) ?? 'No free hand.') : null),
+            'ap' => Hands::attackAp($item, $hand),
+            'off_hand' => $hand === Hands::OFF,
+        ];
     }
 
     private function weaponOption($item, string $key, string $label, string $group): array
@@ -422,11 +567,21 @@ class AttackService
      * Put a weapon on the attack: skill and target %, damage, ability die, the stat block's own dice,
      * on-hit effects, and the automatic tags (which keep their on/off state).
      */
-    private function useWeapon(Attack $attack, array $option): void
+    private function useWeapon(Attack $attack, array $option, ?string $modeKey = null): void
     {
         $attacker = $attack->attacker->character;
         $target = $attack->target->character;
         $setup = $attack->setup ?? [];
+        // how it's used: the asked-for mode, else the first one that can be used now
+        $modes = collect($option['modes'] ?? []);
+        $use = $modes->firstWhere('key', $modeKey) ?? $modes->first(fn ($m) => ! $m['blocked']) ?? $modes->first();
+        if ($use && $use['skill'] && $use['skill'] !== $option['skill']) {
+            $option['skill'] = $use['skill']; // thrown: Throw skill, not the stat block's melee %
+            $option['stat_block'] = null;
+        }
+        if ($use && $use['damage']) {
+            $option['damage'] = $use['damage'];
+        }
         $skill = $option['skill'];
         $kind = AttackModifiers::kind($skill);
         $tags = [];
@@ -459,7 +614,22 @@ class AttackService
                 unset($setup['damage_note']);
             }
         }
-        $setup['weapon'] = array_intersect_key($option, array_flip(['key', 'label', 'group', 'skill', 'item_id', 'damage_text']));
+        $setup['weapon'] = array_intersect_key($option, array_flip(['key', 'label', 'group', 'skill', 'item_id', 'damage_text', 'hand', 'draw', 'blocked']));
+        $setup['mode'] = $use;
+        $setup['ap'] = ($setup['dual_free'] ?? false) ? 0 : (int) ($use['ap'] ?? $option['ap'] ?? 3);
+        $prep = $attack->attacker->prep ?? [];
+        $itemId = $option['item_id'] ?? null;
+        $burst = $use && $use['bullets'] > 1;
+        // a charged weapon adds its charge dice to this attack's damage
+        $charged = $itemId && ($prep['charge']['item_id'] ?? null) === $itemId ? $prep['charge']['dice'] : null;
+        $setup['charged'] = $charged;
+        // bullet dice hit on a 6, better when kneeling (+1), prone (+2) or with the gun rested or mounted (+1)
+        $rested = $itemId && in_array($itemId, [$prep['rested'] ?? null, $prep['mounted'] ?? null], true);
+        $setup['bullets'] = $use['bullets'] ?? 1;
+        if ($charged && $damage !== '') {
+            $damage .= "+{$charged}";
+            $setup['damage_note'] = trim(($setup['damage_note'] ?? '').' charged: +'.$charged, ' ');
+        }
         $setup['damage'] = $damage;
         $setup['rads'] = $option['rads'] ?? null;
         $setup['kind'] = $kind;
@@ -488,6 +658,33 @@ class AttackService
         if (in_array('prone', $mine, true)) {
             $auto[] = $kind === 'melee' ? 'prone_attacker_melee' : ($skill !== 'Throw' ? 'prone_shooter' : null);
         }
+        if (in_array('kneeling', $mine, true)) {
+            $auto[] = $kind === 'melee' ? 'kneeling_melee' : 'kneeling_shooter';
+        }
+        if (in_array('half_cover', $theirs, true)) {
+            $auto[] = 'half_cover';
+        }
+        if (in_array('three_quarter_cover', $theirs, true)) {
+            $auto[] = $kind === 'melee' ? 'half_cover' : 'three_quarter';
+        }
+        if (($option['off_hand'] ?? false) && ! Hands::ambidextrous($attacker)) {
+            $auto[] = 'off_hand';
+        }
+        foreach ($use['tags'] ?? [] as $key) {
+            $auto[] = $key; // charge, burst, run & gun
+        }
+        // not meeting the weapon's requirements (Strength for Heavy weapons): 3d10 penalty
+        $weaponItem = $itemId && str_starts_with((string) $option['key'], 'item:') ? $attacker->items()->with('item')->find($itemId) : null;
+        $unfit = $weaponItem ? WeaponModes::unfit($attack->attacker, $weaponItem) : null;
+        $setup['unfit'] = $unfit;
+        if ($unfit) {
+            $tags[] = ['id' => 'unfit', 'key' => 'unfit', 'label' => "Can't handle it: {$unfit}", 'dice' => '3d10', 'side' => 'penalty', 'source' => 'auto', 'on' => true];
+        }
+        if ($rested && $kind === 'ranged') {
+            $auto[] = 'rested';
+        }
+        $stance = in_array('prone', $mine, true) ? 2 : (in_array('kneeling', $mine, true) ? 1 : 0);
+        $setup['bullet_threshold'] = min(6, 1 + $stance + ($rested ? 1 : 0));
         if ($size = AttackModifiers::sizeKey($target->npc_data['size'] ?? $target->phenotype()?->size)) {
             $auto[] = $size;
         }
@@ -496,6 +693,11 @@ class AttackService
         }
         foreach (array_unique(array_filter($auto)) as $key) {
             $tags[] = AttackModifiers::tag($key, 'auto');
+        }
+        // aiming (1d4 per AP) helps the next ranged attack with that weapon; a burst can't be aimed
+        $aim = (int) ($prep['aim']['ap'] ?? 0);
+        if ($aim > 0 && $kind === 'ranged' && ! $burst && ($prep['aim']['item_id'] ?? null) === $itemId) {
+            $tags[] = ['id' => 'aim', 'key' => 'aim', 'label' => "Aimed ({$aim} AP)", 'dice' => "{$aim}d4", 'side' => 'bonus', 'source' => 'auto', 'on' => true];
         }
 
         // the target's defense die (their best one); it's rolled after the d100, using their reaction
@@ -548,6 +750,126 @@ class AttackService
         }
 
         return array_values(array_unique($keys));
+    }
+
+    // ------------------------------------------------------------------ AP and hands
+
+    /** A crippled arm drops whatever it holds (Rules tab: Crippled Arms). Returns what was dropped. */
+    private function dropFromCrippledHands(Encounter $encounter, Character $char): array
+    {
+        $dropped = [];
+        $crippled = Hands::crippledHands($char->refresh());
+        foreach ($char->items()->whereNotNull('held')->get() as $item) {
+            $hands = $item->held === Hands::BOTH ? ['main', 'off'] : [$item->held];
+            if (array_intersect($hands, $crippled)) {
+                TurnService::dropToGround($encounter, $char, $item);
+                $dropped[] = $item->name;
+            }
+        }
+
+        return $dropped;
+    }
+
+    /** The weapon this attack uses, if it's one of the attacker's items. */
+    private function weaponItem(Attack $attack): ?CharacterItem
+    {
+        $id = $attack->setup['weapon']['item_id'] ?? null;
+        $key = (string) ($attack->setup['weapon']['key'] ?? '');
+
+        return $id && str_starts_with($key, 'item:') ? $attack->attacker->character->items()->with('item')->find($id) : null;
+    }
+
+    /** On their turn an attack costs AP and may need a free hand to draw the weapon; reactions cost neither AP nor a draw check. */
+    private function mustAfford(Attack $attack): void
+    {
+        $setup = $attack->setup;
+        $name = $attack->attacker->character->name;
+        if ($setup['reaction'] ?? false) {
+            return;
+        }
+        TurnService::mustBeUp($attack->attacker);
+        if ($attack->attacker->character->statusEffects()->where('key', 'restrained')->exists()) {
+            throw ValidationException::withMessages(['attack' => "{$name} is restrained: no attacks until they're free."]);
+        }
+        $item = $this->weaponItem($attack);
+        if ($item && ! $item->held && Hands::hands($item)[1] > 0 && ! Hands::freeHandFor($attack->attacker->character, $item)) {
+            throw ValidationException::withMessages(['attack' => Hands::cantHold($attack->attacker->character, $item, Hands::hands($item)[0] === 2 ? Hands::BOTH : Hands::MAIN) ?? "{$name} has no free hand to draw {$item->name}."]);
+        }
+        // check against how things are now (hands, movement, bonus action), not when the attack was set up
+        $mode = $setup['mode'] ?? null;
+        $option = collect($this->weapons($attack->attacker))->firstWhere('key', $setup['weapon']['key'] ?? null);
+        $now = $option ? collect($option['modes'])->firstWhere('key', $mode['key'] ?? null) : null;
+        if ($why = ($option ? $option['blocked'] ?? null : null) ?: ($now ? $now['blocked'] : ($mode['blocked'] ?? null))) {
+            throw ValidationException::withMessages(['attack' => $why]);
+        }
+        [$fresh] = $this->apSplit($attack);
+        if ($fresh > $attack->attacker->apLeft()) {
+            throw ValidationException::withMessages(['attack' => "{$name} needs {$fresh} AP for this attack but has {$attack->attacker->apLeft()} left."]);
+        }
+    }
+
+    /** [fresh AP, AP paid from movement already bought this turn]. */
+    private function apSplit(Attack $attack): array
+    {
+        $ap = (int) ($attack->setup['ap'] ?? 0);
+        $share = $attack->setup['mode']['share'] ?? null;
+        $shared = $share ? min($ap, $attack->attacker->sharedMovement($share === 'any')) : 0;
+
+        return [$ap - $shared, $shared];
+    }
+
+    /**
+     * Draw the weapon if it's holstered (free: the attack pays for it) and spend the attack's AP. Returns a
+     * note for the result, or null.
+     */
+    private function pay(Attack $attack): ?string
+    {
+        $setup = $attack->setup;
+        if ($setup['reaction'] ?? false) {
+            return null;
+        }
+        $this->mustAfford($attack);
+        $notes = [];
+        $c = $attack->attacker;
+        $mode = $setup['mode'] ?? [];
+        $item = $this->weaponItem($attack);
+        $twoHands = ($mode['hands'] ?? null) === Hands::BOTH;
+        if ($item && ! $item->held && Hands::hands($item)[1] > 0) {
+            $hand = $twoHands ? Hands::BOTH : Hands::freeHandFor($c->character, $item);
+            $this->turns->putInHand($item, $hand);
+            $notes[] = "drew {$item->name}".TurnService::handText($hand);
+        } elseif ($item && $twoHands && $item->held !== Hands::BOTH) {
+            $item->update(['held' => Hands::BOTH]); // takes a two-handed grip
+        }
+        [$fresh, $shared] = $this->apSplit($attack);
+        if ($fresh + $shared > 0) {
+            $this->turns->spend($c, $fresh + $shared, $shared, ($mode['share'] ?? null) === 'any');
+            $notes[] = ($shared ? "{$shared} AP from movement, " : '')."{$fresh} AP spent, {$c->apLeft()} left";
+        }
+        // the off-hand bonus swing: Ambidextrous gets one free a turn, everyone else uses the bonus action
+        $prep = $c->prep ?? [];
+        if ($mode['bonus'] ?? false) {
+            if (Hands::ambidextrous($c->character) && ! ($prep['offhand_used'] ?? false)) {
+                $prep['offhand_used'] = true;
+                $notes[] = 'free bonus attack (Ambidextrous)';
+            } elseif ($c->bonus_used < $c->bonus_actions) {
+                $c->increment('bonus_used');
+                $notes[] = 'bonus action used';
+            } else {
+                throw ValidationException::withMessages(['attack' => "{$c->character->name} has no bonus action left."]);
+            }
+        }
+        // aim and charge are used up by this attack
+        $prep['attacked'] = true;
+        if (collect($attack->tags)->contains(fn ($t) => $t['id'] === 'aim' && $t['on'])) {
+            unset($prep['aim']);
+        }
+        if ($setup['charged'] ?? null) {
+            unset($prep['charge']);
+        }
+        $c->update(['prep' => $prep]);
+
+        return $notes ? ucfirst(implode('; ', $notes)).'.' : null;
     }
 
     // ------------------------------------------------------------------ helpers

@@ -55,6 +55,7 @@ class AttackModifiers
         'prone_attacker_melee' => ['label' => 'Attacking from prone', 'dice' => '2d6', 'side' => 'penalty', 'applies' => 'melee'],
         'kneeling_melee' => ['label' => 'Attacker is kneeling', 'dice' => '1d6', 'side' => 'penalty', 'applies' => 'melee'],
         'blind_attacker' => ['label' => 'Attacker is blinded', 'dice' => '3d10', 'side' => 'penalty', 'applies' => 'any'],
+        'off_hand' => ['label' => 'Off-hand weapon (not Ambidextrous)', 'dice' => '1d10', 'side' => 'penalty', 'applies' => 'any'],
     ];
 
     /** Size words (Rules tab: Target Size) to the modifier they give attackers. */

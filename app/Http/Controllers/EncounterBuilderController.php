@@ -244,11 +244,16 @@ class EncounterBuilderController extends Controller
             'members.*.character_id' => ['required', 'integer'],
             'members.*.team' => ['required', Rule::in(Encounter::TEAMS)],
             'initiative' => ['required', Rule::in(Encounter::INITIATIVE)],
+            'surprise_team' => ['nullable', Rule::in(Encounter::TEAMS)],
         ]);
         $party = Party::findOrFail($data['party_id']);
         $this->builder->start($encounter, $party, $data['members'] ?? [], $data['initiative'], $request->user());
-        app(\App\Services\EncounterService::class)->log($encounter, $request->user(), null, null, 'start',
-            "{$encounter->name} begins.".($data['initiative'] === 'alternating' ? ' Players pick who acts first.' : ''));
+        $encounters = app(\App\Services\EncounterService::class);
+        $encounters->log($encounter, $request->user(), null, null, 'start',
+            "{$encounter->name} begins.".($data['initiative'] === 'alternating' && empty($data['surprise_team']) ? ' Players pick who acts first.' : ''));
+        if (! empty($data['surprise_team'])) {
+            $encounters->surprise($request->user(), $encounter->fresh(), $data['surprise_team']);
+        }
 
         return redirect()->route('encounters.show', $encounter);
     }
